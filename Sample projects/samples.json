@@ -1,0 +1,48 @@
+{
+  "samples": [
+    {
+      "file": "Lancaster 2019 - Syracuse brick house.json",
+      "title": "Lancaster 2019 - Syracuse brick house"
+    },
+    {
+      "file": "Lancaster 2019 - Syracuse stone house.json",
+      "title": "Lancaster 2019 - Syracuse stone house"
+    },
+    {
+      "file": "Lancaster 2017 - Syracuse temple.json",
+      "title": "Lancaster 2017 - Syracuse temple"
+    },
+    {
+      "file": "Lancaster 2017 - Kamarina walls.json",
+      "title": "Lancaster 2017 - Kamarina walls"
+    },
+    {
+      "file": "Brysbaert 2015 - 6.5m Tyrinth walls.json",
+      "title": "Brysbaert 2015 - 6.5m Tyrinth walls"
+    },
+    {
+      "file": "Brysbaert 2015 - 8m Tyrinth walls.json",
+      "title": "Brysbaert 2015 - 8m Tyrinth walls"
+    },
+    {
+      "file": "Erasmus - Uxmal.json",
+      "title": "Erasmus - Uxmal"
+    },
+    {
+      "file": "Pavuk - Troy.json",
+      "title": "Pavúk – Troy walls (unpublished)"
+    },
+    {
+      "file": "Stone house -_ Erasmus.json",
+      "title": "Lancaster 2019 stone house, with Erasmus's technologies"
+    },
+    {
+      "file": "Western Uxmal.json",
+      "title": "Erasmus 1965 Uxmal, with European technologies"
+    },
+    {
+      "file": "Kamarina -_ Erasmus.json",
+      "title": "Lancaster 2017 Kamarina walls, with Erasmus's technologies"
+    }
+  ]
+}

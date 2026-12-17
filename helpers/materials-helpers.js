@@ -1,6 +1,7 @@
-import { loadFile } from "../data-handler.js";
+import { getData } from "./data-loader.js";
 
-const materialsData = await loadFile('materials');
+// from data/materials.csv; conversions are stored as { t: density in t/m3 }
+const materialsData = (await getData()).materials;
 
 const supportedUnits = ["t", "m3", "m2", "unit"];
 const defaultUnit = "m3";
@@ -13,6 +14,10 @@ function reverseConversionRatio(ratio) {
 
 function getSupportedUnits() {
   return supportedUnits;
+}
+
+function getMaterialsData() {
+  return materialsData;
 }
 
 /*
@@ -69,7 +74,9 @@ function getConversionFactor(materialCategory, material, sourceUnit, targetUnit,
   // material
   if (!("conversions" in materialsData[materialCategory]["data"][material]))
     throw("materials-helper::getConversionFactor: Wrong JSON format - (" + materialCategory + ", " + material + ") missing \"conversions\".");
-  if ((conversionFactor = getConversionFactorFromConversions(sourceUnit, targetUnit, defaultUnit, materialsData[materialCategory]["data"][material]["conversions"])) != -1) {
+  // Material densities say how many t one m3 weighs. The factor we need is "source (study) units per
+  // target (task) unit", which is the opposite direction, hence target and source are swapped here.
+  if ((conversionFactor = getConversionFactorFromConversions(targetUnit, sourceUnit, defaultUnit, materialsData[materialCategory]["data"][material]["conversions"])) != -1) {
     console.log("Conversion: material - " + conversionFactor);
     return conversionFactor;
   }
@@ -77,7 +84,7 @@ function getConversionFactor(materialCategory, material, sourceUnit, targetUnit,
   // material category
   if (!("conversions" in materialsData[materialCategory]))
     throw("materials-helper::getConversionFactor: Wrong JSON format - (" + materialCategory + ") missing \"conversions\".");
-  if ((conversionFactor = getConversionFactorFromConversions(sourceUnit, targetUnit, defaultUnit, materialsData[materialCategory]["conversions"])) != -1) {
+  if ((conversionFactor = getConversionFactorFromConversions(targetUnit, sourceUnit, defaultUnit, materialsData[materialCategory]["conversions"])) != -1) {
     console.log("Conversion: material category - " + conversionFactor);
     return conversionFactor;
   }
@@ -105,6 +112,7 @@ function convertQuantity(materialCategory, material, sourceUnit, targetUnit, qua
 
 export {
   getSupportedUnits,
+  getMaterialsData,
   getConversionFactor,
   convertQuantity
 };

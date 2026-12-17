@@ -65,11 +65,11 @@ and when you move the mouse over it (hover) */
 }
 
 .collapsible-content.short.open {
-    max-height: 200px; /* An arbitrarily large value */
+    max-height: 600px; /* An arbitrarily large value */
 }
 
 .collapsible-content.open {
-    max-height: 2000px; /* An arbitrarily large value */
+    max-height: 10000px; /* An arbitrarily large value */
 }
 
 /* ------------------------------ PROJECT LIST ---- */
@@ -428,3 +428,174 @@ label.stage-name {
   border-color: transparent transparent transparent #7cbacf/*#555;*/
 }
 
+
+/* ------------------------------ NAVIGATION ----  */
+
+#top-nav {
+  max-width: 1200px;
+  margin: 0 auto 12px auto;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #008CBA;
+  padding-bottom: 6px;
+}
+
+#top-nav .nav-title {
+  font-weight: bold;
+  font-size: 1.15em;
+  margin-right: auto;
+}
+
+#top-nav a {
+  color: #008CBA;
+  text-decoration: none;
+}
+
+#top-nav a.current {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ------------------------------ NOTICES -------  */
+
+#data-notice-area {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.notice {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  border-radius: 5px;
+  padding: 6px 8px;
+  margin: 6px 0;
+  border: 1px solid;
+  font-size: 0.9em;
+}
+
+.notice-text {
+  flex: 1;
+}
+
+.notice-text button {
+  margin-left: 6px;
+}
+
+.notice-info { background-color: #e6f4f9; border-color: #8cc8dd; }
+.notice-warning { background-color: #fff6dd; border-color: #e5c260; }
+.notice-error { background-color: #fde8e8; border-color: #e08a8a; }
+
+button.notice-close {
+  background: none;
+  color: #555;
+  font-size: 1.1em;
+  padding: 0 4px;
+}
+
+.storage-hint {
+  font-size: 0.8em;
+  color: #555;
+  margin-top: 8px;
+}
+
+#sample-holder select {
+  width: 100%;
+  margin-top: 8px;
+}
+
+#unsaved-label {
+  font-size: 0.8em;
+  color: #2a7a2a;
+  display: block;
+  margin: -4px 0 6px 0;
+}
+
+#unsaved-label.unsaved {
+  color: #b5651d;
+}
+
+/* ------------------------------ CALCULATION ---  */
+
+.calc-explanation {
+  font-size: 0.9em;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* ------------------------------ TEXT PAGES ----  */
+
+.text-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  line-height: 1.45;
+}
+
+.text-page h1 { margin: 10px 0; }
+.text-page h2 { margin: 18px 0 8px 0; }
+.text-page h3 { margin: 12px 0 6px 0; }
+.text-page p, .text-page ul, .text-page ol { margin-bottom: 8px; }
+.text-page ul, .text-page ol { padding-left: 24px; }
+.text-page code { background: #eee; padding: 0 3px; border-radius: 3px; font-family: Consolas, monospace; }
+
+table.data-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85em;
+  margin-bottom: 10px;
+}
+
+table.data-table th, table.data-table td {
+  border: 1px solid #ccc;
+  padding: 3px 5px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.data-table th {
+  background: #e4e4e4;
+  position: sticky;
+  top: 0;
+}
+
+table.data-table tr.issue-error td { background: #fde8e8; }
+table.data-table tr.issue-warning td { background: #fff6dd; }
+
+.table-scroll {
+  max-height: 600px;
+  overflow: auto;
+  border: 1px solid #ccc;
+}
+
+.data-summary {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.data-summary .panel {
+  width: auto;
+  flex: 1;
+  min-width: 160px;
+}
+
+.data-summary .big {
+  font-size: 1.6em;
+  font-weight: bold;
+}
+
+.file-test-row {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.data-summary .unsaved {
+  color: #b5651d;
+  font-weight: bold;
+}

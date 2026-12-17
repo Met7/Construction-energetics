@@ -1,0 +1,44 @@
+﻿Material category,Material,Density (t/m3),Base energy
+Earth,,1.2,
+Earth,Adobe,1.6,100000
+Earth,Cob,1.8,120000
+Earth,Dirt,1.3,100000
+Earth,Fill,1.3,100000
+Earth,Lime,3.34,100000
+Earth,Rammed Earth,1.9,110000
+Earth,Sascab,1.4,100000
+Earth,Unspecified,,100000
+Stone,,2.3,
+Stone,Granite,2.7,180000
+Stone,Limestone,2.3,150000
+Stone,Pozzolana,3,120000
+Stone,Pumice,0.64,120000
+Stone,Sandstone,2.2,140000
+Stone,Selce,2.6,160000
+Stone,Tuff,1.4,140000
+Stone,Unspecified,,100000
+Wood,,0.6,
+Wood,Hardwood,0.7,80000
+Wood,Softwood,0.5,70000
+Wood,Any,0.6,75000
+Wood,Unspecified,,100000
+Metal,,8.5,
+Metal,Iron,7.9,500000
+Metal,Copper,8.9,550000
+Metal,Bronze,8.7,520000
+Metal,Unspecified,,100000
+Intermediary,,,
+Intermediary,Brick,1.5,100000
+Intermediary,Mudbrick,1.3,100000
+Intermediary,Lime,3.34,100000
+Intermediary,Mortar,1.6,100000
+Intermediary,Tile,1.8,100000
+Intermediary,Unspecified,,100000
+Other,,,
+Other,Bamboo,0.4,60000
+Other,Straw,0.1,40000
+Other,Mud Brick,1.8,90000
+Any,,,
+Any,Any,,0
+None,,,
+None,None,,0

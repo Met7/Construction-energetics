@@ -1,6 +1,6 @@
-import { loadFile } from "../data-handler.js";
+import { getData } from "./data-loader.js";
 
-const studiesData = await loadFile('studies');
+const studiesData = (await getData()).studies; // from data/studies.csv
 
 function getStudyCitation(author, year) {
   if (!(author in studiesData) || !(year in studiesData[author])) {

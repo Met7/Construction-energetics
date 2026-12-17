@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" type="image/png" href="image/favicon.png">
+    <title>Help - Construction Energetics Calculator</title>
+  </head>
+  <body>
+    <nav id="top-nav">
+      <span class="nav-title">Construction Energetics Calculator</span>
+      <a href="index.html">Calculator</a>
+      <a href="data.html">Data &amp; sources</a>
+      <a href="help.html" class="current">Help</a>
+    </nav>
+
+    <div class="text-page">
+      <h1>Help</h1>
+      <p>
+        The calculator estimates how many <b>man-hours (MH)</b> it took to build a structure. It uses work rates measured or
+        estimated in published studies (experimental archaeology, historical and ethnographic sources).
+        Each rate keeps its source, so every number can be traced back and cited.
+      </p>
+
+      <h2>Quick start</h2>
+      <ol>
+        <li>Not sure where to begin? Choose a project under <i>Open a sample project…</i> in the Projects panel to see a complete calculation.</li>
+        <li>A project consists of <b>tasks</b>, for example "Wall foundations, limestone". For each task, choose the <b>material category</b>, the <b>material</b>, the <b>unit</b> and the <b>amount</b>.</li>
+        <li>Each task has <b>stages</b>: Extraction, Processing, Transportation, Refinement and Placement. Remove the stages you don't need with the bin icon, or add more of the same kind with the buttons at the bottom of the task (e.g. two transport legs).</li>
+        <li>In each stage choose the <b>Approach</b>, then the <b>Tool</b>, then the <b>Study</b>. The lists only show what is available for the chosen material. Hover over the <b>i</b> to see the citation; click it to copy the citation.</li>
+        <li>Some studies need an extra value, such as a distance or height. A field for it appears in the stage.</li>
+        <li>Totals are shown for each stage, each task and the whole project.</li>
+      </ol>
+
+      <h2>How a stage is calculated</h2>
+      <p>Each stage shows its <i>Calculation</i> written out, so you can check it:</p>
+      <p><code>amount × study rate × unit conversion factor [× extra input] = man-hours</code></p>
+      <ul>
+        <li><b>Study rate</b>: man-hours per one unit, as given in the study (e.g. 2.5 h/m³).</li>
+        <li><b>Unit conversion factor</b>: needed when the task is measured in a different unit than the study. Example: the study gives h/m³ and the task is in tons, so the factor says how many m³ one ton is. It is filled in from the study or from the material density (see <a href="data.html#materials">Materials</a>). If it can't be worked out, the field is empty and you can type it in yourself.</li>
+        <li><b>Extra input</b>: for studies with a formula, e.g. transport rates per meter are multiplied by the distance.</li>
+        <li>If no study fits, use the study <i>Set manually</i> and type your own rate in man-hours per m³.</li>
+      </ul>
+
+      <h2>Saving your work</h2>
+      <ul>
+        <li>Your work is <b>saved automatically</b> in this browser, so a refresh or a closed tab doesn't lose it. The note under the project name shows whether there are unsaved changes.</li>
+        <li><b>Save new</b> adds the project to your list. The save icon next to a project in the list overwrites it with what is on the page.</li>
+        <li>Projects are kept <b>only in this browser</b>, on this computer. Clearing the browser data deletes them. To keep a copy, share it, or move it to another computer, use the <b>Export</b> icon next to a project. It downloads a <code>.json</code> file, which <b>Import</b> loads again.</li>
+        <li><b>Export table</b> downloads the whole calculation as a table, with the source of every number. It opens in Excel or Google Sheets and can be used in a paper or appendix.</li>
+      </ul>
+
+      <h2>The data</h2>
+      <p>
+        The page <a href="data.html">Data &amp; sources</a> lists all work rates, studies and materials, and any problems found in them.
+        It also explains how to add a new study. That needs a spreadsheet program, not programming.
+      </p>
+
+      <h2>Background</h2>
+      <p>
+        The calculator was created as part of a bachelor's thesis. The thesis includes the method and a detailed manual.
+        Source code and data: <a href="https://github.com/Met7/Construction-energetics">github.com/Met7/Construction-energetics</a>.
+      </p>
+    </div>
+  </body>
+</html>

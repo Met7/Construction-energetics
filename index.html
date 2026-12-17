@@ -1,11 +1,20 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="css/style.css">
 	<link rel="shortcut icon" type="image/png" href="image/favicon.png">
     <title>Construction Energetics Calculator</title>
   </head>
   <body>
+	<nav id="top-nav">
+	  <span class="nav-title">Construction Energetics Calculator</span>
+	  <a href="index.html" class="current">Calculator</a>
+	  <a href="data.html">Data &amp; sources</a>
+	  <a href="help.html">Help</a>
+	</nav>
+	<div id="data-notice-area"></div>
 	<div id="main-wrapper">
     <div id="left-part">
       <div id="project-list" class="panel">
@@ -13,12 +22,17 @@
         <table id="project-table">
         </table>
          <a id="downloadAnchorElem" style="display:none"></a>
+        <div id="sample-holder"></div>
+        <p class="storage-hint">Projects are kept only in this browser. Use the <i>Export</i> icon next to a project to keep a file you can share or back up, and <i>Import</i> to load one.</p>
+        <div id="notice-area"></div>
       </div>
       <div id="project-menu" class="panel">
         <h2 id="project-name-label">N/A</h2>
+        <span id="unsaved-label"></span>
         <h2 class="no-break-label">Total: </h2><h2 id="total-mh-label" class="no-break-label"></h2><br />
         <button id="add-job-button" class="project-menu-button">Add Task</button>
         <button id="clear-all-button" class="project-menu-button">Clear All</button>
+        <button id="export-table-button" class="project-menu-button" title="Download the whole calculation with sources as a table (opens in Excel or Google Sheets)">Export table</button>
       </div>
     </div>
     <div id="jobs-container">

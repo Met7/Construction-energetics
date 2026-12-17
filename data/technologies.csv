@@ -1,0 +1,157 @@
+﻿id,Stage,Author,Year,Pages,Material cat,Material,Approach,Tool,Description,Unit,mh/unit,Conversions,Formula,Input1 name,Param1,Locality,Tech note
+Xie 2015 100,Extraction,Xie,2015,,Earth,Silt loam,Digging,Stone,,m3,0.612745098,,,,,southeastern China,
+Xie 2015 200,Extraction,Xie,2015,,Earth,Silt loam,Digging,Bone,,m3,1.700680272,,,,,southeastern China,
+manual,Any,-,,,Any,Any,Any,Any,Set manually,m3,1,1 unit/m3; 1 t/m3; 1 m2/m3,Multiply,Performance (mh/m3),,,
+Brysbaert 2015 100,Extraction,Brysbaert,2015,94,Stone,Limestone,Quarrying,Unspecified,Masonry blocks,m3,10,0.37 t/m3,,,,Greece,
+Brysbaert 2015 200,Transportation,Brysbaert,2015,94,Stone,Limestone,Pulling,Oxen,Oxen handlers,t*m,0.007,2.7 m3/t,Multiply,distance,,Greece,
+Brysbaert 2015 300,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"Guiding pair/yoke of oxen, 1km return trip",unit,1,,,,,Greece,
+Brysbaert 2015 400,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"1 yoke cart - 1t, 1km return trip",unit,1,1 t/unit; 2.7 m3/unit,,,,Greece,
+Brysbaert 2015 500,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"4 yoke cart - 3.5t, 1km return trip",unit,4,0.29 t/unit; 0.77 m3/unit,,,,Greece,
+Brysbaert 2015 700,Transportation,Brysbaert,2015,99,Stone,Limestone,Pulling,Unspecified,"2.5t block, pulling up a ramp cca 5m tall",unit,8,0.4 t/unit; 1.08 m3/unit,,,,Greece,
+Brysbaert 2015 600,Placement,Brysbaert,2015,99,Stone,Limestone,Construction,Levers,Moving 2.5t blocks to position,t*m,0.089,2.7 m3/t,Multiply,Distance,,Greece,
+Buccellati 2016 100,Extraction,Buccellati,2016,,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,m3,2.5,,,,,Greece,
+Carrelli 2004 100,Placement,Carrelli,2004,,None,None,Construction,Unspecified,Construction of cell floors,m3,2,,,,,north Honduras,
+Davis  100,Extraction,Davis,,,Earth,Silt loam,Digging,Unspecified,,m3,2.941176471,,,,,Ohio Valley,
+DeLaine 1997 2900,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, <= 1.6m",m3,1.4,,,,,Italy,
+DeLaine 1997 3000,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, > 1.6m",m3,1.5,,,,,Italy,
+DeLaine 1997 200,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,2.5,,,,,Greece,
+DeLaine 1997 800,Extraction,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,9,,,,,Italy,
+DeLaine 1997 900,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,2.5,,,,,Italy,
+DeLaine 1997 1000,Extraction,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,
+DeLaine 1997 1100,Extraction,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.63,,,,,Italy,
+DeLaine 1997 1200,Extraction,DeLaine,1997,113,Stone,Limestone,Unspecified,Iron tools,,m3,10,,,,,Italy,
+DeLaine 1997 1300,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel, skilled",m3,18.2,,,,,Italy,
+DeLaine 1997 1400,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel, unskilled",m3,22.5,,,,,Italy,
+DeLaine 1997 1500,Processing,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,1.2,,,,,Italy,
+DeLaine 1997 1600,Processing,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,3.33,,,,,Italy,
+DeLaine 1997 1700,Processing,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,
+DeLaine 1997 1800,Processing,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.75,,,,,Italy,
+DeLaine 1997 1900,Transportation,DeLaine,1997,268,Any,Any,Loading,Basket,,m3,0.6,,,,,Italy,
+DeLaine 1997 2400,Transportation,DeLaine,1997,111,Stone,Pozzolana,Loading into cart,Manually,,m3,0.5,,,,,Italy,
+DeLaine 1997 2500,Transportation,DeLaine,1997,111,Stone,Tuff,Loading into cart,Manually,,m3,0.6,,,,,Italy,
+DeLaine 1997 2600,Transportation,DeLaine,1997,111,Stone,Selce,Loading into cart,Manually,,m3,0.7,,,,,Italy,
+DeLaine 1997 2700,Transportation,DeLaine,1997,111,Stone,Pumice,Loading into cart,Manually,,m3,0.5,,,,,Italy,
+DeLaine 1997 4300,Transportation,DeLaine,1997,268,Any,Any,Carrying,Basket,Carry 105m; combines # of trips and volume,m3,0.75,0.37 t/m3,Trips and weight,# of trips,0.045,Greece,
+DeLaine 1997 100,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Unskilled,m2,5,,,,,Italy,
+DeLaine 1997 300,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Skilled,m2,1.2,,,,,Italy,
+DeLaine 1997 400,Refinement,DeLaine,1997,268,Intermediary,Lime,Slaking,Unspecified,,m3,12,,,,,Italy,Per volume of quicklime
+DeLaine 1997 500,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For foundations,m3,5.5,,,,,Italy,
+DeLaine 1997 600,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For walls,m3,7,,,,,Italy,
+DeLaine 1997 3100,Placement,DeLaine,1997,268,None,None,Shoring foundations,,,m3,1.5,,,,,Italy,
+DeLaine 1997 3500,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, skilled",m2,0.21,,,,,Italy,
+DeLaine 1997 3600,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, unskilled",m2,0.42,,,,,,
+DeLaine 1997 3700,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, skilled",unit,2.5,,,,,Italy,
+DeLaine 1997 3800,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, unskilled",unit,10,,,,,Italy,
+DeLaine 1997 3900,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Small or simple vault,m2,1,,,,,Italy,
+DeLaine 1997 4000,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Large or complex vault,m2,2,,,,,Italy,
+DeLaine 1997 4100,Placement,DeLaine,1997,111,Stone,Tuff,Unspecified,Unspecified,House construction,m3,10,,,,,Italy,
+DeLaine 1997 4200,Placement,DeLaine,1997,212,Intermediary,Tile,Unspecified,Unspecified,House construction,m2,0.7,,,,,Italy,
+De Haan 2009 100,Extraction,De Haan,2009,3,Stone,Granite,Channeling,Stone hammer,,m3,3846.154,,,,,Various,
+De Haan 2009 200,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,2.5 ton block; both directions,unit,5.333,0.4 t/unit; 1.08 m3/unit,,,,Greece,
+De Haan 2009 300,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,"smaller blocks, per 1t; both directions",unit,2.667,1 t/unit; 2.7 m3/unit,,,,Greece,
+Devolver 2005 100,Placement,Devolver,2005,169,Intermediary,Mudbrick,Unspecified,Unspecified,House construction,m3,4,,,,,Greece,House construction
+ECAFE 1957 100,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,2.34741784,,,,,India,
+ECAFE 1957 200,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,1.176470588,,,,,India,
+Erasmus 1965 600,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Shovel,,m3,0.6944444444,0.76 t/m3,,,,"Uxmal, Mexico",
+Erasmus 1965 700,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Wooden stick,,m3,1.923076923,0.76 t/m3,,,,"Uxmal, Mexico",
+Erasmus 1965 800,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Wooden pole,,t,2.941176471,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",
+Erasmus 1965 900,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Iron crowbar,,t,1,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",
+Erasmus 1965 1500,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Steel tools,,t,50,,,,,"Uxmal, Mexico",Modern tools
+Erasmus 1965 1600,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Stone tools,,t,166.7,,,,,"Uxmal, Mexico",Guesstimate
+Erasmus 1965 1800,Extraction,Erasmus,1965,290,Earth,Sascab,Digging,Unspecified,,t,8.33,,,,,"Uxmal, Mexico",
+Erasmus 1965 100,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; full 6h,m3*m,0.03314917127,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 200,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; first 5h,m3*m,0.03154574132,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 300,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; full 6h,m3*m,0.02926829268,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 400,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; first 5h,m3*m,0.02840909091,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 1000,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,250m/trip,t*m,0.02105263158,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
+Erasmus 1965 1100,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,500m/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
+Erasmus 1965 1200,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,750m/trip,t*m,0.01289490651,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
+Erasmus 1965 1300,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,On the head,1km/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
+Erasmus 1965 1400,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,Average,t*m,0.01713796058,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",Avg over 250/500/750m
+Erasmus 1965 2300,Transportation,Erasmus,1965,291,Earth,Lime,Carrying,Unspecified,,t*m,0.0125,,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 2400,Transportation,Erasmus,1965,291,Wood,Unspecified,Carrying,Unspecified,,t*m,0.019,,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 500,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,Average of all options,m3*m,0.03053435115,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
+Erasmus 1965 1900,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Plain blocks,m2,80,,,,,"Uxmal, Mexico",Plain blocks
+Erasmus 1965 2000,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Maya designs,m2,160,,,,,"Uxmal, Mexico",Maya designs
+Erasmus 1965 2100,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Plain blocks,m2,240,,,,,"Uxmal, Mexico",Plain blocks
+Erasmus 1965 2200,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Maya designs,m2,480,,,,,"Uxmal, Mexico",Maya designs
+Erasmus 1965 1700,Placement,Erasmus,1965,292,Stone,Any,Masonry construction,Manual,W/ lime and sascab,m3,20,,,,,"Uxmal, Mexico",W/ lime and sascab
+Erasmus 1965 2500,Placement,Erasmus,1965,291,Wood,Unspecified,Stacking,Manual,For lime burning,t,22.2,,,,,"Uxmal, Mexico",
+Erasmus 1965 2600,Placement,Erasmus,1965,291,Stone,Limestone,Stacking,Manual,For lime burning,t,4,,,,,"Uxmal, Mexico",
+Fitzjohn 2013 100,Extraction,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,5.2,,,,,Greece,
+Fitzjohn 2013 200,Placement,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Unspecified,House construction,m3,40,,,,,Greece,
+Gillette 1903 100,Extraction,Gillette,1903,,Earth,Silt loam,Digging,Unspecified,,m3,2.380952381,,,,,North America,
+Hammerstedt 2005 100,Extraction,Hammerstedt,2005,46,Earth,Silt loam,Digging,Flint hoe,,m3,3.448275862,,,,,Ohio Valley,
+Hammerstedt 2005 200,Extraction,Hammerstedt,2005,59,Wood,Any,Unspecified,Unspecified,20cm diameter,unit,0.4166666667,,,,,,
+Hurst 1902 100,Refinement,Hurst,1902,377,Earth,Dirt,Ramming,Unspecified,,m3,0.367,0.37 t/m3,,,,Greece,
+Lancaster 2017 1000,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, low estimate",unit,0.61,,,,,Greece,Complete process; low est.
+Lancaster 2017 1100,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, high estimate",unit,0.94,,,,,Greece,
+Lancaster 2017 1200,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, low estimate",unit,0.31,,,,,Greece,
+Lancaster 2017 1300,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, high estimate",unit,0.52,,,,,Greece,
+Lancaster 2017 1400,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, low estimate",unit,0.31,,,,,Greece,
+Lancaster 2017 1500,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, high estimate",unit,0.52,,,,,Greece,
+Lancaster 2017 100,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,27,,,,,Sicily,< 4.27m; low est.
+Lancaster 2017 200,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,55,,,,,Sicily,4.27-6.71m; low est.
+Lancaster 2017 300,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,82,,,,,Sicily,> 6.71m; low est.
+Lancaster 2017 400,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; low est.,m3,40.5,,,,,Sicily,< 4.27m; low est.
+Lancaster 2017 500,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; high est.,m3,80.85,,,,,Sicily,< 4.27m; high est.
+Lancaster 2017 600,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; low est.,m3,82.5,,,,,Sicily,4.27-6.71m; low est.
+Lancaster 2017 700,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; high est.,m3,162,,,,,Sicily,4.27-6.71m; high est.
+Lancaster 2017 800,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; low est.,m3,123,,,,,Sicily,> 6.71m; low est.
+Lancaster 2017 900,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; high est.,m3,243,,,,,Sicily,> 6.71m; high est.
+Lancaster 2017 1700,Extraction,Lancaster,2017,81,Stone,Sandstone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Sicily,
+Lancaster 2017 2200,Extraction,Lancaster,2017,123,Stone,Limestone,Collecting,Unspecified,,m3,10,,,,,Sicily,
+Lancaster 2017 1700,Transportation,Lancaster,2017,61,Earth,Dirt,Carrying,Basket,"Load, carry 25m",m3,1.63,,,,,,
+Lancaster 2017 1600,Placement,Lancaster,2017,61,Wood,Any,Placement,Manual,Place roof beams,unit,1,,,,,,
+Lancaster 2017 1800,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Sicily,
+Lancaster 2017 1900,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Sicily,
+Lancaster 2017 2000,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Rafter,unit,5,,,,,Sicily,
+Lancaster 2017 2100,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Large beam (Syracuse temple),unit,730,,,,,Sicily,
+Lancaster 2017 2300,Placement,Lancaster,2017,124,Stone,Limestone,Construction,Unspecified,Wall foundations,m3,20,,,,,Sicily,
+Lehner 1997 100,Extraction,Lehner,1997,206–7,Stone,Limestone,Channeling,Iron pick,1 block - 0.37m^3,m3,11.236,,,,,Egypt,
+McCurdy 2016 100,Extraction,McCurdy,2016,,Wood,Any,Unspecified,Unspecified,For straight blocks; 3m x 1m x 0.2m,?,,,,,,,
+Meiggs 1982 100,Refinement,Meiggs,1982,368-9,Wood,Squaring,Sawing,Iron saw,Squaring logs,m2,3.5,,,,,Greece,
+Murakami 2015 400,Extraction,Murakami,2015,269,Stone,Tuff,Unspecified,Unspecified,Tepetate volcanic tuff,m3,5.555555556,,,,,central Mexico,
+Murakami 2015 500,Extraction,Murakami,2015,269,Stone,Breccia,Unspecified,Unspecified,Basaltic breccia,m3,7.575757576,,,,,central Mexico,
+Murakami 2015 600,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Steel tools,,m3,42.10526316,,,,,central Mexico,Original test result
+Murakami 2015 700,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Stone tools,,m3,61.53846154,,,,,central Mexico,Derived from the original test with steel tools by 1:1.5 ratio by Abrams 1994.
+Murakami 2015 800,Refinement,Murakami,2015,269,Earth,Adobe,Unspecified,Unspecified,,m3,7.272727273,,,,,central Mexico,
+Murakami 2015 900,Refinement,Murakami,2015,270,Earth,Mud,Mixing,Shovel,Clay-rich earth,m3,3.755868545,,,,,central Mexico,
+Murakami 2015 1000,Refinement,Murakami,2015,270,Stone,Tuff,Crushing,Stone tools,Tepetate volcanic tuff,m3,100,,,,,central Mexico,
+Murakami 2015 1100,Refinement,Murakami,2015,270,Stone,Breccia,Crushing,Stone tools,,m3,66.66666667,,,,,central Mexico,
+Murakami 2015 1200,Refinement,Murakami,2015,270,Earth,Clay amalgam,Mixing,Shovel,,m3,4.371584699,,,,,central Mexico,
+Murakami 2015 1300,Refinement,Murakami,2015,269,Stone,Lime,Burning,Unspecified,,m3,266.6666667,,,,,central Mexico,
+Murakami 2015 1400,Refinement,Murakami,2015,271,Intermediary,Render,Mixing,Unspecified,,m3,36.36363636,,,,,central Mexico,
+Murakami 2015 1500,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,2.285714286,,,,,central Mexico,
+Murakami 2015 1600,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,7.547169811,,,,,central Mexico,
+Murakami 2015 1700,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4.347826087,,,,,central Mexico,
+Murakami 2015 1800,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4,,,,,central Mexico,
+Murakami 2015 1900,Placement,Murakami,2015,273,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,10.52631579,,,,,central Mexico,
+Murakami 2015 2000,Placement,Murakami,2015,,Stone,Cobble,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,2.285714286,,,,,central Mexico,
+Murakami 2015 2100,Placement,Murakami,2015,271,None,Fill,Laying,Unspecified,,m3,1.194029851,,,,,central Mexico,
+Murakami 2015 2200,Placement,Murakami,2015,271,None,Fill,Laying,Unspecified,,m3,2.162162162,,,,,central Mexico,
+Murakami 2015 2300,Placement,Murakami,2015,273,Intermediary,Lime plaster,Application,Unspecified,"2mm thick, on walls",m2,0.7677543186,,,,,central Mexico,
+Murakami 2015 2400,Placement,Murakami,2015,273,Intermediary,Lime plaster,Base coat,Unspecified,,m2,0.4151530877,,,,,central Mexico,
+Murakami 2015 2500,Placement,Murakami,2015,273,Intermediary,Lime plaster,Smoothing,Unspecified,,m2,0.177383592,,,,,central Mexico,
+Murakami 2015 2600,Placement,Murakami,2015,273,Intermediary,Lime plaster,Polishing,Unspecified,,m2,0.177383592,,,,,central Mexico,
+Murakami 2015 2700,Placement,Murakami,2015,273,Earth,Clay amalgam,Application,Unspecified,"2mm thick, on walls",m3,1.25588697,,,,,central Mexico,
+Pakkanen 2013 100,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Greece,
+Pakkanen 2013 200,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; high est.,m3,25,,,,,Greece,
+Pakkanen 2013 500,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,53.9,,,,,Sicily,< 4.27m; high est.
+Pakkanen 2013 600,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,108,,,,,Sicily,4.27-6.71m; high est.
+Pakkanen 2013 700,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,162,,,,,Sicily,> 6.71m; high est.
+Pakkanen 2013 800,Refinement,Pakkanen,2013,61-2,Wood,Softwood,Sawing,Iron saw,Squaring logs,m2,1.4,,,,,Greece,
+Pakkanen 2013 300,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; low est.,m3,0.7,,,,,Italy,Stone and dirt; low est.
+Pakkanen 2013 400,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; high est.,m3,1.1,,,,,Italy,Stone and dirt; high est.
+Pakkanen 2013 900,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Greece,
+Pakkanen 2013 1000,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Greece,
+Remise 2019 100,Refinement,Remise,2019,,Earth,Adobe,Unspecified,Unspecified,,m3,6.153846154,,,,,Germany,
+Remise 2019 100,Refinement,Remise,2019,,Earth,Adobe,Unspecified,Unspecified,,m3,13.33333333,,,,,Germany,
+Remise 2019 100,Refinement,Remise,2019,,Earth,Adobe,Unspecified,Unspecified,,m3,8.421052632,,,,,Germany,
+Skafida 1994 100,Extraction,Skafida,1994,184,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,unit,15,,,,,Greece,
+Smailes 2011 400,Refinement,Smailes,2011,,Intermediary,Roof panel,Manufacture,Unspecified,,unit,238.4,,,,,Andean region,
+Smailes 2011 500,Placement,Smailes,2011,,Earth,Adobe,Construction,Manual,"Adobe walls, low est.",m3,8.7,,,,,Andean region,
+Smailes 2011 500,Placement,Smailes,2011,,Earth,Adobe,Construction,Manual,"Adobe walls, high est.",m3,11,,,,,Andean region,
+Smailes 2011 500,Placement,Smailes,2011,,Earth,Adobe,Construction,Manual,"Adobe walls, average",m3,9.9,,,,,Andean region,
+Smailes 2011 600,Placement,Smailes,2011,,Intermediary,Roof panel,Construction,Unspecified,Erect roof panels,unit,4,,,,,Andean region,
+Startin 1982 100,Extraction,Startin,1982,,Earth,Chalk,Digging,Unspecified,,m3,1.960784314,,,,,southern England,

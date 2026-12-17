@@ -1,6 +1,7 @@
 # Construction-energetics - Sample projects
 
 These are sample calculations exported from the SW that can be imported back.
+They can also be opened directly in the calculator ("Open a sample project…"); the list and its titles are in `samples.json`.
 
 ## Existing studies
 Brysbaert 2015 - 6.5m Tyrinth walls.json

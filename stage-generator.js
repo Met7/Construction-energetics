@@ -147,7 +147,7 @@ function updateTechTooltip(tooltip, author, year, pages, note) {
 // --------------------------------------
 // ---------------------- TECHNOLOGY DATA
 
-const technologyData = await technologiesHelpers.loadTechnologies();
+const technologyData = await technologiesHelpers.loadTechnologiesFromCsv();
 //console.log(technologyData);
 
 function getApplicableTechnologies(stageName, materialCategory, material, approach = "", tool = "") {
@@ -205,10 +205,24 @@ function getStageMhElement(element) {
   return getStageElement(element).querySelector(".stage-mh-label");
 }
 
-// Stage MH total - value in the header
+// Stage MH total - value in the header.
+// The unrounded number is kept in data-mh, totals are summed from it (not from the label text).
 function setStageMh(stageElement, mhAmount) {
+  mhAmount = Number(mhAmount);
+  if (!Number.isFinite(mhAmount))
+    mhAmount = 0;
+  getStageElement(stageElement).setAttribute("data-mh", mhAmount);
   getStageMhElement(stageElement).innerHTML = helpers.formatEnergy(mhAmount);
   onEnergyChange(stageElement); // in job-generator
+}
+
+// Find a technology (study row) by its id, in any stage. Used to check imported projects.
+function findTechnologyById(id) {
+  for (const stageTechnologies of Object.values(technologyData))
+    for (const tech of stageTechnologies)
+      if (tech.id == id)
+        return tech;
+  return null;
 }
 
 // --------------------------------------
@@ -317,6 +331,10 @@ function createStage(stageData) {
     htmlHelpers.createElement("label", "", "Converted rate:"), 
     htmlHelpers.createElement("p", "total-speed", htmlHelpers.emptySelectText)
   ], columnCount));
+  // the whole calculation written out, so it can be checked by hand
+  row = htmlHelpers.createTableRow("Calculation:", [htmlHelpers.createElement("p", "calc-explanation", htmlHelpers.emptySelectText)], columnCount, [1, 4]);
+  row.classList.add("calc-row");
+  stageTable.appendChild(row);
     
   stageBody.appendChild(stageTable);
   stageDiv.appendChild(stageBody);
@@ -520,7 +538,7 @@ function setStageUnit(stageElement, materialCategory, material, jobUnit, jobAmou
     unitConversionInput.value = '';
   }
   else {
-    unitConversionInput.value = Number(conversionFactor.toFixed(2));
+    unitConversionInput.value = Number(conversionFactor.toFixed(4)); // 4 decimals, so recalculating from the field gives the same result
   }
   
   conversionUnitLabel.innerHTML = helpers.formatUnit(techUnit) + "/" + helpers.formatUnit(jobUnit);
@@ -550,12 +568,19 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
     jobAmount = getJobAmount(stageElement);
   if (speed == -1)
     speed = htmlHelpers.getSelectValue(studySelect);
-  
+  if (speed == -1 || speed === "") { // no study selected (e.g. a saved study no longer exists) - nothing to count
+    convertedSpeedP.innerHTML = htmlHelpers.emptySelectText;
+    writeCalculation(stageElement, studySelect, jobAmount, jobUnit, -1, conversionFactor, "", 0);
+    setStageMh(stageElement, 0);
+    return;
+  }
+
   const convertedSpeed = speed * conversionFactor;
   convertedSpeedP.innerHTML = helpers.formatNumber(convertedSpeed, false) + " h/" + helpers.formatUnit(jobUnit);
   
   let extraModifier = 1; // modifier of the base value, such as distance
   let extraValue = 0; // additional value independent of the base
+  let formulaText = ""; // the formula part of the written-out calculation
   
   // Special formulas, i.e. for speed in some studies
   let formula = htmlHelpers.getSelectData(studySelect, "formula");
@@ -567,6 +592,7 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
       //console.log("Modifier params");
       //console.log("params[name]: " + params[0].name + ", params[value]: " + params[0].value );
       extraModifier = params[0].value;
+      formulaText = " × " + helpers.formatPrecise(extraModifier) + " (" + params[0].name + ")";
     }
     else if (formula == "H-1") {
       console.log("Evaluating H-1");
@@ -574,6 +600,7 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
       if (params[0].name != "Height") throw new Error("Wrong parameter for H-1");
       
       extraModifier = params[0].value > 1 ? params[0].value - 1 : 0; // the formula uses height-1
+      formulaText = " × (" + helpers.formatPrecise(params[0].value) + " − 1) (" + params[0].name + " − 1)";
     }
     else if (formula == "Trips and weight") {
       console.log("Evaluating Trips and weight");
@@ -583,6 +610,7 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
 	  const extraParams = getAdditionalFormulaParameters(studySelect);
       console.log("extraParam: "+ extraParams[0]);
       extraValue = params[0].value * extraParams[0];
+      formulaText = " + " + helpers.formatPrecise(params[0].value) + " (" + params[0].name + ") × " + helpers.formatPrecise(extraParams[0]) + " h";
     }
     else
       throw new Error("Unknown formula: " + formula);
@@ -594,9 +622,60 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
     // }
   }
   
-  const totalMh = helpers.formatEnergy(jobAmount * convertedSpeed * extraModifier + extraValue);
+  const totalMh = jobAmount * convertedSpeed * extraModifier + extraValue;
   console.log("Amount: "+ jobAmount + ", convertedSpeed: " + convertedSpeed + ", extraModifier: " + extraModifier + ", extraValue: " + extraValue + ", Mh: " + totalMh);
+  writeCalculation(stageElement, studySelect, jobAmount, jobUnit, speed, conversionFactor, formulaText, totalMh);
   setStageMh(stageElement, totalMh);
+}
+
+// e.g. "120 m³ × 2.5 h/m³ × 1 m³/m³ × 300 (Distance) = 750 MH"
+function writeCalculation(stageElement, studySelect, jobAmount, jobUnit, speed, conversionFactor, formulaText, totalMh) {
+  const explanationP = stageElement.querySelector(".calc-explanation");
+  if (!explanationP)
+    return;
+  const techUnit = htmlHelpers.getSelectData(studySelect, "unit");
+  if (!techUnit || speed == -1 || speed === "") {
+    explanationP.innerHTML = htmlHelpers.emptySelectText;
+    return;
+  }
+  const n = (value) => helpers.formatPrecise(value === "" ? 0 : value);
+  let text = n(jobAmount) + " " + helpers.formatUnit(jobUnit) +
+    " × " + n(speed) + " h/" + helpers.formatUnit(techUnit) +
+    " × " + n(conversionFactor) + " " + helpers.formatUnit(techUnit.split("*")[0]) + "/" + helpers.formatUnit(jobUnit) +
+    formulaText + " = <b>" + helpers.formatEnergy(totalMh) + "</b>";
+  if (conversionFactor === "" || conversionFactor === null)
+    text += "<br /><i>The unit conversion factor is missing. Fill it in above.</i>";
+  else if (!jobAmount || jobAmount == 0)
+    text += "<br /><i>Enter the target number of units for the task.</i>";
+  explanationP.innerHTML = text;
+}
+
+// All values of one stage, for the table export.
+function describeStage(stageElement) {
+  const studySelect = stageElement.querySelector(".study-select");
+  const author = htmlHelpers.getSelectData(studySelect, "author") || "";
+  const year = htmlHelpers.getSelectData(studySelect, "year") || "";
+  const citationHtml = author ? studiesHelpers.getStudyCitation(author, year) : "";
+  const citationElement = document.createElement("span");
+  citationElement.innerHTML = citationHtml;
+  const extraInputs = getExtraParameters(stageElement).map((p) => p.name + " = " + p.value).join("; ");
+  return {
+    "stage": getStageName(getStageElement(stageElement)),
+    "approach": htmlHelpers.getSelectText(stageElement.querySelector(".approach-select")),
+    "tool": htmlHelpers.getSelectText(stageElement.querySelector(".tool-select")),
+    "studyId": htmlHelpers.getSelectData(studySelect, "id") || "",
+    "study": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectText(studySelect) : "",
+    "author": author,
+    "year": year,
+    "pages": htmlHelpers.getSelectData(studySelect, "pages") || "",
+    "citation": citationElement.textContent,
+    "rate": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectValue(studySelect) : "",
+    "rateUnit": htmlHelpers.getSelectData(studySelect, "unit") || "",
+    "conversionFactor": stageElement.querySelector(".unit-conversion").value,
+    "formula": htmlHelpers.getSelectData(studySelect, "formula") || "",
+    "extraInputs": extraInputs,
+    "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0)
+  };
 }
 
 // --------------------------------------
@@ -732,6 +811,8 @@ function getJobAmount(element) {
 
 export {
   setEnergyChangeFunction,
+  findTechnologyById,
+  describeStage,
   createStage,
   setStageMaterial,
   setStageUnit,

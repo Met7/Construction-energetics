@@ -7,6 +7,16 @@ function formatNumber(number) {
   return numberWithCommas(Number(Number(number).toFixed(2)));
 }
 
+// Enough digits to redo a calculation by hand: 4 significant digits for small numbers
+// (0.089, 0.6127), 2 decimals for large ones (252,384).
+function formatPrecise(number) {
+  number = Number(number);
+  if (!Number.isFinite(number))
+    return "?";
+  const rounded = Math.abs(number) >= 1000 ? Number(number.toFixed(2)) : Number(number.toPrecision(4));
+  return rounded.toLocaleString("en-US", { maximumFractionDigits: 10 });
+}
+
 function formatEnergy(energy) {
   if (typeof(energy) != "number") // energy.isNaN()
     return energy;
@@ -37,6 +47,7 @@ function strEq(str1, str2) {
 
 export {
   formatNumber,
+  formatPrecise,
   formatEnergy,
   unformatEnergy,
   formatUnit,

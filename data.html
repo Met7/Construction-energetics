@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" type="image/png" href="image/favicon.png">
+    <title>Data &amp; sources - Construction Energetics Calculator</title>
+  </head>
+  <body>
+    <nav id="top-nav">
+      <span class="nav-title">Construction Energetics Calculator</span>
+      <a href="index.html">Calculator</a>
+      <a href="data.html" class="current">Data &amp; sources</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <div id="data-notice-area"></div>
+
+    <div class="text-page">
+      <h1>Data &amp; sources</h1>
+      <p>
+        Every work rate in the calculator comes from a published study. The data is kept in three simple tables (CSV files)
+        that can be opened and edited in Excel, LibreOffice or Google Sheets. No programming is needed.
+      </p>
+
+      <div class="data-summary" id="data-summary">Loading…</div>
+
+      <p>
+        Jump to: <a href="#issues">Problems in the data</a> ·
+        <a href="#technologies">Work rates</a> ·
+        <a href="#studies">Studies</a> ·
+        <a href="#materials">Materials</a> ·
+        <a href="#add-data">How to add a study</a> ·
+        <a href="#test-file">Test your own file</a>
+      </p>
+
+      <h2 id="issues">Problems in the data</h2>
+      <p>
+        <b>Errors</b>: the row is left out of the calculator until it is fixed.
+        <b>Warnings</b>: the row is used, but something is probably not as intended.
+        The line number is the row number when the file is opened in a spreadsheet.
+      </p>
+      <label><input type="checkbox" id="show-warnings" checked> Show warnings</label>
+      <div id="issues-table"></div>
+
+      <h2 id="technologies">Work rates (technologies)</h2>
+      <p>File: <a href="data/technologies.csv" download>data/technologies.csv</a>. Each row is one work rate taken from a study.</p>
+      <p><input type="search" id="technology-search" placeholder="Search (author, material, tool, …)" size="40"> <span id="technology-count"></span></p>
+      <div class="table-scroll" id="technologies-table"></div>
+
+      <h2 id="studies">Studies (citations)</h2>
+      <p>File: <a href="data/studies.csv" download>data/studies.csv</a>. The full citation shown in the calculator for each <i>Author + Year</i>.</p>
+      <div id="studies-table"></div>
+
+      <h2 id="materials">Materials</h2>
+      <p>
+        File: <a href="data/materials.csv" download>data/materials.csv</a>. The materials a task can be made of, and their density,
+        which the calculator uses to convert between m<sup>3</sup> and tons when a study doesn't say how.
+        A row without a material is the default density for the whole category.
+      </p>
+      <div id="materials-table"></div>
+
+      <h2 id="add-data">How to add a study</h2>
+      <ol>
+        <li>Download <a href="data/technologies.csv" download>technologies.csv</a> (and <a href="data/studies.csv" download>studies.csv</a> if the study is new).</li>
+        <li>Open it in Excel, LibreOffice or Google Sheets. Add one row per work rate. Copying a similar existing row and changing it is the easiest way.</li>
+        <li>For a new study, add a row to <i>studies.csv</i> with the author, year and full citation.</li>
+        <li>Save as CSV. In Excel choose <i>CSV UTF-8 (Comma delimited)</i> if it is offered; other CSV types work too.</li>
+        <li>Check it below in <a href="#test-file">Test your own file</a>. The page lists any problems with line numbers, and you can try the new rates in the calculator. Only your browser is affected.</li>
+        <li>When it works, send the file to the maintainer. If you have access to the GitHub repository, you can upload it there yourself: open the
+          <a href="https://github.com/Met7/Construction-energetics/tree/main/data">data folder</a>, then <i>Add file → Upload files</i>, and confirm.
+          The website updates by itself within a few minutes.</li>
+      </ol>
+      <p>
+        The columns have the same names as the project's "SW data" sheet, so an export of that sheet can be used directly.
+        If the file has an <code>In SW</code> column, only rows with <code>1</code> in it are used.
+      </p>
+      <h3>Columns of technologies.csv</h3>
+      <div id="columns-table"></div>
+
+      <h2 id="test-file">Test your own file</h2>
+      <p>
+        Choose an edited file. It replaces the published one <b>only in this browser</b>, so you can check it on this page
+        and try it in the calculator. Nobody else sees it, and you can go back to the published data at any time.
+      </p>
+      <div class="panel" id="test-file-panel"></div>
+    </div>
+  </body>
+  <script type="module" src="data-page.js"></script>
+</html>

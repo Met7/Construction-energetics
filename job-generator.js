@@ -2,12 +2,12 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import * as materialsHelpers from "./helpers/materials-helpers.js"; 
 import { loadFile } from "./data-handler.js";
-import { createStage, setEnergyChangeFunction, setStageMaterial, setStageUnit, setStageAmount, saveStage, loadStage } from "./stage-generator.js";
+import { createStage, setEnergyChangeFunction, setStageMaterial, setStageUnit, setStageAmount, saveStage, loadStage, describeStage } from "./stage-generator.js";
 
 // event for manual triggering
 const event = new CustomEvent("change", { "detail": "MaterialCategory manual trigger" });
 
-const materialsData = await loadFile('materials');
+const materialsData = materialsHelpers.getMaterialsData();
 //console.log(materialsData);
 
 var jobCount = 1;
@@ -122,11 +122,13 @@ function recalculateJobEnergy(jobElement) {
 
   const stageElements = getStageElements(jobElement);
   for (let stageElement of stageElements) {
-    const mhLabel = stageElement.querySelector(".stage-mh-label");
-    const energy = helpers.unformatEnergy(mhLabel.innerText);
+    // unrounded value stored by the stage; the label text is only a fallback
+    const storedMh = stageElement.getAttribute("data-mh");
+    const energy = storedMh !== null ? Number(storedMh) : helpers.unformatEnergy(stageElement.querySelector(".stage-mh-label").innerText);
     totalJobEnergy += energy;
   }
   
+  jobElement.setAttribute("data-mh", totalJobEnergy);
   jobElement.querySelector(".job-mh-label").innerText = helpers.formatEnergy(totalJobEnergy);
   onEnergyChange();
 }
@@ -213,6 +215,19 @@ function loadJob(jobElement, jobSave) {
     content.classList.remove("open");
   else
     content.classList.add("open");
+}
+
+// Task and all its stages as plain values, for the table export.
+function describeJob(jobElement) {
+  return {
+    "name": jobElement.querySelector(".job-name-input").value,
+    "materialCategory": htmlHelpers.getSelectText(jobElement.querySelector(".material-category-select")),
+    "material": htmlHelpers.getSelectText(jobElement.querySelector(".material-select")),
+    "unit": htmlHelpers.getSelectText(jobElement.querySelector(".unit-select")),
+    "amount": jobElement.querySelector(".amount-input").value,
+    "stages": Array.from(getStageElements(jobElement)).map(describeStage),
+    "mh": Number(jobElement.getAttribute("data-mh") || 0)
+  };
 }
 
 // --------------------------------------
@@ -381,6 +396,7 @@ function setSortFunctions(up, down) {
 
 export { 
   createJob,
+  describeJob,
   saveJob,
   loadJob,
   setJobEnergyChangeFunction,
