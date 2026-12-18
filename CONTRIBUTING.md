@@ -20,6 +20,7 @@ If the sheet has an `In SW` column, only rows with `1` are used.
 ## Rules worth knowing
 
 - `id` must be unique; saved projects refer to it, so don't change the id of a row that is in use.
+- Saved projects also find a study by its `Stage`, `Material cat`, `Material`, `Approach` and `Tool`, so changing these on a row that is in use makes it disappear from those projects. `python tests/run.py` checks this for the sample projects.
 - `Material cat` + `Material` must exist in `materials.csv` (or be `Any`), otherwise the row is never offered.
 - `Unit` is `t`, `m3`, `m2` or `unit`, optionally followed by `*m` for rates per meter (e.g. `t*m`).
 - Conversions: `0.37 t/m3` means "when the task is in t, multiply the rate (per m3) by 0.37".

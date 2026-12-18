@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tests - Construction energetics</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2em; max-width: 70em; }
+    #summary { font-size: 1.3em; font-weight: bold; }
+    #summary.pass { color: #1a7f37; }
+    #summary.fail { color: #c62828; }
+    h2 { font-size: 1.05em; margin: 1.2em 0 0.3em; }
+    .result { margin: 0.1em 0; }
+    .result.ok::before { content: "✓ "; color: #1a7f37; }
+    .result.bad::before { content: "✗ "; color: #c62828; }
+    .message { white-space: pre-wrap; color: #c62828; margin: 0.2em 0 0.5em 1.5em; font-family: monospace; }
+    #report { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Tests</h1>
+  <p>Checks of the calculator code, the data files and the sample projects.
+    Open this page from a local server (see <code>tests/run.py</code>), the same way as the calculator.</p>
+  <p id="summary">Running…</p>
+  <div id="results"></div>
+  <!-- plain text for tests/run.py -->
+  <pre id="report"></pre>
+
+  <script type="module">
+    import { run } from "./tests/framework.js";
+
+    const results = document.getElementById("results");
+    const summary = document.getElementById("summary");
+    const report = document.getElementById("report");
+    let lastGroup = null;
+    const lines = [];
+
+    function show(result) {
+      if (result.group !== lastGroup) {
+        lastGroup = result.group;
+        const h = document.createElement("h2");
+        h.textContent = result.group;
+        results.appendChild(h);
+        lines.push("", "## " + result.group);
+      }
+      const p = document.createElement("div");
+      p.className = "result " + (result.ok ? "ok" : "bad");
+      p.textContent = result.name;
+      results.appendChild(p);
+      lines.push((result.ok ? "ok   " : "FAIL ") + result.name);
+      if (!result.ok) {
+        const m = document.createElement("div");
+        m.className = "message";
+        m.textContent = result.message;
+        results.appendChild(m);
+        lines.push("     " + result.message.replace(/\n/g, "\n     "));
+      }
+    }
+
+    try {
+      // each file registers its tests when imported
+      await import("./tests/csv.test.js");
+      await import("./tests/helpers.test.js");
+      await import("./tests/data-loader.test.js");
+      await import("./tests/conversions.test.js");
+      await import("./tests/data.test.js");
+      await import("./tests/samples.test.js");
+
+      const { passed, failed } = await run(show);
+      summary.textContent = failed ? `${failed} failed, ${passed} passed` : `All ${passed} tests passed`;
+      summary.className = failed ? "fail" : "pass";
+      lines.push("", "SAMPLE_TOTALS " + JSON.stringify(window.measuredSampleTotals || {}));
+      lines.push("RESULT: " + (failed ? "FAIL" : "PASS") + ` (${passed} passed, ${failed} failed)`);
+    } catch (e) {
+      summary.textContent = "The tests could not run: " + e;
+      summary.className = "fail";
+      lines.push("RESULT: ERROR " + ((e && e.stack) || e));
+    }
+    report.textContent = lines.join("\n");
+    document.body.setAttribute("data-done", "1");
+  </script>
+</body>
+</html>

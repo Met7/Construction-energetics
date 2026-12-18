@@ -40,6 +40,26 @@ python -m http.server 8000
 
 then open http://localhost:8000.
 
+## Tests
+
+```
+python tests/run.py
+```
+
+runs `tests.html` in headless Chrome or Edge and prints the results (exit code 0 = all passed).
+The same page can be opened in a browser at http://localhost:8000/tests.html while the server above runs.
+
+The tests check:
+- the CSV reader, number parsing and formatting;
+- the data checks with small made-up tables, one rule at a time;
+- unit conversions with the real densities;
+- the published data: no errors or warnings, unique ids, and the values checked against the sources in the data review;
+- every sample project, opened in the real calculator: each stage's man-hours are recalculated independently
+  and must match, and each project total must match `tests/sample-totals.json`.
+
+When a data correction is meant to change the sample totals, check the new totals, then store them with
+`python tests/run.py --update-totals`.
+
 ## Code overview
 
 | File | Role |
@@ -52,4 +72,5 @@ then open http://localhost:8000.
 | `helpers/materials-helpers.js` | unit conversions |
 | `data.html`, `data-page.js` | the Data & sources page |
 | `data/stages.json` | the stage types and their order |
+| `tests.html`, `tests/` | the tests (see above) |
 | `other/legacy/` | the previous JSON data format and the script that generated it |
