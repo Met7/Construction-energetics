@@ -105,6 +105,9 @@ function saveProject(index = -1, name = "") {
 // Puts project data on the page (replacing what is there).
 function loadProjectData(projectData) {
   const jobsContainer = document.querySelector("#jobs-container");
+  // panels appear in their saved state at once, without the open/close animation
+  jobsContainer.classList.add("loading");
+  setTimeout(() => jobsContainer.classList.remove("loading"), 50);
   clearAllJobs(jobsContainer);
   jobId = 1;
   // reverse sort, prepending will put it back in order (on a copy, the stored data stays as it is)
@@ -190,6 +193,25 @@ function restoreDraft() {
   }
 }
 
+// Opening or closing a panel is remembered at once in the saved project (it is not a change
+// that needs "Save"), so the project opens the next time the way it was left.
+function rememberCollapsed() {
+  saveDraft();
+  if (currentProjectIndex == -1)
+    return;
+  const storedJobs = sortedJobs(projects[currentProjectIndex].data.jobs);
+  const pageJobs = collectProjectData().jobs;
+  if (storedJobs.length != pageJobs.length)
+    return; // tasks were added or removed: the state is saved with the next "Save"
+  storedJobs.forEach((storedJob, i) => {
+    storedJob.collapsed = pageJobs[i].collapsed;
+    const storedStages = storedJob.stages || [];
+    if (storedStages.length == pageJobs[i].stages.length)
+      storedStages.forEach((stage, j) => stage.collapsed = pageJobs[i].stages[j].collapsed);
+  });
+  saveToStorage();
+}
+
 // "unsaved changes" next to the project name
 function updateUnsavedLabel() {
   const label = document.getElementById("unsaved-label");
@@ -209,13 +231,21 @@ function sortedJobs(jobs) {
   return [...jobs].sort((job1, job2) => job1.sortIndex - job2.sortIndex);
 }
 
-// collapsing a panel is not a change worth saving; the order is compared by position
+// collapsing a panel is not a change worth saving; the order is compared by position.
+// An empty select reads "Choose..." or "N/A" depending on what was filled before it: both mean nothing chosen.
 function withoutCollapsed(job) {
   const copy = JSON.parse(JSON.stringify(job));
   delete copy.collapsed;
   delete copy.sortIndex;
-  for (const stage of copy.stages || [])
+  for (const key of ["material-category", "material", "unit"])
+    if (htmlHelpers.isEmptyOption(copy[key]))
+      copy[key] = "";
+  for (const stage of copy.stages || []) {
     delete stage.collapsed;
+    for (const key of ["approach", "tool"])
+      if (htmlHelpers.isEmptyOption(stage[key]))
+        stage[key] = "";
+  }
   return copy;
 }
 
@@ -604,6 +634,7 @@ function main() {
   // typing a name or changing a select also counts as a change
   jobsContainer.addEventListener("input", scheduleDraftSave);
   jobsContainer.addEventListener("change", scheduleDraftSave);
+  jobsContainer.addEventListener("collapsible-toggle", rememberCollapsed);
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);
   createSampleSelect();

@@ -64,6 +64,10 @@ and when you move the mouse over it (hover) */
   max-height: 0;
 }
 
+.loading .collapsible-content {
+  transition: none;
+}
+
 .collapsible-content.short.open {
     max-height: 600px; /* An arbitrarily large value */
 }

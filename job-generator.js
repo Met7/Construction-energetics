@@ -330,7 +330,19 @@ function createJob(jobId, loading = false) {
   });
   headerRightSide.appendChild(buttonUp);
   headerRightSide.appendChild(buttonDown);
-  
+
+  let buttonDelete = htmlHelpers.createElement("button", ["icon-button", "icon-button-delete-white"], "");
+  buttonDelete.title = "Delete task";
+  buttonDelete.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const name = input.value.trim();
+    if (!confirm("Delete the task" + (name ? " \"" + name + "\"" : "") + " and all its stages?"))
+      return;
+    jobDiv.remove();
+    onEnergyChange();
+  });
+  headerRightSide.appendChild(buttonDelete);
+
   jobHeader.appendChild(headerRightSide);
   
   jobDiv.appendChild(jobHeader);

@@ -27,6 +27,8 @@ function makeCollapsible(element, startOpen = true) {
         content.classList.remove('open');
     else
         content.classList.add('open');
+    // lets the page remember which panels are open
+    element.dispatchEvent(new CustomEvent("collapsible-toggle", { bubbles: true }));
   });
   
   if (startOpen)
