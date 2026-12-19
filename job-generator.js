@@ -2,7 +2,8 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import * as materialsHelpers from "./helpers/materials-helpers.js"; 
 import { loadFile } from "./data-handler.js";
-import { createStage, setEnergyChangeFunction, setStageMaterial, setStageUnit, setStageAmount, saveStage, loadStage, describeStage } from "./stage-generator.js";
+import { enableDragReorder } from "./helpers/reorder.js";
+import { sameStageKind, updateStageArrows, createStage, setEnergyChangeFunction, setStageMaterial, setStageUnit, setStageAmount, saveStage, loadStage, describeStage } from "./stage-generator.js";
 
 // event for manual triggering
 const event = new CustomEvent("change", { "detail": "MaterialCategory manual trigger" });
@@ -376,6 +377,10 @@ function createJob(jobId, loading = false) {
 	createDefaultStages(jobTable, stageTemplates);
   
   jobBody.appendChild(jobTable);
+  // stages of the same kind can change places (by arrows or by dragging the header)
+  enableDragReorder(jobTable, { handle: ".stage-header", sameGroup: sameStageKind });
+  new MutationObserver(() => updateStageArrows(jobTable)).observe(jobTable, { childList: true });
+  updateStageArrows(jobTable);
   
   // Create stage buttons
   const jobFooter = htmlHelpers.createElement("div", "job-footer");

@@ -3,6 +3,7 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as materialsHelpers from "./helpers/materials-helpers.js"; 
 import * as studiesHelpers from "./helpers/studies-helpers.js";
 import * as technologiesHelpers from "./helpers/technologies-helpers.js"; 
+import { moveItem } from "./helpers/reorder.js";
                    
 const defaultTechTooltip = "No study selected";                   
 const worksForAllText = "Any";
@@ -245,10 +246,29 @@ function createStage(stageData) {
     removeStage(stageDiv);
   });
   const mhLabel = htmlHelpers.createElement("p", "stage-mh-label", helpers.formatEnergy(0));
+  // chosen approach and tool, filled in by updateStageChoice
+  stageNameLabel.appendChild(htmlHelpers.createElement("span", "stage-choice", ""));
+  
+  // move among the stages of the same kind (the order of the kinds stays fixed)
+  const moveStage = (direction) => moveItem(stageDiv.closest("tr"), direction, sameStageKind);
+  let buttonUp = htmlHelpers.createElement("button", ["icon-button", "icon-button-small-arrow-up", "stage-up"], "");
+  buttonUp.title = "Move up";
+  buttonUp.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moveStage(-1);
+  });
+  let buttonDown = htmlHelpers.createElement("button", ["icon-button", "icon-button-small-arrow-down", "stage-down"], "");
+  buttonDown.title = "Move down";
+  buttonDown.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moveStage(1);
+  });
   
   stageHeader.appendChild(stageNameLabel);
   const headerRightSide = htmlHelpers.createElement("div", "stage-header-right-side");
   headerRightSide.appendChild(mhLabel);
+  headerRightSide.appendChild(buttonUp);
+  headerRightSide.appendChild(buttonDown);
   headerRightSide.appendChild(delButton);
   stageHeader.appendChild(headerRightSide);
   stageDiv.appendChild(stageHeader);
@@ -310,9 +330,11 @@ function createStage(stageData) {
   approachSelect.addEventListener("change", () => {
     //clearStage(stageTable, approachSelect);
     chooseStageApproach(stageData.stageName, toolSelect, htmlHelpers.getSelectText(approachSelect));
+    updateStageChoice(stageDiv);
   });
   toolSelect.addEventListener("change", () => {
     chooseStageTool(stageData.stageName, studySelect, htmlHelpers.getSelectText(approachSelect), htmlHelpers.getSelectText(toolSelect));
+    updateStageChoice(stageDiv);
   });
   
   // output fields
@@ -342,6 +364,32 @@ function createStage(stageData) {
   htmlHelpers.makeCollapsible(stageHeader); // must be done after the content (stageBody) exists
  
   return stageDiv;
+}
+
+// Shows the chosen approach and tool next to the stage name.
+function updateStageChoice(stageDiv) {
+  const choices = [".approach-select", ".tool-select"]
+    .map((selector) => htmlHelpers.getSelectText(stageDiv.querySelector(selector)))
+    .filter((text) => !htmlHelpers.isEmptyOption(text));
+  stageDiv.querySelector(".stage-choice").textContent = choices.length ? "(" + choices.join(", ") + ")" : "";
+}
+
+// Two rows of the job table hold stages of the same kind (e.g. two Extractions).
+function sameStageKind(rowA, rowB) {
+  const a = rowA.querySelector(":scope > td > .stage"), b = rowB.querySelector(":scope > td > .stage");
+  return !!a && !!b && a.getAttribute("data-stage") === b.getAttribute("data-stage");
+}
+
+// Hides the arrows of stages that have no stage of the same kind to swap with on that side.
+function updateStageArrows(jobTable) {
+  for (const row of jobTable.children) {
+    const stage = row.querySelector(":scope > td > .stage");
+    if (!stage)
+      continue;
+    const up = stage.querySelector(".stage-up"), down = stage.querySelector(".stage-down");
+    up.classList.toggle("no-swap", !(row.previousElementSibling && sameStageKind(row, row.previousElementSibling)));
+    down.classList.toggle("no-swap", !(row.nextElementSibling && sameStageKind(row, row.nextElementSibling)));
+  }
 }
 
 // --------------------------------------
@@ -810,6 +858,8 @@ function getJobAmount(element) {
 }
 
 export {
+  sameStageKind,
+  updateStageArrows,
   setEnergyChangeFunction,
   findTechnologyById,
   describeStage,

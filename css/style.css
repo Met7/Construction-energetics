@@ -204,19 +204,45 @@ button.project-menu-button {
   position: relative; /* so a moving task can be drawn above the others */
 }
 
-/* task being dragged by its header */
+/* task or stage being dragged by its header */
 .job.dragging {
   z-index: 10;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
-body.dragging-job {
+body.dragging-panel {
   user-select: none;
   cursor: grabbing;
   overflow-anchor: none; /* don't let the browser scroll when tasks change places */
 }
 
-body.dragging-job .job-header {
+/* stage rows: the table row moves, the stage inside carries the look */
+.job-table > tr {
+  position: relative;
+}
+
+.job-table > tr.dragging {
+  z-index: 10;
+}
+
+.job-table > tr.dragging .stage {
+  background-color: #f1f1f1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* arrow with no stage of the same kind to swap with */
+button.icon-button.no-swap {
+  visibility: hidden;
+}
+
+/* approach and tool chosen in the stage, shown in its header */
+.stage-choice {
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+body.dragging-panel .stage-header,
+body.dragging-panel .job-header {
   cursor: grabbing;
 }
 

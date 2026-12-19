@@ -1,5 +1,6 @@
 import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
+import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
 import { findTechnologyById } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
@@ -611,156 +612,6 @@ function sortJobDown(oldJobDiv) {
   swapJobs(oldJobDiv, otherJobDiv);
 }
 
-const reorderDuration = 250; // ms
-
-// Runs change() (which moves children of the container around) and slides the children
-// from where they were shown to their new place. skip: a child to leave alone (the dragged one).
-function animateReorder(container, change, skip = null) {
-  const items = [...container.children].filter(el => el !== skip);
-  const before = new Map(items.map(el => [el, el.getBoundingClientRect().top])); // as shown, mid-animation included
-  change();
-  const moved = [];
-  for (const el of items) {
-    el.style.transition = "none";
-    el.style.transform = "";
-    const delta = before.get(el) - el.getBoundingClientRect().top;
-    if (Math.abs(delta) < 0.5)
-      continue;
-    el.style.transform = `translateY(${delta}px)`;
-    moved.push(el);
-  }
-  if (!moved.length)
-    return;
-  container.offsetHeight; // apply the start positions before turning the transition on
-  for (const el of moved) {
-    el.style.transition = `transform ${reorderDuration}ms ease`;
-    el.style.transform = "";
-    el.addEventListener("transitionend", () => { el.style.transition = ""; }, { once: true });
-  }
-}
-
-// Drag a task by its header to a new place. Starts after the pointer moves a few pixels,
-// so a plain click still opens/closes the task; inputs and buttons in the header work as before.
-function enableJobDragging(jobsContainer) {
-  const threshold = 5; // px
-  const edge = 50; // px from the window edge where the page scrolls by itself
-  let drag = null;
-
-  jobsContainer.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || e.pointerType === "touch") // touch keeps scrolling the page; the arrows still work
-      return;
-    const header = e.target.closest(".job-header");
-    if (!header || e.target.closest("input, button, select, textarea"))
-      return;
-    const job = header.closest(".job");
-    if (!job || job.parentNode !== jobsContainer)
-      return;
-    drag = { job, header, pointerId: e.pointerId, startY: e.pageY, lastClientY: e.clientY, started: false, startOrder: [...jobsContainer.children] };
-  });
-
-  jobsContainer.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.pointerId)
-      return;
-    drag.lastClientY = e.clientY;
-    if (!drag.started) {
-      if (Math.abs(e.pageY - drag.startY) < threshold || jobsContainer.children.length < 2)
-        return;
-      startDrag();
-    }
-    e.preventDefault();
-    follow();
-  });
-
-  jobsContainer.addEventListener("pointerup", (e) => { if (drag && e.pointerId === drag.pointerId) endDrag(); });
-  jobsContainer.addEventListener("pointercancel", (e) => { if (drag && e.pointerId === drag.pointerId) endDrag(); });
-
-  function startDrag() {
-    drag.started = true;
-    try { drag.header.setPointerCapture(drag.pointerId); } catch (err) { } // keeps the moves coming when the pointer leaves the header
-    drag.startTop = drag.job.offsetTop;
-    drag.job.style.transition = "none";
-    drag.job.classList.add("dragging");
-    document.body.classList.add("dragging-job");
-    window.getSelection().removeAllRanges(); // text selected by the press before the drag began
-    drag.frame = requestAnimationFrame(step);
-  }
-
-  // every frame while dragging: scroll when the pointer is near the window's top or bottom edge
-  function step() {
-    if (!drag)
-      return;
-    const y = drag.lastClientY;
-    let by = 0;
-    if (y < edge)
-      by = -Math.ceil((edge - y) / 4);
-    else if (y > window.innerHeight - edge)
-      by = Math.ceil((y - window.innerHeight + edge) / 4);
-    if (by) {
-      window.scrollBy(0, by);
-      follow();
-    }
-    drag.frame = requestAnimationFrame(step);
-  }
-
-  // draw the task under the pointer and move it past the neighbours whose middle it crossed
-  function follow() {
-    const y = drag.lastClientY;
-    const job = drag.job;
-    const top = drag.startTop + (y + window.scrollY - drag.startY); // where the task should be drawn
-    const middle = top + job.offsetHeight / 2;
-    let target = null; // element to insert before; undefined = no move
-    let prev = job.previousElementSibling, next = job.nextElementSibling;
-    while (prev && middle < prev.offsetTop + prev.offsetHeight / 2) {
-      target = prev;
-      prev = prev.previousElementSibling;
-    }
-    if (target === null) {
-      let after = null;
-      while (next && middle > next.offsetTop + next.offsetHeight / 2) {
-        after = next;
-        next = next.nextElementSibling;
-      }
-      if (after)
-        target = after.nextElementSibling || "end";
-    }
-    if (target)
-      animateReorder(jobsContainer, () => {
-        if (target === "end")
-          jobsContainer.appendChild(job);
-        else
-          jobsContainer.insertBefore(job, target);
-      }, job);
-
-    job.style.transform = `translateY(${top - job.offsetTop}px)`;
-  }
-
-  function endDrag() {
-    const d = drag;
-    drag = null;
-    if (!d.started)
-      return;
-    cancelAnimationFrame(d.frame);
-    try { d.header.releasePointerCapture(d.pointerId); } catch (err) { }
-    document.body.classList.remove("dragging-job");
-    // the click that ends a drag must not open/close the task
-    const swallow = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
-    window.addEventListener("click", swallow, { capture: true, once: true });
-    setTimeout(() => window.removeEventListener("click", swallow, { capture: true }), 0);
-    // settle into the new place
-    const job = d.job;
-    job.offsetHeight;
-    job.style.transition = `transform ${reorderDuration}ms ease`;
-    job.style.transform = "";
-    setTimeout(() => {
-      job.classList.remove("dragging");
-      job.style.transition = "";
-    }, reorderDuration);
-    const order = [...jobsContainer.children];
-    if (order.some((el, i) => el !== d.startOrder[i]))
-      scheduleDraftSave();
-  }
-}
-
 // --------------------------------------
 // --------------------------------- MAIN
 
@@ -785,7 +636,8 @@ function main() {
   jobsContainer.addEventListener("input", scheduleDraftSave);
   jobsContainer.addEventListener("change", scheduleDraftSave);
   jobsContainer.addEventListener("collapsible-toggle", rememberCollapsed);
-  enableJobDragging(jobsContainer);
+  enableDragReorder(jobsContainer, { handle: ".job-header" }); // drag a task by its header
+  jobsContainer.addEventListener("reorder", scheduleDraftSave); // tasks or stages moved
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);
   createSampleSelect();
