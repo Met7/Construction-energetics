@@ -79,11 +79,11 @@ Man-hours are man-days × the length of the working day the author uses:
 - **Remise 2019:** the Heuneburg mudbrick rate and earth excavation.
 - **Lancaster 2017:** mudbrick manufacture (minimum) and rubble walls of houses.
 - **Skafida 1994:** low estimate for mudbrick making.
-- **Smailes 2011:** adobe brick making, plastering adobe walls.
-- **Abrams 1984 and 1994** (Copan):
+- **Smailes:** adobe brick making, plastering adobe walls (now from his own chapter, see below).
+- **Abrams** (Copan; now Abrams 1989, see below):
   - tuff quarrying, dressing and masonry;
-  - tree felling, lime/plaster production;
-  - rough cobbles, fill, cobble subflooring, plastering.
+  - cobble collecting, lime/plaster production;
+  - rough-cut cobbles, fill, cobble subflooring, plastering.
 - **McCurdy 2016:** painting, solid colour and decorative.
 - **Turner 2018:**
   - the quick guide for digging soil (non-metal or metal tools, loose or compact soil);
@@ -102,9 +102,39 @@ Added after the review from open-access publications; each value is also checked
 
 Found but not added: Elburg et al. 2015 (EXARC Journal, oak felling with stone adzes; no timber volume and unclear crew), and Mesopotamian brick-laying of c. 100 bricks a day (Sievertsen 2014, p. 243) and moulding of 2000 bricks a day (p. 206), which give no brick size. Not accessible: Mathieu & Meyer 1997 (axes), Stocks 2001 (granite working), Russell & Dahlin 2007 (lime burning).
 
+## Second pass: primary sources (19 December 2026)
+
+Rows that had been taken from compilations (mainly Abrams & McCurdy 2019, Table 1.1) were re-taken from the original study wherever it is in the reference folder. Table 1.1 turned out to have several errors.
+
+- **Abrams** (rows renamed Abrams 1989 100–1100; were Abrams 1984/1994, cited after Table 1.1): from Abrams 1989, Table 2.1, p. 70, which gives the rates of his 1984 dissertation.
+  - 400 is **cobble collecting** (7200 kg/p-d), not tree felling: Table 1.1 prints it next to the felling line.
+  - 900 plastering is **10 m2/p-d** (0.8 mh/m2), not 80.
+  - 600 rough-cut cobbles is a shaping task (Dressing), not collecting.
+  - 100 tuff is 750 kg/p-d, now per tonne (6.67 mh/t), so no density is assumed.
+  - 200 dressed masonry 1 m3 per 11.6 p-d (92.8 mh/m3; Table 1.1's 0.086 m3/p-d rounds this).
+  - New 1000/1100: sculpture, simple 70 min per 375 cm2, complex 370 min per 550 cm2. Table 1.1 gives these as 321 and 89 cm2 *per person-day*; they are per hour. Murakami 2015 uses them correctly (x 8 h), so his duplicate rows 2800, 3000 and 3100 were removed in favour of Abrams's.
+  - Day length: Abrams counts 5 h for strenuous and 8 h for moderate work (Abrams & Bolland 1999, pp. 264–265) but does not say which applies to each task; the hours follow Table 1.1 (5 h for tuff, 8 h for the rest). This is the one thing still taken from the compilation.
+- **Smailes** (Year now 2019): from his own chapter in Abrams & McCurdy 2019, pp. 235–264.
+  - 900 adobe making 7.0 p-h/m3 (range 5.2–7.5, p. 244); was 7.27.
+  - 600 erecting a roof panel 4.0 p-h (range 3.2–4.8); Table 1.1's "13–19" is not in the chapter.
+  - 1000 plastering is per **m2** (68.70 m2 = 64.19 m2 of walls + 4.50 m2 of floor, p. 241). His Table 11.5 prints m3, Table 11.6 m2.
+- **Xie 2015 100/200**: from Xie's own Tables 2 and 3 (pp. 73–75), which give hours per m3 directly. Median of the 16 trials per tool in the silt loam fields (I, II, V): stone 0.34, bone 0.30 h/m3 (were 1.37 and 1.70 from Table 1.1). Xie's "digging" is loosening the soil only, in short trials without rests.
+- **Murakami 2015 2000** (construction-cell walls): Murakami uses 1.33 m3/p-d (p. 271), i.e. 6.02 mh/m3. Table 1.1's 3.5 m3/p-d is his retaining-wall rate.
+- **Brysbaert 2015 200** (oxen transport) is Pakkanen's rate: now Pakkanen 2013, n. 45 (0.70 md/t/km from the Price Edict). Value unchanged.
+- **Pakkanen 2013 800**: now cited from Pakkanen himself (n. 50, Columella), not from Lancaster. Value unchanged.
+- **Erasmus 1965 1800** (sascab): 5.71 mh/t = 875 kg per 5-h man-day (informants: 750–1000 kg, p. 290). Was 8.33.
+- **DeLaine 1997 100** (unskilled sawing): 0.3 mh/m2 = 0.25 x skilled (App. 5, p. 268). Was 5.
+
+**Still from a secondary source** (the primary is not in the reference folder):
+- Fitzjohn 2013 100/200, Skafida 1994 100/200, Meiggs 1982 100, Lancaster 2017 2500 (Wulff), Devolver 2005 100, DeLaine 1997 4200 (Erechtheion), all after Lancaster 2017;
+- Carrelli 2004 100, ECAFE 1957 100/200, Startin 1982 100, Davis 100 (Milner et al. 2010), McCurdy 2016 100–300, after Abrams & McCurdy 2019, Table 1.1;
+- Brysbaert 2015 100 (Bessac 2007); Sauvage 1998 100/200 (Sievertsen 2014); Turner 2018 600–800 (Ashbee & Jewell 1998, Coles 1973, Milner et al. 2010).
+
+**Primary in the folder but not yet checked:** Hurst 1902 100 (the Hurst 1905 PDF is a scan without readable text) and Gillette 1903 100 (a scan of 1368 pages without text). Both would need the page found by eye.
+- **Lancaster 2017 2400** (load and carry 25 m, 0.163 md/m3) is DeLaine's tufa rate from Table 6, which Lancaster applies to dirt; it is the same number as DeLaine 1997 4500.
+
 ## Not verified / open questions
 
-- **DeLaine 1997 100** (sawing, 5 mh/m2): not in DeLaine, whose rate is 0.06 d/m2 per pair of sawyers (= row 300). It may be meant as her "up to four times higher" upper bound. Left unchanged because sample projects use it.
 - **DeLaine 1997 4100** (tufa placement, 10 mh/m3): p. 111 has no placement rate.
 - **Fitzjohn 2013:** both rows are cited after Lancaster 2017, p. 64. Fitzjohn 2013 (*World Archaeology* 45, 624–641) itself is not in the reference folder.
 - **DeLaine's "lay brick and core for walls":** App. 5 gives 4.18 + 0.13(h−1) d per m3, but the footnote (c. 1250 bricks a day) reads like m3 per day. Not added until this is clear.
