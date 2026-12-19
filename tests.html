@@ -64,6 +64,7 @@
       await import("./tests/conversions.test.js");
       await import("./tests/data.test.js");
       await import("./tests/samples.test.js");
+      await import("./tests/agent-api.test.js");
 
       const { passed, failed } = await run(show);
       summary.textContent = failed ? `${failed} failed, ${passed} passed` : `All ${passed} tests passed`;

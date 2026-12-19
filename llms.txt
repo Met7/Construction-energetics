@@ -1,0 +1,69 @@
+# Construction Energetics Calculator
+
+> Estimates the man-hours (MH) needed to build an ancient structure from work rates published in
+> experimental, historical and ethnographic studies. Every rate keeps its source.
+
+This file is for AI agents and scripts asked to run a calculation with this calculator.
+Online: https://met7.github.io/Construction-energetics/ (the calculator is index.html; help.html explains the method).
+
+## The model
+
+- A project is a list of tasks. A task has a material (category + material), a unit (t, m3, m2 or unit) and an amount.
+- A task has stages, in this fixed order: Extraction, Processing, Transportation, Refinement, Placement.
+  A task can have several stages of one kind (e.g. two transport legs) and can leave stages out.
+- Each stage uses one study (a work rate, identified by its id, e.g. "Brysbaert 2015 100"):
+  amount × rate × unit conversion factor [× extra input, e.g. a distance] = man-hours.
+- The conversion factor turns the task's unit into the study's unit (e.g. t → m3 from the material's density).
+  Leave it empty and it is worked out from the data; give it only if you have a reason to.
+- Only studies that fit the stage and the material can be used; ask the calculator which ones (see below).
+
+## Running a calculation (JavaScript in the page)
+
+If you can run JavaScript in a browser page (browser automation, devtools, a headless browser),
+open index.html, wait until `window.calculator` exists, and use it. It runs the calculator's own code,
+so the numbers are the same as for a person using the page.
+
+    calculator.stages()                                  // ["Extraction", ...] in their order
+    calculator.materials()                               // { "Stone": ["Limestone", ...], ... }
+    calculator.units()                                   // ["t", "m3", "m2", "unit"]
+    calculator.studies("Extraction", "Stone", "Limestone")
+        // [{ id, approach, tool, rate, unit, description, author, year, pages, note, formula?, extraInput? }]
+        // rate is man-hours per study unit; if extraInput is set, the study needs that value (e.g. distance in m)
+    await calculator.calculate({
+      name: "Limestone wall",
+      jobs: [{
+        name: "Wall", materialCategory: "Stone", material: "Limestone", unit: "m3", amount: 10,
+        stages: [
+          { stage: "Extraction", study: "Brysbaert 2015 100" },
+          { stage: "Transportation", study: "Brysbaert 2015 200", extraInputs: [500] }
+        ]
+      }]
+    })
+        // → { total, unit: "man-hours", tasks: [{ name, ..., mh, stages: [{ stage, studyId, study, rate, rateUnit,
+        //      conversionFactor, extraInputs, mh, author, year, pages, citation }] }], problems: [...] }
+    calculator.results()                                 // the same for whatever the page shows now
+
+`calculate` also accepts an exported project file ({ name, data: { jobs } }) or just a list of tasks.
+Approach and tool are taken from the study when left out. The project is shown on the page, replacing what
+was there (projects saved in the browser are not touched), so a person can look at it and check it.
+
+Always read `problems`. It lists unknown materials, units, stages or study ids, studies that do not fit the
+material, and stages that count 0 MH. A non-empty list usually means the total is not what was asked for.
+
+## Without JavaScript
+
+The data is in plain CSV files (UTF-8): data/technologies.csv (one row per work rate; columns explained on
+data.html), data/studies.csv (full citations) and data/materials.csv (densities in t/m3).
+You can work out a simple case by hand with the formula above, but unit conversions and formula studies are
+easy to get wrong. If you cannot run the page, write the project in the format above as a .json file
+({ "name": ..., "data": { "jobs": [...] } }, using the keys of an exported project: "material-category",
+"material", "unit", "amount", "stages" with "stage", "study", "custom-inputs", "conversion factor") and ask the
+person to load it with Import in the Projects panel.
+
+## Please
+
+- Choose studies from what `calculator.studies()` offers. Never make up a rate.
+- Tell the person which study you chose for each stage and why, and pass on the citations.
+  The choice of study usually changes the result more than anything else.
+- Rates often come from a single experiment or estimate. Present the result as an estimate, not a precise figure.
+- Report everything in `problems`, and any assumption you made (amounts, distances, which stages to include).

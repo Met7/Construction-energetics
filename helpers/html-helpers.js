@@ -20,13 +20,35 @@ function createElement(tag, cssClass = '', text = '') {
   return element;
 }
 
+// Slides a collapsible panel between its current height and its real full height (or 0).
+// The "open" class is still what says whether it is open; this only animates the change.
+// Taller panels take a little longer, so the speed looks about the same.
+function animateCollapse(content, opening) {
+  const from = content.getBoundingClientRect().height; // where it is now, even mid-animation
+  const to = opening ? content.scrollHeight : 0;
+  const duration = Math.round(Math.min(600, 250 + Math.abs(to - from) * 0.25)); // ms
+  content.style.transition = "none";
+  content.style.maxHeight = from + "px";
+  content.offsetHeight; // apply the start height before turning the transition on
+  content.style.transition = `max-height ${duration}ms ease-in-out`;
+  content.style.maxHeight = to + "px";
+  clearTimeout(content.collapseTimer);
+  // afterwards the classes take over again (an open panel can then grow with its content)
+  content.collapseTimer = setTimeout(() => {
+    content.style.transition = "";
+    content.style.maxHeight = "";
+  }, duration + 20);
+}
+
 function makeCollapsible(element, startOpen = true) {
   const content = element.nextElementSibling;
   element.addEventListener("click", function() {
-    if (content.classList.contains('open'))
-        content.classList.remove('open');
-    else
+    const opening = !content.classList.contains('open');
+    animateCollapse(content, opening);
+    if (opening)
         content.classList.add('open');
+    else
+        content.classList.remove('open');
     // lets the page remember which panels are open
     element.dispatchEvent(new CustomEvent("collapsible-toggle", { bubbles: true }));
   });

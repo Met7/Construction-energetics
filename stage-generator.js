@@ -799,6 +799,9 @@ function loadStage(stageElement, saveData/*, stageData*/) {
         select.dispatchEvent(new Event('change'));
         
         setExtraParameters(stageElement, saveData["custom-inputs"]);
+        // recalculate with them, as typing them in does (otherwise they only count once the factor below is set)
+        for (const input of stageElement.getElementsByClassName("custom-input"))
+          input.dispatchEvent(new Event('change'));
         
         if (!htmlHelpers.isEmptyOption(saveData["conversion factor"])) {
           let input = stageElement.querySelector(".unit-conversion");
@@ -858,6 +861,7 @@ function getJobAmount(element) {
 }
 
 export {
+  getApplicableTechnologies,
   sameStageKind,
   updateStageArrows,
   setEnergyChangeFunction,

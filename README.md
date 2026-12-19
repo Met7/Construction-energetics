@@ -16,6 +16,9 @@ The method and a detailed manual are in the original bachelor's thesis.
 All related materials (literature list, extracted data, worksheets) are on this drive:
 https://drive.google.com/drive/folders/1T1QjySXgdcdoUQXGvEwr1nKbOQFhX-7Q
 
+**AI agents and scripts:** see [llms.txt](llms.txt) – the page offers `window.calculator` to run a calculation
+with the calculator's own code.
+
 ## Adding or correcting data
 
 The data is three CSV tables in `data/`, editable in Excel, LibreOffice or Google Sheets:
@@ -55,7 +58,9 @@ The tests check:
 - unit conversions with the real densities;
 - the published data: no errors or warnings, unique ids, and the values checked against the sources in the data review;
 - every sample project, opened in the real calculator: each stage's man-hours are recalculated independently
-  and must match, and each project total must match `tests/sample-totals.json`.
+  and must match, and each project total must match `tests/sample-totals.json`;
+- `window.calculator` (see `llms.txt`): the example from `llms.txt`, error reporting, and every sample project
+  giving the same total through it.
 
 When a data correction is meant to change the sample totals, check the new totals, then store them with
 `python tests/run.py --update-totals`.
@@ -65,6 +70,8 @@ When a data correction is meant to change the sample totals, check the new total
 | File | Role |
 |---|---|
 | `index.html`, `main.js` | page, project list, saving/loading, autosave, table export |
+| `agent-api.js`, `llms.txt` | `window.calculator` for scripts and AI agents, and its instructions |
+| `helpers/reorder.js` | moving tasks and stages (arrows, drag and drop, animation) |
 | `job-generator.js` | a task: material, unit, amount, its stages |
 | `stage-generator.js` | a stage: approach → tool → study, unit conversion, the MH calculation |
 | `helpers/data-loader.js` | reads and checks the CSV data |

@@ -1,6 +1,7 @@
 import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
+import { installAgentApi } from "./agent-api.js";
 import { createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
 import { findTechnologyById } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
@@ -637,6 +638,16 @@ function main() {
   jobsContainer.addEventListener("change", scheduleDraftSave);
   jobsContainer.addEventListener("collapsible-toggle", rememberCollapsed);
   enableDragReorder(jobsContainer, { handle: ".job-header" }); // drag a task by its header
+  // window.calculator for scripts and AI agents (see llms.txt)
+  installAgentApi({
+    loadProject: (data, name) => {
+      loadProjectData(data);
+      currentProjectIndex = -1; // a new, unsaved project
+      displayProjectName(name);
+      saveDraft();
+    },
+    describeTasks: () => Array.from(getJobElements(jobsContainer)).map(describeJob)
+  });
   jobsContainer.addEventListener("reorder", scheduleDraftSave); // tasks or stages moved
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);
