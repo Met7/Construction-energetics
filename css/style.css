@@ -201,6 +201,23 @@ button.project-menu-button {
 
 .job {
   /*padding-bottom: 0px;*/
+  position: relative; /* so a moving task can be drawn above the others */
+}
+
+/* task being dragged by its header */
+.job.dragging {
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+body.dragging-job {
+  user-select: none;
+  cursor: grabbing;
+  overflow-anchor: none; /* don't let the browser scroll when tasks change places */
+}
+
+body.dragging-job .job-header {
+  cursor: grabbing;
 }
 
 .job-header {
