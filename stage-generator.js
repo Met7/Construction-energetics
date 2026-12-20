@@ -777,6 +777,8 @@ function saveStage(stageElement) {
     "approach": htmlHelpers.getSelectText(stageElement.querySelector(".approach-select")),
     "tool": htmlHelpers.getSelectText(stageElement.querySelector(".tool-select")),
     "study": htmlHelpers.getSelectData(stageElement.querySelector(".study-select"), "id"),
+    // the rate used when saved, so a later correction of the data can be pointed out when the project is opened
+    "rate": htmlHelpers.getSelectData(stageElement.querySelector(".study-select"), "id") ? htmlHelpers.getSelectValue(stageElement.querySelector(".study-select")) : "",
     "conversion factor": getConversionFactorText(stageElement),
     "collapsed": stageElement.querySelector(".collapsible-content").classList.contains('open') ? 0 : 1
   };

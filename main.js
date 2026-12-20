@@ -104,6 +104,38 @@ function saveProject(index = -1, name = "") {
   saveDraft();
 }
 
+// After a project was put on the page: stages whose study is no longer in the data (or no longer fits
+// the material), and studies whose rate was corrected since the project was saved. Shown as a notice.
+function reportDataChanges(projectData, projectName) {
+  const savedJobs = sortedJobs(projectData.jobs);
+  const pageJobs = Array.from(getJobElements(document.querySelector("#jobs-container"))).map(describeJob);
+  const missing = [], changed = [];
+  savedJobs.forEach((savedJob, j) => {
+    const pageJob = pageJobs[j];
+    if (!pageJob)
+      return;
+    (savedJob.stages || []).forEach((saved, s) => {
+      const shown = pageJob.stages[s];
+      if (!shown || !saved.study || saved.study == -1)
+        return;
+      const where = "<b>" + escapeHtml(savedJob.name || "Task " + (j + 1)) + "</b> / " + escapeHtml(saved.stage);
+      if (shown.studyId !== saved.study)
+        missing.push(where + ": " + escapeHtml(saved.study));
+      else if (saved.rate !== undefined && saved.rate !== "" && shown.rate !== ""
+               && Math.abs(Number(saved.rate) - Number(shown.rate)) > 1e-12 * Math.max(1, Math.abs(Number(shown.rate))))
+        changed.push(where + ": " + escapeHtml(saved.study) + ", " + escapeHtml(String(Number(saved.rate))) + " → " + escapeHtml(String(Number(shown.rate))) + " h/" + escapeHtml(shown.rateUnit));
+    });
+  });
+  if (!missing.length && !changed.length)
+    return;
+  let html = "<b>" + escapeHtml(projectName || "The project") + "</b>: the data has changed since it was saved.";
+  if (missing.length)
+    html += "<br />These studies are no longer in the data or no longer fit the material, so the stages are empty (choose another study):<br />" + missing.join("<br />");
+  if (changed.length)
+    html += "<br />These rates were corrected, so the result differs from when it was saved (see <a href=\"data.html\">Data &amp; sources</a>):<br />" + changed.join("<br />");
+  showNotice(html, "warning");
+}
+
 // Puts project data on the page (replacing what is there).
 function loadProjectData(projectData) {
   const jobsContainer = document.querySelector("#jobs-container");
@@ -126,6 +158,7 @@ function loadProjectData(projectData) {
 function openProject(index) {
   checkProjectIndex(index, "openProject");
   loadProjectData(projects[index].data);
+  reportDataChanges(projects[index].data, projects[index].name);
   currentProjectIndex = index;
   displayProjectName(projects[index].name);
   saveDraft();
@@ -183,6 +216,7 @@ function restoreDraft() {
     draftRestoring = true;
     loadProjectData(draft.data);
     draftRestoring = false;
+    reportDataChanges(draft.data, draft.name || "Your unsaved work");
     // the index may be stale if the list changed in another tab
     const index = draft.index;
     currentProjectIndex = (index >= 0 && index < projects.length && projects[index].name == draft.name) ? index : -1;
@@ -244,6 +278,7 @@ function withoutCollapsed(job) {
       copy[key] = "";
   for (const stage of copy.stages || []) {
     delete stage.collapsed;
+    delete stage.rate; // comes from the data, not a change by the user (and older saves do not have it)
     for (const key of ["approach", "tool"])
       if (htmlHelpers.isEmptyOption(stage[key]))
         stage[key] = "";
@@ -407,6 +442,7 @@ async function openSample(fileName) {
       throw new Error("HTTP " + response.status);
     const sample = await response.json();
     loadProjectData(sample.data);
+    reportDataChanges(sample.data, sample.name);
     currentProjectIndex = -1;
     displayProjectName(sample.name);
     saveDraft();
