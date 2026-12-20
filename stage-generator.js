@@ -343,6 +343,7 @@ function createStage(stageData) {
   stageTable.appendChild(row);
   conversionFactorInput.addEventListener("change", () => {
     //console.log("Conversion input changed");
+    delete conversionFactorInput.dataset.exact; // typed in (or loaded): the field's value is the factor
     updateMh(stageTable, conversionFactorInput.value);
   });
   const holder = htmlHelpers.createElement("div");
@@ -584,9 +585,11 @@ function setStageUnit(stageElement, materialCategory, material, jobUnit, jobAmou
   if (conversionFactor == -1) {
     conversionFactor = 0;
     unitConversionInput.value = '';
+    delete unitConversionInput.dataset.exact;
   }
   else {
-    unitConversionInput.value = Number(conversionFactor.toFixed(4)); // 4 decimals, so recalculating from the field gives the same result
+    unitConversionInput.value = Number(conversionFactor.toFixed(4)); // 4 decimals to read
+    unitConversionInput.dataset.exact = String(conversionFactor); // what the calculation uses, saved with the project
   }
   
   conversionUnitLabel.innerHTML = helpers.formatUnit(techUnit) + "/" + helpers.formatUnit(jobUnit);
@@ -596,7 +599,7 @@ function setStageUnit(stageElement, materialCategory, material, jobUnit, jobAmou
 
 // only used externally by job. No need to recalculate conversion.
 function setStageAmount(stageElement, materialCategory, material, jobUnit, jobAmount) {
-  const conversionFactor = stageElement.querySelector(".unit-conversion").value;
+  const conversionFactor = getConversionFactorText(stageElement);
   if (conversionFactor)
     updateMh(stageElement, conversionFactor, jobUnit, jobAmount);
 }
@@ -609,7 +612,7 @@ function updateMh(stageElement, conversionFactor = -1, jobUnit = '', jobAmount =
   
   const convertedSpeedP = stageElement.querySelector(".total-speed");
   if (conversionFactor == -1)
-    conversionFactor = stageElement.querySelector(".unit-conversion").value;
+    conversionFactor = getConversionFactorText(stageElement);
   if (!jobUnit)
     jobUnit = getJobUnit(stageElement);
   if (jobAmount == -1)
@@ -719,7 +722,7 @@ function describeStage(stageElement) {
     "citation": citationElement.textContent,
     "rate": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectValue(studySelect) : "",
     "rateUnit": htmlHelpers.getSelectData(studySelect, "unit") || "",
-    "conversionFactor": stageElement.querySelector(".unit-conversion").value,
+    "conversionFactor": getConversionFactorText(stageElement),
     "formula": htmlHelpers.getSelectData(studySelect, "formula") || "",
     "extraInputs": extraInputs,
     "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0)
@@ -758,6 +761,13 @@ function clearStage(stageElement, after = null) {
 // --------------------------------------
 // ---------------------------- SAVE/LOAD
 
+// The conversion factor as the calculation uses it: the exact value when it was worked out
+// (the field shows it rounded), otherwise what is in the field.
+function getConversionFactorText(stageElement) {
+  const input = stageElement.querySelector(".unit-conversion");
+  return input.dataset.exact !== undefined ? input.dataset.exact : input.value;
+}
+
 // TODO save by value, not text
 function saveStage(stageElement) {
   const extra = getExtraParameters(stageElement, true);
@@ -767,7 +777,7 @@ function saveStage(stageElement) {
     "approach": htmlHelpers.getSelectText(stageElement.querySelector(".approach-select")),
     "tool": htmlHelpers.getSelectText(stageElement.querySelector(".tool-select")),
     "study": htmlHelpers.getSelectData(stageElement.querySelector(".study-select"), "id"),
-    "conversion factor": stageElement.querySelector(".unit-conversion").value,
+    "conversion factor": getConversionFactorText(stageElement),
     "collapsed": stageElement.querySelector(".collapsible-content").classList.contains('open') ? 0 : 1
   };
   //console.log(saveData);

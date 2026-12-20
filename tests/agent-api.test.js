@@ -57,6 +57,17 @@ group("window.calculator (for scripts and AI agents)", () => {
     assert.close(result.total, 7, "10 t × 100 m × 0.007");
   });
 
+  test("a reopened project gives exactly the same total (conversion factor not rounded when saved)", async () => {
+    // tonnes of limestone with a study in m3 and no conversion of its own: the factor 1/2.3 (density) has endless decimals
+    const first = await calc.calculate([{ name: "T", materialCategory: "Stone", material: "Limestone", unit: "t", amount: 1234.5,
+      stages: [{ stage: "Extraction", study: "DeLaine 1997 1200" }] }]);
+    assert.deepEqual(first.problems, []);
+    assert.close(first.total, 1234.5 / 2.3 * 10, "1234.5 t / 2.3 t/m3 × 10 h/m3", 1e-12);
+    const saved = JSON.parse(frame.contentWindow.localStorage.getItem("draft")); // what the page saved
+    const again = await calc.calculate(saved.data ? saved : { jobs: saved.jobs });
+    assert.equal(again.total, first.total, "total after reopening");
+  });
+
   test("wrong input is reported in problems", async () => {
     const result = await calc.calculate([
       { name: "X", materialCategory: "Stone", material: "Limestone", unit: "m3", amount: 1,

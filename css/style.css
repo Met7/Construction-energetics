@@ -67,12 +67,9 @@ and when you move the mouse over it (hover) */
   transition: none;
 }
 
-.collapsible-content.short.open {
-    max-height: 600px; /* An arbitrarily large value */
-}
-
+/* open: as tall as its content (no cap that could cut off a long stage or task) */
 .collapsible-content.open {
-    max-height: 10000px; /* An arbitrarily large value */
+    max-height: none;
 }
 
 /* ------------------------------ PROJECT LIST ---- */
