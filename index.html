@@ -25,13 +25,23 @@
         </table>
          <a id="downloadAnchorElem" style="display:none"></a>
         <div id="sample-holder"></div>
-        <p class="storage-hint">Projects are kept only in this browser. Use the <i>Export</i> icon next to a project to keep a file you can share or back up, and <i>Import</i> to load one.</p>
+        <p class="storage-hint">Projects are kept only in this browser. <i>Back up all projects</i> saves them all to one file; the <i>Export</i> icon saves one project to share. <i>Import</i> loads either.</p>
         <div id="notice-area"></div>
       </div>
       <div id="project-menu" class="panel">
         <h2 id="project-name-label">N/A</h2>
         <span id="unsaved-label"></span>
         <h2 class="no-break-label">Total: </h2><h2 id="total-mh-label" class="no-break-label"></h2><br />
+        <div id="range-holder" title="What the total would be if every stage used its lowest or highest study instead of the chosen one">
+          <span id="total-range-label"></span>
+          <label class="range-basis-label">Compare with
+            <select id="range-basis">
+              <option value="approach">studies with the same approach</option>
+              <option value="tool">studies with the same approach and tool</option>
+              <option value="all">all studies for the stage</option>
+            </select>
+          </label>
+        </div>
         <button id="add-job-button" class="project-menu-button">Add Task</button>
         <button id="clear-all-button" class="project-menu-button">Clear All</button>
         <button id="export-table-button" class="project-menu-button" title="Download the whole calculation with sources as a table (opens in Excel or Google Sheets)">Export table</button>

@@ -2,8 +2,9 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { installAgentApi } from "./agent-api.js";
+import { bases, defaultBasis, projectRange } from "./ranges.js";
 import { recalculateJob, createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
-import { findTechnologyById } from "./stage-generator.js";
+import { findTechnologyById, showStageRange } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
 import { getDataOverride, clearDataOverride, getActiveOverrides } from "./data-handler.js";
 import { toCsv, downloadText } from "./helpers/csv.js";
@@ -49,6 +50,48 @@ function recalculateTotalEnergy() {
   
   document.getElementById("total-mh-label").innerText = helpers.formatEnergy(totalEnergy);
   scheduleDraftSave();
+  scheduleRangeUpdate();
+}
+
+// --------------------------------------
+// ------------------------------- RANGES
+// How the result would change with the other studies (ranges.js).
+
+const rangeBasisKey = "rangeBasis";
+let rangeTimer = null;
+
+function getRangeBasis() {
+  const basis = localStorage.getItem(rangeBasisKey);
+  return basis in bases ? basis : defaultBasis;
+}
+
+// many changes come at once (e.g. while a project opens): calculate once they stop
+function scheduleRangeUpdate() {
+  clearTimeout(rangeTimer);
+  rangeTimer = setTimeout(updateRanges, 100);
+}
+
+function currentRanges() {
+  const jobElements = Array.from(getJobElements(document.querySelector("#jobs-container")));
+  const tasks = jobElements.map(describeJob);
+  return { jobElements, tasks, range: projectRange(tasks, getRangeBasis()) };
+}
+
+function updateRanges() {
+  clearTimeout(rangeTimer);
+  const { jobElements, tasks, range } = currentRanges();
+  const basisText = bases[getRangeBasis()];
+  jobElements.forEach((jobElement, j) => {
+    const stageElements = jobElement.getElementsByClassName("stage");
+    range.tasks[j].stages.forEach((stageRange, s) => showStageRange(stageElements[s], stageRange, basisText));
+  });
+  const total = tasks.reduce((sum, t) => sum + t.mh, 0);
+  const label = document.getElementById("total-range-label");
+  const f = helpers.formatEnergy;
+  if (range.max - range.min < 1e-9 * Math.max(1, total))
+    label.innerHTML = "With other studies: no other study can be compared.";
+  else
+    label.innerHTML = "With other studies: <b>" + f(range.min) + " – " + f(range.max) + "</b> (median " + f(range.median) + ")";
 }
 
 // --------------------------------------
@@ -306,22 +349,29 @@ function exportTable() {
   const rows = [[
     "Task", "Material category", "Material", "Amount", "Unit",
     "Stage", "Approach", "Tool", "Study id", "Study", "Rate (MH per study unit)", "Study unit",
-    "Unit conversion factor", "Formula", "Extra inputs", "Man-hours", "Author", "Year", "Pages", "Citation"
+    "Unit conversion factor", "Formula", "Extra inputs", "Man-hours", "Author", "Year", "Pages", "Citation",
+    // what the other studies would give (see ranges.js)
+    "Lowest MH with other studies", "Median MH", "Highest MH", "Studies compared (" + bases[getRangeBasis()] + ")"
   ]];
+  const { tasks, range } = currentRanges();
+  const rangeColumns = (r) => r ? [number(r.min, 2), number(r.median, 2), number(r.max, 2)] : ["", "", ""];
+  const empty = (n) => new Array(n).fill("");
   let total = 0;
-  for (const jobElement of getJobElements(document.querySelector("#jobs-container"))) {
-    const job = describeJob(jobElement);
-    for (const stage of job.stages)
+  tasks.forEach((job, j) => {
+    job.stages.forEach((stage, s) => {
+      const r = range.tasks[j].stages[s];
       rows.push([
         job.name, job.materialCategory, job.material, number(job.amount), job.unit,
         stage.stage, stage.approach, stage.tool, stage.studyId, stage.study, number(stage.rate), stage.rateUnit,
         number(stage.conversionFactor), stage.formula, stage.extraInputs, number(stage.mh, 2),
-        stage.author, stage.year, stage.pages, stage.citation
+        stage.author, stage.year, stage.pages, stage.citation,
+        ...rangeColumns(r), r ? r.count : ""
       ]);
-    rows.push([(job.name || "Task") + " total", "", "", "", "", "", "", "", "", "", "", "", "", "", "", number(job.mh, 2)]);
+    });
+    rows.push([(job.name || "Task") + " total", ...empty(14), number(job.mh, 2), ...empty(4), ...rangeColumns(range.tasks[j]), ""]);
     total += job.mh;
-  }
-  rows.push(["PROJECT TOTAL", "", "", "", "", "", "", "", "", "", "", "", "", "", "", number(total, 2)]);
+  });
+  rows.push(["PROJECT TOTAL", ...empty(14), number(total, 2), ...empty(4), ...rangeColumns(range), ""]);
 
   const fileName = (currentProjectName || "Project") + " - calculation.csv";
   downloadText(fileName, toCsv(rows, decimalComma ? ";" : ","));
@@ -818,6 +868,12 @@ function main() {
   });
   jobsContainer.addEventListener("reorder", scheduleDraftSave); // tasks or stages moved
   jobsContainer.addEventListener("panel-remove", (e) => offerUndo(e.target, e.detail.label));
+  const basisSelect = document.getElementById("range-basis");
+  basisSelect.value = getRangeBasis();
+  basisSelect.addEventListener("change", () => {
+    localStorage.setItem(rangeBasisKey, basisSelect.value);
+    updateRanges();
+  });
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);
   createSampleSelect();

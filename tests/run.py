@@ -59,6 +59,8 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def main():
+    # test names may contain characters a Windows console cannot show otherwise
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     update_totals = "--update-totals" in sys.argv[1:]
     browser = find_browser()
     if not browser:

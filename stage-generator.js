@@ -358,6 +358,11 @@ function createStage(stageData) {
   row = htmlHelpers.createTableRow("Calculation:", [htmlHelpers.createElement("p", "calc-explanation", htmlHelpers.emptySelectText)], columnCount, [1, 4]);
   row.classList.add("calc-row");
   stageTable.appendChild(row);
+  // what the other studies for this stage would give (filled in by showStageRange)
+  const rangeHolder = htmlHelpers.createElement("div", "stage-range", htmlHelpers.emptySelectText);
+  row = htmlHelpers.createTableRow("Other studies:", [rangeHolder], columnCount, [1, 4]);
+  row.classList.add("range-row");
+  stageTable.appendChild(row);
     
   stageBody.appendChild(stageTable);
   stageDiv.appendChild(stageBody);
@@ -727,8 +732,56 @@ function describeStage(stageElement) {
     "conversionFactor": getConversionFactorText(stageElement),
     "formula": htmlHelpers.getSelectData(studySelect, "formula") || "",
     "extraInputs": extraInputs,
+    "extraInputList": getExtraParameters(stageElement),
     "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0)
   };
+}
+
+// Shows how the stage would come out with the other studies (range from ranges.js, null = no study).
+// basisText says which studies were compared.
+function showStageRange(stageElement, range, basisText) {
+  const holder = getStageElement(stageElement).querySelector(".stage-range");
+  if (!holder)
+    return;
+  holder.innerHTML = "";
+  if (!range) {
+    holder.textContent = htmlHelpers.emptySelectText;
+    return;
+  }
+  const f = helpers.formatEnergy;
+  if (range.count < 2) {
+    holder.textContent = "No other " + basisText.replace(/^studies/, "study") + " can be calculated here.";
+    return;
+  }
+  const chosen = range.alternatives.find((a) => a.chosen);
+  const rank = range.alternatives.indexOf(chosen) + 1;
+  const summary = htmlHelpers.createElement("span", "stage-range-summary");
+  const position = rank === 1 ? "the lowest" : rank === range.count ? "the highest"
+    : "number " + rank + " of " + range.count + " from the lowest";
+  summary.innerHTML = range.count + " " + basisText + " (this one included): <b>" + f(range.min) + " – " + f(range.max) + "</b>, median " + f(range.median)
+    + ". The chosen study gives " + position + ".";
+  holder.appendChild(summary);
+  // the list, opened on request
+  const details = document.createElement("details");
+  details.className = "stage-range-details";
+  const open = holder.dataset.open === "1";
+  details.open = open;
+  details.addEventListener("toggle", () => { holder.dataset.open = details.open ? "1" : "0"; });
+  details.appendChild(htmlHelpers.createElement("summary", "", "show them"));
+  const list = htmlHelpers.createElement("table", "stage-range-list");
+  for (const alternative of range.alternatives) {
+    const tr = document.createElement("tr");
+    if (alternative.chosen)
+      tr.className = "chosen";
+    tr.appendChild(htmlHelpers.createElement("td", "range-mh", f(alternative.mh)));
+    const rateTd = htmlHelpers.createElement("td", "range-rate");
+    rateTd.innerHTML = helpers.formatPrecise(alternative.rate) + " h/" + helpers.formatUnit(alternative.rateUnit);
+    tr.appendChild(rateTd);
+    tr.appendChild(htmlHelpers.createElement("td", "range-study", alternative.label + (alternative.chosen ? " (chosen)" : "")));
+    list.appendChild(tr);
+  }
+  details.appendChild(list);
+  holder.appendChild(details);
 }
 
 // --------------------------------------
@@ -875,6 +928,7 @@ function getJobAmount(element) {
 }
 
 export {
+  showStageRange,
   getApplicableTechnologies,
   sameStageKind,
   updateStageArrows,
