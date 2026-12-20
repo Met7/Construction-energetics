@@ -24,3 +24,4 @@ If the sheet has an `In SW` column, only rows with `1` are used.
 - `Material cat` + `Material` must exist in `materials.csv` (or be `Any`), otherwise the row is never offered.
 - `Unit` is `t`, `m3`, `m2` or `unit`, optionally followed by `*m` for rates per meter (e.g. `t*m`).
 - Conversions: `0.37 t/m3` means "when the task is in t, multiply the rate (per m3) by 0.37".
+- Day (h): the working day you converted man-days with (e.g. `8`), `h` if the study gives hours, or empty if unknown.

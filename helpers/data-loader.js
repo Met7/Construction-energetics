@@ -209,6 +209,13 @@ function buildTechnologies(header, records, context) {
     const formula = field("Formula");
     const inputName = field("Input1 name", "Input name");
     const paramText = field("Param1", "Param");
+    // working-day length the rate was converted with: hours, "h" = the study gives hours, empty = not recorded
+    const dayText = field("Day (h)", "Day");
+    if (dayText && dayText !== "h") {
+      const day = parseNumber(dayText);
+      if (day === null || Number.isNaN(day) || day <= 0 || day > 24)
+        warning(record, `Day (h) "${dayText}" should be the hours of the working day (e.g. 8), "h" if the study gives hours, or empty.`);
+    }
 
     if (!id) error(record, "id is empty. Every row needs a unique id (saved projects refer to it).", "(no id)");
     if (!validStages.includes(stage))
@@ -274,7 +281,8 @@ function buildTechnologies(header, records, context) {
         "tech_note": field("Tech note"),
         "author": author,
         "year": year,
-        "pages": field("Pages")
+        "pages": field("Pages"),
+        "day_hours": dayText
       };
       if (formula) {
         tech["formula"] = formula;

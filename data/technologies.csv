@@ -1,203 +1,203 @@
-﻿id,Stage,Author,Year,Pages,Material cat,Material,Approach,Tool,Description,Unit,mh/unit,Conversions,Formula,Input1 name,Param1,Locality,Tech note
-Xie 2015 100,Extraction,Xie,2015,73-75,Earth,Silt loam,Digging,Stone,,m3,0.34,,,,,southeastern China,"loosening (""breaking"") the soil only, no lifting or throwing; median of 16 stone-shovel trials in the silt loam fields I, II and V (0.18-0.99 h/m3), Xie et al. 2015, Tables 2 and 3. Short trials, no rests. (Was 1.37 from Abrams - McCurdy 2019, Table 1.1.)"
-Xie 2015 200,Extraction,Xie,2015,73-75,Earth,Silt loam,Digging,Bone,,m3,0.3,,,,,southeastern China,"loosening (""breaking"") the soil only, no lifting or throwing; median of 16 bone-shovel (scapula) trials in the silt loam fields I, II and V (0.20-1.14 h/m3), Xie et al. 2015, Tables 2 and 3. Short trials, no rests. (Was 1.70 from Abrams - McCurdy 2019, Table 1.1.)"
-manual,Any,-,,,Any,Any,Any,Any,Set manually,m3,1,1 unit/m3; 1 t/m3; 1 m2/m3,Multiply,Performance (mh/m3),,,
-Brysbaert 2015 100,Extraction,Brysbaert,2015,94,Stone,Limestone,Quarrying,Unspecified,Masonry blocks,m3,10,0.37 t/m3,,,,Greece,"1 md/m3 after Bessac 2007, 10-h day"
-Brysbaert 2015 200,Transportation,Pakkanen,2013,61 n. 45,Stone,Limestone,Pulling,Oxen,Oxen handlers,t*m,0.007,2.7 m3/t,Multiply,distance,,Greece,"0.70 md/tonne/km, from the land transport price in Diocletian's Price Edict (via DeLaine 1997: 210-11), 10-h day; includes the oxen; Pakkanen 2013, n. 45. Brysbaert 2015, p. 95 uses this rate"
-Brysbaert 2015 300,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"Guiding pair/yoke of oxen, 1km return trip",unit,1,,,,,Greece,"1 guide per ox pair, 1 km return trip of c. 1 h; no load size given - prefer 400/500"
-Brysbaert 2015 400,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"1 yoke cart - 1t, 1km return trip",unit,1,1 t/unit; 2.7 m3/unit,,,,Greece,"single yoke, c. 1 t per trip, 1 km return trip of c. 1 h (Table 3)"
-Brysbaert 2015 500,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"4 yoke cart - 3.5t, 1km return trip",unit,4,0.29 t/unit; 0.77 m3/unit,,,,Greece,"quadruple yoke with 4 guides, c. 3.5 t per trip, 1 km return trip of c. 1 h (Table 3)"
-Brysbaert 2015 700,Transportation,Brysbaert,2015,99,Stone,Limestone,Pulling,Unspecified,"2.5t block, pulling up a ramp cca 5m tall",unit,8,0.4 t/unit; 1.08 m3/unit,,,,Greece,"hauling a 2.5 t block up the ramp: 8 people, 1 h (Table 6)"
-Brysbaert 2015 600,Placement,Brysbaert,2015,99,Stone,Limestone,Construction,Levers,Moving 2.5t blocks to position,t*m,0.089,2.7 m3/t,Multiply,Distance,,Greece,positioning: 8 people move a 2.5 t block 60 cm per minute (Table 7)
-Brysbaert 2015 800,Transportation,Brysbaert,2015,96,Stone,Limestone,Loading,Levers,"Large block, c. 2.5 t",unit,2.666666667,0.4 t/unit; 1.08 m3/unit,,,,Greece,"6 at the levers + 2 inserting supports, 20 min per action (load or unload)"
-Brysbaert 2015 900,Transportation,Brysbaert,2015,96,Stone,Limestone,Loading,Levers,"Medium or small block, c. 1 t",unit,1.333333333,1 t/unit; 2.7 m3/unit,,,,Greece,"4 people, 20 min per action (load or unload)"
-Buccellati 2016 100,Extraction,Buccellati,2016,,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,m3,2.5,0.0192 unit/m3,,,,Syria (Tell Mozan),"4 people, 12 h, 1000 bricks of 40 x 40 x 12 cm = 19.2 m3"
-Carrelli 2004 100,Placement,Carrelli,2004,,Earth,Fill,Laying,Unspecified,Construction of cell floors,m3,2,,,,,western Honduras (Copan),"""wet-laid fill"", 4 m3/p-d, 8-h day; cited after Abrams & McCurdy 2019, Table 1.1"
-Davis  100,Extraction,Davis,2019,,Earth,Silt loam,Digging,Unspecified,,m3,2.941176471,,,,,Ohio Valley,"1.7 m3/p-d, 5-h day, averaged from Milner et al. 2010; Abrams & McCurdy 2019, Table 1.1"
-DeLaine 1997 2900,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, <= 1.6m",m3,1.4,,,,,Italy,
-DeLaine 1997 3000,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, > 1.6m",m3,1.5,,,,,Italy,
-DeLaine 1997 200,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,2.5,,,,,Italy,"same as DeLaine 1997 900 (Table 6, tufa = Roman volcanic tuff)"
-DeLaine 1997 800,Extraction,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,0.9,,,,,Italy,"Table 6: 0.090 md/m3 (was 9, a factor 10 too high)"
-DeLaine 1997 900,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,2.5,,,,,Italy,
-DeLaine 1997 1000,Extraction,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,
-DeLaine 1997 1100,Extraction,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.63,,,,,Italy,
-DeLaine 1997 1200,Extraction,DeLaine,1997,113,Stone,Limestone,Unspecified,Iron tools,,m3,10,,,,,Italy,
-DeLaine 1997 1300,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel",m3,40.7,,,,,Italy,"Table 7: quicklime, 2.25 md unskilled + 1.82 md skilled incl. supervision per m3, plus 2.75 t of firewood (was 18.2 = skilled share only)"
-DeLaine 1997 1400,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel, unskilled",m3,22.5,,,,,Italy,unskilled share only (Table 7); use DeLaine 1997 1300 for the whole job
-DeLaine 1997 1500,Processing,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,1.2,,,,,Italy,
-DeLaine 1997 1600,Processing,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,3.33,,,,,Italy,
-DeLaine 1997 1700,Processing,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,
-DeLaine 1997 1800,Processing,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.75,,,,,Italy,
-DeLaine 1997 1900,Transportation,DeLaine,1997,268,Any,Any,Loading,Basket,,m3,0.6,,,,,Italy,
-DeLaine 1997 2400,Transportation,DeLaine,1997,111,Stone,Pozzolana,Loading into cart,Manually,,m3,0.5,,,,,Italy,
-DeLaine 1997 2500,Transportation,DeLaine,1997,111,Stone,Tuff,Loading into cart,Manually,,m3,0.6,,,,,Italy,
-DeLaine 1997 2600,Transportation,DeLaine,1997,111,Stone,Selce,Loading into cart,Manually,,m3,0.7,,,,,Italy,
-DeLaine 1997 2700,Transportation,DeLaine,1997,111,Stone,Pumice,Loading into cart,Manually,,m3,0.5,,,,,Italy,
-DeLaine 1997 4300,Transportation,DeLaine,1997,268,Any,Any,Carrying,Basket,Carry 105m; combines # of trips and volume,m3,0.75,,Trips and weight,# of trips,0.047,Italy,App. 5: 0.0047 d per trip + 0.075 d per m3 (Param1 was 0.045)
-DeLaine 1997 100,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Unskilled,m2,0.3,,,,,Italy,"unskilled = 0.25 x skilled (App. 5, p. 268); skilled = row 300 (0.06 d/m2 per pair of sawyers, 10-h day). Was 5"
-DeLaine 1997 300,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Skilled,m2,1.2,,,,,Italy,
-DeLaine 1997 400,Refinement,DeLaine,1997,268,Intermediary,Lime,Slaking,Unspecified,,m3,12,,,,,Italy,Per volume of quicklime
-DeLaine 1997 500,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For foundations,m3,5.5,,,,,Italy,
-DeLaine 1997 600,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For walls,m3,7,,,,,Italy,
-DeLaine 1997 3100,Placement,DeLaine,1997,268,None,None,Shoring foundations,Unspecified,,m3,0.3,,,,,Italy,"App. 5: skilled 0.015 d/m3 + unskilled as skilled (was 1.5, a factor 10 too high)"
-DeLaine 1997 3500,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, skilled",m2,0.21,,,,,Italy,
-DeLaine 1997 3600,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, unskilled",m2,0.42,,,,,Italy,
-DeLaine 1997 3700,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, skilled",unit,2.5,,,,,Italy,
-DeLaine 1997 3800,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, unskilled",unit,10,,,,,Italy,
-DeLaine 1997 3900,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Small or simple vault,m2,1,,,,,Italy,
-DeLaine 1997 4000,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Large or complex vault,m2,2,,,,,Italy,
-DeLaine 1997 4100,Placement,DeLaine,1997,111,Stone,Tuff,Unspecified,Unspecified,House construction,m3,10,,,,,Italy,not verified: no placement rate for tufa on p. 111
-DeLaine 1997 4400,Transportation,DeLaine,1997,111,Stone,Pozzolana,Carrying,Basket,,m3,1.65,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input"
-DeLaine 1997 4500,Transportation,DeLaine,1997,111,Stone,Tuff,Carrying,Basket,,m3,1.63,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input"
-DeLaine 1997 4600,Transportation,DeLaine,1997,111,Stone,Selce,Carrying,Basket,,m3,1.8,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input"
-DeLaine 1997 4700,Transportation,DeLaine,1997,111,Stone,Pumice,Carrying,Basket,,m3,1.53,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input"
-DeLaine 1997 4800,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,,m3,1.5,,,,,Italy,"digging in clay and throwing behind, 0.15 d/m3 (Pegoretti I, 155)"
-DeLaine 1997 4900,Transportation,DeLaine,1997,268,Earth,Any,Raising,Basket,,m3,0.18,,,,,Italy,"raising spoil from foundations deeper than 1.6 m, 0.018 d/m3 (Pegoretti I, 243)"
-DeLaine 1997 5000,Placement,DeLaine,1997,268,Any,Any,Raising,Unspecified,,m3,0.12,,H-1,Height,,Italy,"raising materials, 0.012(h-1) d/m3, h = height of wall (Pegoretti II, 144)"
-DeLaine 1997 4200,Placement,Pakkanen,2013,,Intermediary,Tile,Unspecified,Unspecified,House construction,m2,0.7,,,,,Greece (Athens),"0.07 md/m2 from the Erechtheion tiling accounts; cited after Lancaster 2017, p. 70 (not in DeLaine 1997 p. 212)"
-De Haan 2009 100,Extraction,De Haan,2009,3,Stone,Granite,Channeling,Stone hammer,,m3,3846.154,,,,,Egypt,0.00026 m3 of useful product per man-hour (p. 3)
-De Haan 2009 200,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,2.5 ton block; both directions,unit,5.333,0.4 t/unit; 1.08 m3/unit,,,,Egypt,
-De Haan 2009 300,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,"smaller blocks, per 1t; both directions",unit,2.667,1 t/unit; 2.7 m3/unit,,,,Egypt,
-Devolver 2005 100,Placement,Devolder,2005,169,Intermediary,Mudbrick,Unspecified,Unspecified,House construction,m3,4,,,,,Greece,"House construction; 0.4 md/m3, Devolder 2005, p. 169, Table A; cited after Lancaster 2017, p. 67"
-ECAFE 1957 100,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,2.34741784,,,,,India,"2.13 m3/p-d, 5-h day; rates vary with climate; cited after Abrams & McCurdy 2019, Table 1.1"
-ECAFE 1957 200,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,1.176470588,,,,,India,"4.25 m3/p-d, 5-h day; rates vary with climate; cited after Abrams & McCurdy 2019, Table 1.1"
-Erasmus 1965 600,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Shovel,,m3,0.6944444444,0.76 t/m3,,,,"Uxmal, Mexico",
-Erasmus 1965 700,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Wooden stick,,m3,1.923076923,0.76 t/m3,,,,"Uxmal, Mexico",
-Erasmus 1965 800,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Wooden pole,,t,2.941176471,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",
-Erasmus 1965 900,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Iron crowbar,,t,1,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",
-Erasmus 1965 1500,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Steel tools,,t,50,,,,,"Uxmal, Mexico",Modern tools
-Erasmus 1965 1600,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Stone tools,,t,166.7,,,,,"Uxmal, Mexico",Guesstimate
-Erasmus 1965 1800,Extraction,Erasmus,1965,290,Earth,Sascab,Digging,Unspecified,,t,5.714285714,,,,,"Uxmal, Mexico","informants: 750-1000 kg of sascab dug per man-day; middle 875 kg, 5-h day (5.0-6.7 h/t). Was 8.33 (8-h day)"
-Erasmus 1965 100,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; full 6h,m3*m,0.03314917127,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 200,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; first 5h,m3*m,0.03154574132,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 300,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; full 6h,m3*m,0.02926829268,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 400,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; first 5h,m3*m,0.02840909091,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 1000,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,250m/trip,t*m,0.02105263158,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
-Erasmus 1965 1100,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,500m/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
-Erasmus 1965 1200,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,750m/trip,t*m,0.01289490651,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
-Erasmus 1965 1300,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,On the head,1km/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance
-Erasmus 1965 1400,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,Average,t*m,0.01713796058,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",Avg over 250/500/750m
-Erasmus 1965 2300,Transportation,Erasmus,1965,291,Earth,Lime,Carrying,Unspecified,,t*m,0.0125,,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 2400,Transportation,Erasmus,1965,291,Wood,Unspecified,Carrying,Unspecified,,t*m,0.019,,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 500,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,Average of all options,m3*m,0.03053435115,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",
-Erasmus 1965 1900,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Plain blocks,m2,80,,,,,"Uxmal, Mexico",Plain blocks
-Erasmus 1965 2000,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Maya designs,m2,160,,,,,"Uxmal, Mexico",Maya designs
-Erasmus 1965 2100,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Plain blocks,m2,240,,,,,"Uxmal, Mexico",Plain blocks
-Erasmus 1965 2200,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Maya designs,m2,480,,,,,"Uxmal, Mexico",Maya designs
-Erasmus 1965 1700,Placement,Erasmus,1965,292,Stone,Any,Masonry construction,Manual,W/ lime and sascab,m3,20,,,,,"Uxmal, Mexico",W/ lime and sascab
-Erasmus 1965 2500,Placement,Erasmus,1965,291,Wood,Unspecified,Stacking,Manual,For lime burning,t,22.2,,,,,"Uxmal, Mexico",
-Erasmus 1965 2600,Placement,Erasmus,1965,291,Stone,Limestone,Stacking,Manual,For lime burning,t,4,,,,,"Uxmal, Mexico",
-Fitzjohn 2013 100,Extraction,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,5.2,,,,,Sicily (Megara Hyblaia),"quarrying stone for rubble walls, 0.52 md/m3; cited after Lancaster 2017, p. 64"
-Fitzjohn 2013 200,Placement,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Unspecified,House construction,m3,12.5,,,,,Sicily (Megara Hyblaia),"rubble wall construction, 1.25 md/m3; cited after Lancaster 2017, p. 64 n. 52. The 0.52 md/m3 on the same page is quarrying (row 100), compared there with DeLaine's tufa quarrying 0.25 md/m3 (was 40 = Lancaster's 4.0 md/m3 for setting dressed blocks)"
-Gillette 1903 100,Extraction,Gillette,1903,,Earth,Silt loam,Digging,Unspecified,,m3,2.380952381,,,,,North America,"2.1 m3/p-d, 5-h day, adjusted for metal shovels; cited after Abrams & McCurdy 2019, Table 1.1"
-Hammerstedt 2005 100,Extraction,Hammerstedt,2005,46,Earth,Silt loam,Digging,Flint hoe,,m3,3.448275862,,,,,western Kentucky,
-Hammerstedt 2005 200,Extraction,Hammerstedt,2005,59,Wood,Any,Unspecified,Unspecified,20cm diameter,unit,0.4166666667,,,,,western Kentucky,25 min to cut and trim a tree of 20 cm diameter
-Hurst 1902 100,Refinement,Hurst,1902,377,Earth,Dirt,Ramming,Unspecified,,m3,0.367,,,,,England (19th-c. manual),"0.0367 md/m3, 10-h day; cited after Brysbaert 2015, p. 98 (conversion 0.37 t/m3 was for limestone)"
-Lancaster 2017 1000,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, low estimate",unit,0.61,,,,,Sicily,Complete process; low est.
-Lancaster 2017 1100,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, high estimate",unit,0.94,,,,,Sicily,
-Lancaster 2017 1200,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, low estimate",unit,0.31,,,,,Sicily,
-Lancaster 2017 1300,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, high estimate",unit,0.52,,,,,Sicily,
-Lancaster 2017 1400,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, low estimate",unit,0.31,,,,,Sicily,
-Lancaster 2017 1500,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, high estimate",unit,0.52,,,,,Sicily,
-Lancaster 2017 100,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,27,,,,,Sicily,< 4.27m; low est.
-Lancaster 2017 200,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,55,,,,,Sicily,4.27-6.71m; low est.
-Lancaster 2017 300,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,82,,,,,Sicily,> 6.71m; low est.
-Lancaster 2017 400,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; low est.,m3,40.5,,,,,Sicily,< 4.27m; low est.
-Lancaster 2017 500,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; high est.,m3,80.85,,,,,Sicily,< 4.27m; high est.
-Lancaster 2017 600,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; low est.,m3,82.5,,,,,Sicily,4.27-6.71m; low est.
-Lancaster 2017 700,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; high est.,m3,162,,,,,Sicily,4.27-6.71m; high est.
-Lancaster 2017 800,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; low est.,m3,123,,,,,Sicily,> 6.71m; low est.
-Lancaster 2017 900,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; high est.,m3,243,,,,,Sicily,> 6.71m; high est.
-Lancaster 2017 1700,Extraction,Lancaster,2017,81,Stone,Sandstone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Sicily,
-Lancaster 2017 2200,Extraction,Lancaster,2017,123,Stone,Limestone,Collecting,Unspecified,,m3,10,,,,,Sicily,
-Lancaster 2017 2400,Transportation,Lancaster,2017,61,Earth,Dirt,Carrying,Basket,"Load, carry 25m",m3,1.63,,,,,Sicily,"load and carry 25 m, 0.163 md/m3 after DeLaine 1997 (Table 3.2); id was Lancaster 2017 1700, which the extraction row also uses"
-Lancaster 2017 1600,Placement,Lancaster,2017,61,Wood,Any,Placement,Manual,Place roof beams,unit,1,,,,,Sicily,houses: 0.1 md per timber (Table 3.2)
-Lancaster 2017 1800,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Sicily,
-Lancaster 2017 1900,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Sicily,
-Lancaster 2017 2000,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Rafter,unit,5,,,,,Sicily,
-Lancaster 2017 2100,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Large beam (Syracuse temple),unit,730,,,,,Sicily,
-Lancaster 2017 2300,Placement,Lancaster,2017,124,Stone,Limestone,Construction,Unspecified,Wall foundations,m3,20,,,,,Sicily,
-Lancaster 2017 2500,Extraction,Lancaster,2017,66,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,2.5,,,,,Sicily,"minimum, 0.25 md/m3 after an ethnographic rate from Persia (Wulff 1976); 10-h day"
-Lancaster 2017 2600,Placement,Lancaster,2017,64,Stone,Any,Construction,Unspecified,,m3,10,,,,,Sicily,"rubble walls of houses, minimum 1 md/m3 (Table 3.2: up to 4 md/m3); 10-h day"
-Lehner 1997 100,Extraction,Lehner,1997,206–7,Stone,Limestone,Channeling,Iron pick,1 block - 0.37m^3,m3,11.236,,,,,Egypt,
-McCurdy 2016 100,Extraction,McCurdy,2016,,Wood,Any,Cutting,Unspecified,"Lintel or straight timber, 3 x 1 x 0.2 m",unit,4.297143,1.667 m3/unit,,,,Belize (Xunantunich),"7 lengths per 3.76 p-d, 8-h day, based on Carneiro 1979; cited after Abrams & McCurdy 2019, Table 1.1"
-McCurdy 2016 200,Placement,McCurdy,2016,,Intermediary,Lime plaster,Painting,Unspecified,,m2,0.177383592,,,,,Belize (Xunantunich),"painting, solid colour, 45.1 m2/p-d, based on Murakami 2015; cited after Abrams & McCurdy 2019, Table 1.1"
-McCurdy 2016 300,Placement,McCurdy,2016,,Intermediary,Lime plaster,Painting,Unspecified,,m2,7.619047619,,,,,Belize (Xunantunich),"painting, decorative colour, 1.05 m2/p-d, based on Hurst 2009; cited after Abrams & McCurdy 2019, Table 1.1"
-Meiggs 1982 100,Refinement,Meiggs,1982,368-9,Wood,Any,Squaring,Iron saw,Squaring logs,m2,3.5,,,,,Greece,"Columella's rate, 0.35 md/m2; cited after Lancaster 2017, p. 72"
-Murakami 2015 400,Extraction,Murakami,2015,269,Stone,Tuff,Unspecified,Unspecified,Tepetate volcanic tuff,m3,5.555555556,,,,,central Mexico,
-Murakami 2015 500,Extraction,Murakami,2015,269,Stone,Breccia,Unspecified,Unspecified,Basaltic breccia,m3,7.575757576,,,,,central Mexico,
-Murakami 2015 600,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Steel tools,,m3,42.10526316,,,,,central Mexico,Original test result
-Murakami 2015 700,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Stone tools,,m3,61.53846154,,,,,central Mexico,Derived from the original test with steel tools by 1:1.5 ratio by Abrams 1994.
-Murakami 2015 800,Refinement,Murakami,2015,269,Earth,Adobe,Unspecified,Unspecified,,m3,7.272727273,,,,,central Mexico,
-Murakami 2015 900,Refinement,Murakami,2015,270,Earth,Mud,Mixing,Shovel,Clay-rich earth,m3,3.755868545,,,,,central Mexico,
-Murakami 2015 1000,Refinement,Murakami,2015,270,Stone,Tuff,Crushing,Stone tools,Tepetate volcanic tuff,m3,100,,,,,central Mexico,
-Murakami 2015 1100,Refinement,Murakami,2015,270,Stone,Breccia,Crushing,Stone tools,,m3,66.66666667,,,,,central Mexico,
-Murakami 2015 1200,Refinement,Murakami,2015,270,Earth,Clay amalgam,Mixing,Shovel,,m3,4.371584699,,,,,central Mexico,
-Murakami 2015 1300,Refinement,Murakami,2015,269,Intermediary,Lime,Burning,Unspecified,,m3,266.6666667,,,,,central Mexico,
-Murakami 2015 1400,Refinement,Murakami,2015,271,Intermediary,Lime plaster,Mixing,Unspecified,,m3,36.36363636,,,,,central Mexico,lime mixing with tempering materials
-Murakami 2015 1500,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,2.285714286,,,,,central Mexico,
-Murakami 2015 1600,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,7.547169811,,,,,central Mexico,
-Murakami 2015 1700,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4.347826087,,,,,central Mexico,
-Murakami 2015 1800,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4,,,,,central Mexico,
-Murakami 2015 1900,Placement,Murakami,2015,273,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,10.52631579,,,,,central Mexico,
-Murakami 2015 2000,Placement,Murakami,2015,271,Stone,Cobble,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,6.015037594,,,,,central Mexico,"walls of construction cells 1.33 cu m/p-d, 8-h day (80% of the effort of finished room walls, his experiment: 1.06 cu m/p-d); Murakami 2015, p. 271. (Was 3.5 m3/p-d from Abrams - McCurdy 2019, Table 1.1, which is his retaining-wall rate.)"
-Murakami 2015 2100,Placement,Murakami,2015,271,Earth,Fill,Laying,Unspecified,,m3,1.194029851,,,,,central Mexico,
-Murakami 2015 2200,Placement,Murakami,2015,271,Earth,Fill,Laying,Unspecified,,m3,2.162162162,,,,,central Mexico,
-Murakami 2015 2300,Placement,Murakami,2015,273,Intermediary,Lime plaster,Application,Unspecified,"2mm thick, on walls",m2,0.7677543186,,,,,central Mexico,
-Murakami 2015 2400,Placement,Murakami,2015,273,Intermediary,Lime plaster,Base coat,Unspecified,,m2,0.4151530877,,,,,central Mexico,
-Murakami 2015 2500,Placement,Murakami,2015,273,Intermediary,Lime plaster,Smoothing,Unspecified,,m2,0.177383592,,,,,central Mexico,
-Murakami 2015 2600,Placement,Murakami,2015,273,Intermediary,Lime plaster,Polishing,Unspecified,,m2,0.177383592,,,,,central Mexico,
-Murakami 2015 2700,Placement,Murakami,2015,273,Earth,Clay amalgam,Application,Unspecified,"c. 5 cm thick, on walls; applying + finishing",m2,1.25588697,,,,,central Mexico,"6.37 m2 of wall surface per p-d (p. 273: 13.26 m2/p-d applying + 12.23 m2/p-d finishing); Table 1 prints cu m; description said 2 mm, which is the lime plaster"
-Murakami 2015 2900,Refinement,Murakami,2015,270,Stone,Any,Cutting,Stone tools,,m3,72.727272727,,,,,central Mexico,"facing stones for talud-tablero, 0.11 m3/p-d"
-Murakami 2015 3200,Extraction,Murakami,2015,269,Stone,Any,Collecting,Unspecified,,m3,7.142857143,,,,,central Mexico,"rocks (combined), 0.7 m3/p-d, 5-h day; Murakami 2015, Table 1 (Murakami's own modification of Abrams's rates)"
-Murakami 2015 3300,Placement,Murakami,2015,274,Intermediary,Lime plaster,Floor,Unspecified,,m2,0.559440559,,,,,central Mexico,"floor: tepetate base, clay amalgam and lime plaster together, 14.3 m2/p-d"
-Murakami 2015 3400,Placement,Murakami,2015,274,Earth,Clay amalgam,Floor,Unspecified,,m2,0.327868852,,,,,central Mexico,"floor without lime plaster, 24.4 m2/p-d"
-Pakkanen 2013 100,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Greece,
-Pakkanen 2013 200,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; high est.,m3,25,,,,,Greece,
-Pakkanen 2013 500,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,53.9,,,,,Greece (Athens),"< 4.27m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily"
-Pakkanen 2013 600,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,108,,,,,Greece (Athens),"4.27-6.71m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily"
-Pakkanen 2013 700,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,162,,,,,Greece (Athens),"> 6.71m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily"
-Pakkanen 2013 800,Refinement,Pakkanen,2013,61-2,Wood,Softwood,Sawing,Iron saw,Squaring logs,m2,1.4,,,,,Greece,"Columella (De Re Rustica 11.2.13): squaring oak 20 ft per day = 0.143 md/m2 ""for a pair of skilled workers"", 10-h day; Pakkanen 2013, pp. 61-62 and n. 50"
-Pakkanen 2013 300,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; low est.,m3,0.7,,,,,Greece (Piraeus),Stone and dirt; low est.
-Pakkanen 2013 400,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; high est.,m3,1.1,,,,,Greece (Piraeus),Stone and dirt; high est.
-Pakkanen 2013 900,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Greece,
-Pakkanen 2013 1000,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Greece,
-Remise 2019 100,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Small project (1.10-1.80 m3/p-d),m3,5.517241,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision"
-Remise 2019 200,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Medium project (0.60-1.00 m3/p-d),m3,10,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision"
-Remise 2019 300,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Large project (0.40-0.70 m3/p-d),m3,14.545455,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision"
-Remise 2019 400,Extraction,Remise,2019,86,Intermediary,Mudbrick,Manufacture,Unspecified,Heuneburg rate,m3,18.181818182,,,,,Germany (Heuneburg),"0.44 m3/p-d, Hattusa experiment chosen for the Heuneburg wall; 8-h day"
-Remise 2019 500,Extraction,Remise,2019,88,Earth,Dirt,Digging,Unspecified,,m3,2.857142857,,,,,Germany (Heuneburg),"earth excavation for mudbricks, 2.8 m3/p-d (Table 4.3); 8-h day"
-Skafida 1994 100,Extraction,Skafida,1994,184,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,m3,15,,,,,Greece (Thessaly),"high estimate, 1.5 md/m3, 10-h day; cited after Lancaster 2017, p. 66 (unit was 'unit')"
-Skafida 1994 200,Extraction,Skafida,1994,184,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,9,,,,,Greece (Thessaly),"low estimate, 0.9 md/m3, 10-h day; cited after Lancaster 2017, p. 66"
-Smailes 2011 400,Refinement,Smailes,2019,"249, 254",Intermediary,Roof panel,Manufacture,Unspecified,,unit,29.8,,,,,Andean region,"fabricate roof panels 29.8 p-h each (optimistic 23.9, pessimistic 36.5); Smailes 2019 (chapter in Abrams - McCurdy 2019), Tables 11.5 and 11.7"
-Smailes 2011 500,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,Low estimate,m3,8.7,,,,,Andean region,"adobe installation, optimistic 8.7 p-h/m3 (most likely 9.9, pessimistic 11.0); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248"
-Smailes 2011 700,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,High estimate,m3,11,,,,,Andean region,"adobe installation, pessimistic 11.0 p-h/m3 (optimistic 8.7, most likely 9.9); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248"
-Smailes 2011 800,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,Average,m3,9.9,,,,,Andean region,"adobe installation, most likely 9.9 p-h/m3 (optimistic 8.7, pessimistic 11.0); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248"
-Smailes 2011 600,Placement,Smailes,2019,"249, 254",Intermediary,Roof panel,Construction,Unspecified,Erect roof panels,unit,4,,,,,Andean region,"erect roof panels 4.0 p-h each (optimistic 3.2, pessimistic 4.8); Smailes 2019 (chapter in Abrams - McCurdy 2019), Tables 11.5 and 11.7. (Abrams - McCurdy 2019, Table 1.1 gives a range of 13-19 p-h.)"
-Smailes 2011 900,Extraction,Smailes,2019,244,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,7,,,,,Andean region,"manufacture adobes, most likely 7.0 p-h/m3 (optimistic 5.2, pessimistic 7.5); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 244. (Was 7.27 = 1.1 m3/p-d from Abrams - McCurdy 2019, Table 1.1.)"
-Smailes 2011 1000,Placement,Smailes,2019,"241, 249, 251, 254",Earth,Adobe,Plastering,Unspecified,,m2,0.83,,,,,Andean region,"plaster walls and floor 0.83 p-h/m2 (optimistic 0.57, pessimistic 0.98); area 64.19 m2 walls + 4.50 m2 floor = 68.70 m2 (p. 241); Smailes 2019 (chapter in Abrams - McCurdy 2019). Table 11.5 (p. 249) prints m3, Table 11.6 (p. 251) m2"
-Startin 1982 100,Extraction,Startin,1982,,Earth,Chalk,Digging,Unspecified,,m3,1.960784314,,,,,southern England,"2.55 m3/p-d, 5-h day; cited after Abrams & McCurdy 2019, Table 1.1"
-Abrams 1989 100,Extraction,Abrams,1989,70,Stone,Tuff,Quarrying,Unspecified,,t,6.666666667,,,,,western Honduras (Copan),"tuff procurement 750 kg/p-d, 5-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 200,Refinement,Abrams,1989,70,Stone,Tuff,Dressing,Unspecified,,m3,92.8,,,,,western Honduras (Copan),"dressed masonry 1 m3 per 11.6 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 300,Placement,Abrams,1989,70,Stone,Tuff,Masonry construction,Manual,,m3,10,,,,,western Honduras (Copan),"dressed masonry walls 0.8 m3/p-d (cobble retaining walls the same), 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 400,Extraction,Abrams,1989,70,Stone,Cobble,Collecting,Unspecified,,t,1.111111111,,,,,western Honduras (Copan),"cobble procurement 7200 kg/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1. (Was labelled tree felling: Table 1.1 of Abrams - McCurdy 2019 prints this rate next to the felling line.)"
-Abrams 1989 500,Refinement,Abrams,1989,70,Intermediary,Lime,Burning,Unspecified,,m3,351.2,,,,,western Honduras (Copan),"plaster (lime) manufacture, 8.25 m3 per 362 p-d = 1 m3 per 43.9 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 600,Refinement,Abrams,1989,70,Stone,Cobble,Dressing,Unspecified,Rough-cut cobbles,m3,9.28,,,,,western Honduras (Copan),"rough-cut cobbles 1 m3 per 1.16 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 700,Placement,Abrams,1989,70,Earth,Fill,Laying,Unspecified,,m3,1.666666667,,,,,western Honduras (Copan),"substructural (finely placed) and superstructural fill 4.8 m3/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 800,Placement,Abrams,1989,70,Stone,Cobble,Laying,Unspecified,,m2,0.833333333,,,,,western Honduras (Copan),"cobble sub-flooring 9.6 m2/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1"
-Abrams 1989 900,Placement,Abrams,1989,70,Intermediary,Lime plaster,Application,Unspecified,,m2,0.8,,,,,western Honduras (Copan),"plastering 10 m2/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1. (Abrams - McCurdy 2019, Table 1.1 gives 80 m2/p-d.)"
-Abrams 1989 1000,Refinement,Abrams,1989,70,Stone,Tuff,Sculpting,Unspecified,Simple sculpture,m2,31.111111111,,,,,western Honduras (Copan),"simple sculpture 70 minutes per 375 cm2; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190)"
-Abrams 1989 1100,Refinement,Abrams,1989,70,Stone,Tuff,Sculpting,Unspecified,Complex sculpture,m2,112.121212121,,,,,western Honduras (Copan),"complex sculpture 370 minutes per 550 cm2; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190)"
-Turner 2018 100,Extraction,Turner,2018,198,Earth,Any,Digging,Non-metal tools,Loose soil,m3,2,,,,,Various,"quick guide, 1 study (Erasmus 1965, digging stick)"
-Turner 2018 200,Extraction,Turner,2018,198,Earth,Any,Digging,Non-metal tools,Compact soil,m3,4.2,,,,,Various,"quick guide, 14 studies, range 2.7-8.9 p-h/m3"
-Turner 2018 300,Extraction,Turner,2018,198,Earth,Any,Digging,Metal tools,Loose soil,m3,0.6,,,,,Various,"quick guide, 2 studies, range 0.5-0.7 p-h/m3"
-Turner 2018 400,Extraction,Turner,2018,198,Earth,Any,Digging,Metal tools,Compact soil,m3,1.8,,,,,Various,"quick guide, 5 studies, range 1.5-2.2 p-h/m3"
-Turner 2018 500,Extraction,Turner,2018,198,Earth,Any,Digging,Unspecified,Unspecified soil,m3,4.5,,,,,Various,"quick guide, 3 studies, range 3.1-5.3 p-h/m3"
-Turner 2018 600,Extraction,Turner,2018,198,Earth,Chalk,Digging,Antler pick,,m3,7.042,,,,,Britain,"average worker, Ashbee and Jewell 1998: 491 (experimental)"
-Turner 2018 700,Extraction,Turner,2018,198,Earth,Chalk,Digging,Antler pick,,m3,2.8485,,,,,Britain,"mean of 3.03 and 2.667, Coles 1973: 74 citing Pitt Rivers (experimental)"
-Turner 2018 800,Extraction,Turner,2018,198,Earth,Silt loam,Digging,Flint hoe,,m3,5.236,,,,,Ohio Valley,"chert hoe replica, median of 8 tests (2.71-8.85 p-h/m3), Milner et al. 2010: 109"
-Woods 1994 100,Extraction,Woods,1994,"298-299, 304-305",Stone,Soft limestone,Channeling,Stone tools,Cutting trenches with hafted flint bifaces; first trials,m3,181.276596,,,,,Guatemala (Nakbe),"model quarry of 50 blocks 75 x 50 x 50 cm (9.4 m3), trenches 16 cm wide: 1704 h of cutting (pp. 304-305); trench rate c. 3840 cm3/h (p. 298); cutting only, no dressing; Nakbe limestone 1.24 t/m3 fresh (p. 299)"
-Titmus 2002 100,Extraction,Titmus,2002,"196, 198",Stone,Soft limestone,Channeling,Stone tools,Cutting trenches with hafted flint bifaces; experienced,m3,94.966762,,,,,Guatemala (Nakbe),"block 90 x 48 x 39 cm (0.168 m3), 3 new trenches of 122,080 cm3 at 127 cm3 per person-minute = 16 mh (p. 198, Table 2 p. 196); cutting only; with shaping min. 18 h per block = 106.8 mh/m3 (p. 199); measured rates 85-288 cm3/min, 1998 average 160"
-Titmus 2002 200,Transportation,Titmus,2002,199,Stone,Soft limestone,Carrying,Litter,Block carried on the shoulders on a litter,t*m,0.05555556,,Multiply,distance,,Guatemala (Nakbe),"246 kg block, 600 m, 12 workers (8 carrying), 41 min incl. 4 rests (17 min carrying) = 8.2 mh; one way, no return walk"
-Sauvage 1998 100,Extraction,Sauvage,1998,82,Intermediary,Mudbrick,Manufacture,Unspecified,"Daily quota for digging, mixing and moulding clay (texts)",m3,6.666667,,,,,"Mesopotamia (Ur III, Old Babylonian)","quota 1.5 m3 of clay per day for one worker doing all three tasks (dig 6, mix 3, mould 6 m3/day); 10-h day assumed; cited after Sievertsen 2014, p. 243"
-Sauvage 1998 200,Transportation,Sauvage,1998,82,Intermediary,Mudbrick,Carrying,Unspecified,Daily quota for carrying bricks (texts),m3*m,0.00988445,,Multiply,distance,,"Mesopotamia (Ur III, Old Babylonian)","540 bricks of 25 x 16.66 x 8.33 cm (1.874 m3) over 540 m per day; 10-h day assumed; unclear whether one way; cited after Sievertsen 2014, p. 243"
+﻿id,Stage,Author,Year,Pages,Material cat,Material,Approach,Tool,Description,Unit,mh/unit,Conversions,Formula,Input1 name,Param1,Locality,Tech note,Day (h)
+Xie 2015 100,Extraction,Xie,2015,73-75,Earth,Silt loam,Digging,Stone,,m3,0.34,,,,,southeastern China,"loosening (""breaking"") the soil only, no lifting or throwing; median of 16 stone-shovel trials in the silt loam fields I, II and V (0.18-0.99 h/m3), Xie et al. 2015, Tables 2 and 3. Short trials, no rests. (Was 1.37 from Abrams - McCurdy 2019, Table 1.1.)",h
+Xie 2015 200,Extraction,Xie,2015,73-75,Earth,Silt loam,Digging,Bone,,m3,0.3,,,,,southeastern China,"loosening (""breaking"") the soil only, no lifting or throwing; median of 16 bone-shovel (scapula) trials in the silt loam fields I, II and V (0.20-1.14 h/m3), Xie et al. 2015, Tables 2 and 3. Short trials, no rests. (Was 1.70 from Abrams - McCurdy 2019, Table 1.1.)",h
+manual,Any,-,,,Any,Any,Any,Any,Set manually,m3,1,1 unit/m3; 1 t/m3; 1 m2/m3,Multiply,Performance (mh/m3),,,,
+Brysbaert 2015 100,Extraction,Brysbaert,2015,94,Stone,Limestone,Quarrying,Unspecified,Masonry blocks,m3,10,0.37 t/m3,,,,Greece,"1 md/m3 after Bessac 2007, 10-h day",10
+Brysbaert 2015 200,Transportation,Pakkanen,2013,61 n. 45,Stone,Limestone,Pulling,Oxen,Oxen handlers,t*m,0.007,2.7 m3/t,Multiply,distance,,Greece,"0.70 md/tonne/km, from the land transport price in Diocletian's Price Edict (via DeLaine 1997: 210-11), 10-h day; includes the oxen; Pakkanen 2013, n. 45. Brysbaert 2015, p. 95 uses this rate",10
+Brysbaert 2015 300,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"Guiding pair/yoke of oxen, 1km return trip",unit,1,,,,,Greece,"1 guide per ox pair, 1 km return trip of c. 1 h; no load size given - prefer 400/500",h
+Brysbaert 2015 400,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"1 yoke cart - 1t, 1km return trip",unit,1,1 t/unit; 2.7 m3/unit,,,,Greece,"single yoke, c. 1 t per trip, 1 km return trip of c. 1 h (Table 3)",h
+Brysbaert 2015 500,Transportation,Brysbaert,2015,96,Stone,Limestone,Pulling,Oxen,"4 yoke cart - 3.5t, 1km return trip",unit,4,0.29 t/unit; 0.77 m3/unit,,,,Greece,"quadruple yoke with 4 guides, c. 3.5 t per trip, 1 km return trip of c. 1 h (Table 3)",h
+Brysbaert 2015 700,Transportation,Brysbaert,2015,99,Stone,Limestone,Pulling,Unspecified,"2.5t block, pulling up a ramp cca 5m tall",unit,8,0.4 t/unit; 1.08 m3/unit,,,,Greece,"hauling a 2.5 t block up the ramp: 8 people, 1 h (Table 6)",h
+Brysbaert 2015 600,Placement,Brysbaert,2015,99,Stone,Limestone,Construction,Levers,Moving 2.5t blocks to position,t*m,0.089,2.7 m3/t,Multiply,Distance,,Greece,positioning: 8 people move a 2.5 t block 60 cm per minute (Table 7),h
+Brysbaert 2015 800,Transportation,Brysbaert,2015,96,Stone,Limestone,Loading,Levers,"Large block, c. 2.5 t",unit,2.666666667,0.4 t/unit; 1.08 m3/unit,,,,Greece,"6 at the levers + 2 inserting supports, 20 min per action (load or unload)",h
+Brysbaert 2015 900,Transportation,Brysbaert,2015,96,Stone,Limestone,Loading,Levers,"Medium or small block, c. 1 t",unit,1.333333333,1 t/unit; 2.7 m3/unit,,,,Greece,"4 people, 20 min per action (load or unload)",h
+Buccellati 2016 100,Extraction,Buccellati,2016,,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,m3,2.5,0.0192 unit/m3,,,,Syria (Tell Mozan),"4 people, 12 h, 1000 bricks of 40 x 40 x 12 cm = 19.2 m3",h
+Carrelli 2004 100,Placement,Carrelli,2004,,Earth,Fill,Laying,Unspecified,Construction of cell floors,m3,2,,,,,western Honduras (Copan),"""wet-laid fill"", 4 m3/p-d, 8-h day; cited after Abrams & McCurdy 2019, Table 1.1",8
+Davis  100,Extraction,Davis,2019,,Earth,Silt loam,Digging,Unspecified,,m3,2.941176471,,,,,Ohio Valley,"1.7 m3/p-d, 5-h day, averaged from Milner et al. 2010; Abrams & McCurdy 2019, Table 1.1",5
+DeLaine 1997 2900,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, <= 1.6m",m3,1.4,,,,,Italy,,10
+DeLaine 1997 3000,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,"Foundations, > 1.6m",m3,1.5,,,,,Italy,,10
+DeLaine 1997 200,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,2.5,,,,,Italy,"same as DeLaine 1997 900 (Table 6, tufa = Roman volcanic tuff)",10
+DeLaine 1997 800,Extraction,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,0.9,,,,,Italy,"Table 6: 0.090 md/m3 (was 9, a factor 10 too high)",10
+DeLaine 1997 900,Extraction,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,2.5,,,,,Italy,,10
+DeLaine 1997 1000,Extraction,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,,10
+DeLaine 1997 1100,Extraction,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.63,,,,,Italy,,10
+DeLaine 1997 1200,Extraction,DeLaine,1997,113,Stone,Limestone,Unspecified,Iron tools,,m3,10,,,,,Italy,,10
+DeLaine 1997 1300,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel",m3,40.7,,,,,Italy,"Table 7: quicklime, 2.25 md unskilled + 1.82 md skilled incl. supervision per m3, plus 2.75 t of firewood (was 18.2 = skilled share only)",10
+DeLaine 1997 1400,Extraction,DeLaine,1997,113,Intermediary,Lime,Firing,Unspecified,"Complete process, w/o fuel, unskilled",m3,22.5,,,,,Italy,unskilled share only (Table 7); use DeLaine 1997 1300 for the whole job,10
+DeLaine 1997 1500,Processing,DeLaine,1997,111,Stone,Pozzolana,Unspecified,Iron tools,,m3,1.2,,,,,Italy,,10
+DeLaine 1997 1600,Processing,DeLaine,1997,111,Stone,Tuff,Unspecified,Iron tools,,m3,3.33,,,,,Italy,,10
+DeLaine 1997 1700,Processing,DeLaine,1997,111,Stone,Selce,Unspecified,Iron tools,,m3,18.8,,,,,Italy,,10
+DeLaine 1997 1800,Processing,DeLaine,1997,111,Stone,Pumice,Unspecified,Iron tools,,m3,0.75,,,,,Italy,,10
+DeLaine 1997 1900,Transportation,DeLaine,1997,268,Any,Any,Loading,Basket,,m3,0.6,,,,,Italy,,10
+DeLaine 1997 2400,Transportation,DeLaine,1997,111,Stone,Pozzolana,Loading into cart,Manually,,m3,0.5,,,,,Italy,,10
+DeLaine 1997 2500,Transportation,DeLaine,1997,111,Stone,Tuff,Loading into cart,Manually,,m3,0.6,,,,,Italy,,10
+DeLaine 1997 2600,Transportation,DeLaine,1997,111,Stone,Selce,Loading into cart,Manually,,m3,0.7,,,,,Italy,,10
+DeLaine 1997 2700,Transportation,DeLaine,1997,111,Stone,Pumice,Loading into cart,Manually,,m3,0.5,,,,,Italy,,10
+DeLaine 1997 4300,Transportation,DeLaine,1997,268,Any,Any,Carrying,Basket,Carry 105m; combines # of trips and volume,m3,0.75,,Trips and weight,# of trips,0.047,Italy,App. 5: 0.0047 d per trip + 0.075 d per m3 (Param1 was 0.045),10
+DeLaine 1997 100,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Unskilled,m2,0.3,,,,,Italy,"unskilled = 0.25 x skilled (App. 5, p. 268); skilled = row 300 (0.06 d/m2 per pair of sawyers, 10-h day). Was 5",10
+DeLaine 1997 300,Refinement,DeLaine,1997,268,Wood,Any,Sawing,Iron saw,Skilled,m2,1.2,,,,,Italy,,10
+DeLaine 1997 400,Refinement,DeLaine,1997,268,Intermediary,Lime,Slaking,Unspecified,,m3,12,,,,,Italy,Per volume of quicklime,10
+DeLaine 1997 500,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For foundations,m3,5.5,,,,,Italy,,10
+DeLaine 1997 600,Refinement,DeLaine,1997,268,Intermediary,Mortar,Mixing,Unspecified,For walls,m3,7,,,,,Italy,,10
+DeLaine 1997 3100,Placement,DeLaine,1997,268,None,None,Shoring foundations,Unspecified,,m3,0.3,,,,,Italy,"App. 5: skilled 0.015 d/m3 + unskilled as skilled (was 1.5, a factor 10 too high)",10
+DeLaine 1997 3500,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, skilled",m2,0.21,,,,,Italy,,10
+DeLaine 1997 3600,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Erect over facade, unskilled",m2,0.42,,,,,Italy,,10
+DeLaine 1997 3700,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, skilled",unit,2.5,,,,,Italy,,10
+DeLaine 1997 3800,Placement,DeLaine,1997,268,None,None,Scaffolding,Unspecified,"Upright, unskilled",unit,10,,,,,Italy,,10
+DeLaine 1997 3900,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Small or simple vault,m2,1,,,,,Italy,,10
+DeLaine 1997 4000,Placement,DeLaine,1997,268,None,None,Centering,Unspecified,Large or complex vault,m2,2,,,,,Italy,,10
+DeLaine 1997 4100,Placement,DeLaine,1997,111,Stone,Tuff,Unspecified,Unspecified,House construction,m3,10,,,,,Italy,not verified: no placement rate for tufa on p. 111,10
+DeLaine 1997 4400,Transportation,DeLaine,1997,111,Stone,Pozzolana,Carrying,Basket,,m3,1.65,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input",10
+DeLaine 1997 4500,Transportation,DeLaine,1997,111,Stone,Tuff,Carrying,Basket,,m3,1.63,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input",10
+DeLaine 1997 4600,Transportation,DeLaine,1997,111,Stone,Selce,Carrying,Basket,,m3,1.8,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input",10
+DeLaine 1997 4700,Transportation,DeLaine,1997,111,Stone,Pumice,Carrying,Basket,,m3,1.53,,,,,Italy,"load and carry 25 m (Table 6), 10-h day; fixed distance, ignore the distance input",10
+DeLaine 1997 4800,Extraction,DeLaine,1997,268,Earth,Any,Digging,Iron tools,,m3,1.5,,,,,Italy,"digging in clay and throwing behind, 0.15 d/m3 (Pegoretti I, 155)",10
+DeLaine 1997 4900,Transportation,DeLaine,1997,268,Earth,Any,Raising,Basket,,m3,0.18,,,,,Italy,"raising spoil from foundations deeper than 1.6 m, 0.018 d/m3 (Pegoretti I, 243)",10
+DeLaine 1997 5000,Placement,DeLaine,1997,268,Any,Any,Raising,Unspecified,,m3,0.12,,H-1,Height,,Italy,"raising materials, 0.012(h-1) d/m3, h = height of wall (Pegoretti II, 144)",10
+DeLaine 1997 4200,Placement,Pakkanen,2013,,Intermediary,Tile,Unspecified,Unspecified,House construction,m2,0.7,,,,,Greece (Athens),"0.07 md/m2 from the Erechtheion tiling accounts; cited after Lancaster 2017, p. 70 (not in DeLaine 1997 p. 212)",10
+De Haan 2009 100,Extraction,De Haan,2009,3,Stone,Granite,Channeling,Stone hammer,,m3,3846.154,,,,,Egypt,0.00026 m3 of useful product per man-hour (p. 3),h
+De Haan 2009 200,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,2.5 ton block; both directions,unit,5.333,0.4 t/unit; 1.08 m3/unit,,,,Egypt,,h
+De Haan 2009 300,Transportation,De Haan,2009,7,Stone,Limestone,Un/loading,Manual,"smaller blocks, per 1t; both directions",unit,2.667,1 t/unit; 2.7 m3/unit,,,,Egypt,,h
+Devolver 2005 100,Placement,Devolder,2005,169,Intermediary,Mudbrick,Unspecified,Unspecified,House construction,m3,4,,,,,Greece,"House construction; 0.4 md/m3, Devolder 2005, p. 169, Table A; cited after Lancaster 2017, p. 67",10
+ECAFE 1957 100,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,2.34741784,,,,,India,"2.13 m3/p-d, 5-h day; rates vary with climate; cited after Abrams & McCurdy 2019, Table 1.1",5
+ECAFE 1957 200,Extraction,ECAFE,1957,,Earth,Unspecified,Digging,Unspecified,,m3,1.176470588,,,,,India,"4.25 m3/p-d, 5-h day; rates vary with climate; cited after Abrams & McCurdy 2019, Table 1.1",5
+Erasmus 1965 600,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Shovel,,m3,0.6944444444,0.76 t/m3,,,,"Uxmal, Mexico",,5
+Erasmus 1965 700,Extraction,Erasmus,1965,285,Earth,Dirt,Digging,Wooden stick,,m3,1.923076923,0.76 t/m3,,,,"Uxmal, Mexico",,5
+Erasmus 1965 800,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Wooden pole,,t,2.941176471,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",,h
+Erasmus 1965 900,Extraction,Erasmus,1965,285-6,Stone,Limestone,Digging,Iron crowbar,,t,1,0.03 unit/t; 1.5 m3/t,,,,"Uxmal, Mexico",,h
+Erasmus 1965 1500,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Steel tools,,t,50,,,,,"Uxmal, Mexico",Modern tools,h
+Erasmus 1965 1600,Extraction,Erasmus,1965,291,Wood,Unspecified,Cutting,Stone tools,,t,166.7,,,,,"Uxmal, Mexico",Guesstimate,h
+Erasmus 1965 1800,Extraction,Erasmus,1965,290,Earth,Sascab,Digging,Unspecified,,t,5.714285714,,,,,"Uxmal, Mexico","informants: 750-1000 kg of sascab dug per man-day; middle 875 kg, 5-h day (5.0-6.7 h/t). Was 8.33 (8-h day)",5
+Erasmus 1965 100,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; full 6h,m3*m,0.03314917127,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",,h
+Erasmus 1965 200,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,50m/trip; first 5h,m3*m,0.03154574132,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",,h
+Erasmus 1965 300,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; full 6h,m3*m,0.02926829268,0.77 t/m3,Multiply,Distance,,"Uxmal, Mexico",,h
+Erasmus 1965 400,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,100m/trip; first 5h,m3*m,0.02840909091,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",,h
+Erasmus 1965 1000,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,250m/trip,t*m,0.02105263158,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance,h
+Erasmus 1965 1100,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,500m/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance,h
+Erasmus 1965 1200,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,750m/trip,t*m,0.01289490651,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance,h
+Erasmus 1965 1300,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,On the head,1km/trip,t*m,0.02,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",1 km distance,h
+Erasmus 1965 1400,Transportation,Erasmus,1965,287,Stone,Limestone,Carrying,Tumpline,Average,t*m,0.01713796058,0.03 unit/t; 1.5 m3/t,Multiply,Distance,,"Uxmal, Mexico",Avg over 250/500/750m,h
+Erasmus 1965 2300,Transportation,Erasmus,1965,291,Earth,Lime,Carrying,Unspecified,,t*m,0.0125,,Multiply,Distance,,"Uxmal, Mexico",,5
+Erasmus 1965 2400,Transportation,Erasmus,1965,291,Wood,Unspecified,Carrying,Unspecified,,t*m,0.019,,Multiply,Distance,,"Uxmal, Mexico",,5
+Erasmus 1965 500,Transportation,Erasmus,1965,284-5,Earth,Dirt,Carrying,Bucket on shoulder,Average of all options,m3*m,0.03053435115,0.76 t/m3,Multiply,Distance,,"Uxmal, Mexico",,h
+Erasmus 1965 1900,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Plain blocks,m2,80,,,,,"Uxmal, Mexico",Plain blocks,8
+Erasmus 1965 2000,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Steel tools,Maya designs,m2,160,,,,,"Uxmal, Mexico",Maya designs,8
+Erasmus 1965 2100,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Plain blocks,m2,240,,,,,"Uxmal, Mexico",Plain blocks,8
+Erasmus 1965 2200,Refinement,Erasmus,1965,293,Stone,Limestone,Cutting,Stone tools,Maya designs,m2,480,,,,,"Uxmal, Mexico",Maya designs,8
+Erasmus 1965 1700,Placement,Erasmus,1965,292,Stone,Any,Masonry construction,Manual,W/ lime and sascab,m3,20,,,,,"Uxmal, Mexico",W/ lime and sascab,h
+Erasmus 1965 2500,Placement,Erasmus,1965,291,Wood,Unspecified,Stacking,Manual,For lime burning,t,22.2,,,,,"Uxmal, Mexico",,5
+Erasmus 1965 2600,Placement,Erasmus,1965,291,Stone,Limestone,Stacking,Manual,For lime burning,t,4,,,,,"Uxmal, Mexico",,5
+Fitzjohn 2013 100,Extraction,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Iron tools,Rough cut,m3,5.2,,,,,Sicily (Megara Hyblaia),"quarrying stone for rubble walls, 0.52 md/m3; cited after Lancaster 2017, p. 64",10
+Fitzjohn 2013 200,Placement,Fitzjohn,2013,632,Stone,Tuff,Unspecified,Unspecified,House construction,m3,12.5,,,,,Sicily (Megara Hyblaia),"rubble wall construction, 1.25 md/m3; cited after Lancaster 2017, p. 64 n. 52. The 0.52 md/m3 on the same page is quarrying (row 100), compared there with DeLaine's tufa quarrying 0.25 md/m3 (was 40 = Lancaster's 4.0 md/m3 for setting dressed blocks)",10
+Gillette 1903 100,Extraction,Gillette,1903,,Earth,Silt loam,Digging,Unspecified,,m3,2.380952381,,,,,North America,"2.1 m3/p-d, 5-h day, adjusted for metal shovels; cited after Abrams & McCurdy 2019, Table 1.1",5
+Hammerstedt 2005 100,Extraction,Hammerstedt,2005,46,Earth,Silt loam,Digging,Flint hoe,,m3,3.448275862,,,,,western Kentucky,,h
+Hammerstedt 2005 200,Extraction,Hammerstedt,2005,59,Wood,Any,Unspecified,Unspecified,20cm diameter,unit,0.4166666667,,,,,western Kentucky,25 min to cut and trim a tree of 20 cm diameter,h
+Hurst 1902 100,Refinement,Hurst,1902,377,Earth,Dirt,Ramming,Unspecified,,m3,0.367,,,,,England (19th-c. manual),"0.0367 md/m3, 10-h day; cited after Brysbaert 2015, p. 98 (conversion 0.37 t/m3 was for limestone)",10
+Lancaster 2017 1000,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, low estimate",unit,0.61,,,,,Sicily,Complete process; low est.,10
+Lancaster 2017 1100,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Pantile, complete process, high estimate",unit,0.94,,,,,Sicily,,10
+Lancaster 2017 1200,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, low estimate",unit,0.31,,,,,Sicily,,10
+Lancaster 2017 1300,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Cover-tile, complete process, high estimate",unit,0.52,,,,,Sicily,,10
+Lancaster 2017 1400,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, low estimate",unit,0.31,,,,,Sicily,,10
+Lancaster 2017 1500,Extraction,Lancaster,2017,70,Intermediary,Tile,Manufacture,Unspecified,"Ridge-tile, complete process, high estimate",unit,0.52,,,,,Sicily,,10
+Lancaster 2017 100,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,27,,,,,Sicily,< 4.27m; low est.,10
+Lancaster 2017 200,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,55,,,,,Sicily,4.27-6.71m; low est.,10
+Lancaster 2017 300,Extraction,Lancaster,2017,72,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,82,,,,,Sicily,> 6.71m; low est.,10
+Lancaster 2017 400,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; low est.,m3,40.5,,,,,Sicily,< 4.27m; low est.,10
+Lancaster 2017 500,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,< 4.27m; high est.,m3,80.85,,,,,Sicily,< 4.27m; high est.,10
+Lancaster 2017 600,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; low est.,m3,82.5,,,,,Sicily,4.27-6.71m; low est.,10
+Lancaster 2017 700,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,4.27-6.71m; high est.,m3,162,,,,,Sicily,4.27-6.71m; high est.,10
+Lancaster 2017 800,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; low est.,m3,123,,,,,Sicily,> 6.71m; low est.,10
+Lancaster 2017 900,Extraction,Lancaster,2017,72,Wood,Hardwood,Cutting,Iron tools,> 6.71m; high est.,m3,243,,,,,Sicily,> 6.71m; high est.,10
+Lancaster 2017 1700,Extraction,Lancaster,2017,81,Stone,Sandstone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Sicily,,10
+Lancaster 2017 2200,Extraction,Lancaster,2017,123,Stone,Limestone,Collecting,Unspecified,,m3,10,,,,,Sicily,,10
+Lancaster 2017 2400,Transportation,Lancaster,2017,61,Earth,Dirt,Carrying,Basket,"Load, carry 25m",m3,1.63,,,,,Sicily,"load and carry 25 m, 0.163 md/m3 after DeLaine 1997 (Table 3.2); id was Lancaster 2017 1700, which the extraction row also uses",10
+Lancaster 2017 1600,Placement,Lancaster,2017,61,Wood,Any,Placement,Manual,Place roof beams,unit,1,,,,,Sicily,houses: 0.1 md per timber (Table 3.2),10
+Lancaster 2017 1800,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Sicily,,10
+Lancaster 2017 1900,Placement,Lancaster,2017,81,Stone,Sandstone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Sicily,,10
+Lancaster 2017 2000,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Rafter,unit,5,,,,,Sicily,,10
+Lancaster 2017 2100,Placement,Lancaster,2017,81,Wood,Softwood,Construction,Unspecified,Large beam (Syracuse temple),unit,730,,,,,Sicily,,10
+Lancaster 2017 2300,Placement,Lancaster,2017,124,Stone,Limestone,Construction,Unspecified,Wall foundations,m3,20,,,,,Sicily,,10
+Lancaster 2017 2500,Extraction,Lancaster,2017,66,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,2.5,,,,,Sicily,"minimum, 0.25 md/m3 after an ethnographic rate from Persia (Wulff 1976); 10-h day",10
+Lancaster 2017 2600,Placement,Lancaster,2017,64,Stone,Any,Construction,Unspecified,,m3,10,,,,,Sicily,"rubble walls of houses, minimum 1 md/m3 (Table 3.2: up to 4 md/m3); 10-h day",10
+Lehner 1997 100,Extraction,Lehner,1997,206–7,Stone,Limestone,Channeling,Iron pick,1 block - 0.37m^3,m3,11.236,,,,,Egypt,,
+McCurdy 2016 100,Extraction,McCurdy,2016,,Wood,Any,Cutting,Unspecified,"Lintel or straight timber, 3 x 1 x 0.2 m",unit,4.297143,1.667 m3/unit,,,,Belize (Xunantunich),"7 lengths per 3.76 p-d, 8-h day, based on Carneiro 1979; cited after Abrams & McCurdy 2019, Table 1.1",8
+McCurdy 2016 200,Placement,McCurdy,2016,,Intermediary,Lime plaster,Painting,Unspecified,,m2,0.177383592,,,,,Belize (Xunantunich),"painting, solid colour, 45.1 m2/p-d, based on Murakami 2015; cited after Abrams & McCurdy 2019, Table 1.1",8
+McCurdy 2016 300,Placement,McCurdy,2016,,Intermediary,Lime plaster,Painting,Unspecified,,m2,7.619047619,,,,,Belize (Xunantunich),"painting, decorative colour, 1.05 m2/p-d, based on Hurst 2009; cited after Abrams & McCurdy 2019, Table 1.1",8
+Meiggs 1982 100,Refinement,Meiggs,1982,368-9,Wood,Any,Squaring,Iron saw,Squaring logs,m2,3.5,,,,,Greece,"Columella's rate, 0.35 md/m2; cited after Lancaster 2017, p. 72",10
+Murakami 2015 400,Extraction,Murakami,2015,269,Stone,Tuff,Unspecified,Unspecified,Tepetate volcanic tuff,m3,5.555555556,,,,,central Mexico,,5
+Murakami 2015 500,Extraction,Murakami,2015,269,Stone,Breccia,Unspecified,Unspecified,Basaltic breccia,m3,7.575757576,,,,,central Mexico,,5
+Murakami 2015 600,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Steel tools,,m3,42.10526316,,,,,central Mexico,Original test result,8
+Murakami 2015 700,Refinement,Murakami,2015,270,Stone,Tuff,Cutting,Stone tools,,m3,61.53846154,,,,,central Mexico,Derived from the original test with steel tools by 1:1.5 ratio by Abrams 1994.,8
+Murakami 2015 800,Refinement,Murakami,2015,269,Earth,Adobe,Unspecified,Unspecified,,m3,7.272727273,,,,,central Mexico,,8
+Murakami 2015 900,Refinement,Murakami,2015,270,Earth,Mud,Mixing,Shovel,Clay-rich earth,m3,3.755868545,,,,,central Mexico,,8
+Murakami 2015 1000,Refinement,Murakami,2015,270,Stone,Tuff,Crushing,Stone tools,Tepetate volcanic tuff,m3,100,,,,,central Mexico,,8
+Murakami 2015 1100,Refinement,Murakami,2015,270,Stone,Breccia,Crushing,Stone tools,,m3,66.66666667,,,,,central Mexico,,8
+Murakami 2015 1200,Refinement,Murakami,2015,270,Earth,Clay amalgam,Mixing,Shovel,,m3,4.371584699,,,,,central Mexico,,8
+Murakami 2015 1300,Refinement,Murakami,2015,269,Intermediary,Lime,Burning,Unspecified,,m3,266.6666667,,,,,central Mexico,,8
+Murakami 2015 1400,Refinement,Murakami,2015,271,Intermediary,Lime plaster,Mixing,Unspecified,,m3,36.36363636,,,,,central Mexico,lime mixing with tempering materials,8
+Murakami 2015 1500,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,2.285714286,,,,,central Mexico,,8
+Murakami 2015 1600,Placement,Murakami,2015,271,Stone,Any,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,7.547169811,,,,,central Mexico,,8
+Murakami 2015 1700,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4.347826087,,,,,central Mexico,,8
+Murakami 2015 1800,Placement,Murakami,2015,272,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,4,,,,,central Mexico,,8
+Murakami 2015 1900,Placement,Murakami,2015,273,Stone,Any,Unspecified,Manual,Cut or rough stones,m3,10.52631579,,,,,central Mexico,,8
+Murakami 2015 2000,Placement,Murakami,2015,271,Stone,Cobble,Unspecified,Manual,Rocks or bricks or tuff blocks,m3,6.015037594,,,,,central Mexico,"walls of construction cells 1.33 cu m/p-d, 8-h day (80% of the effort of finished room walls, his experiment: 1.06 cu m/p-d); Murakami 2015, p. 271. (Was 3.5 m3/p-d from Abrams - McCurdy 2019, Table 1.1, which is his retaining-wall rate.)",8
+Murakami 2015 2100,Placement,Murakami,2015,271,Earth,Fill,Laying,Unspecified,,m3,1.194029851,,,,,central Mexico,,8
+Murakami 2015 2200,Placement,Murakami,2015,271,Earth,Fill,Laying,Unspecified,,m3,2.162162162,,,,,central Mexico,,8
+Murakami 2015 2300,Placement,Murakami,2015,273,Intermediary,Lime plaster,Application,Unspecified,"2mm thick, on walls",m2,0.7677543186,,,,,central Mexico,,8
+Murakami 2015 2400,Placement,Murakami,2015,273,Intermediary,Lime plaster,Base coat,Unspecified,,m2,0.4151530877,,,,,central Mexico,,8
+Murakami 2015 2500,Placement,Murakami,2015,273,Intermediary,Lime plaster,Smoothing,Unspecified,,m2,0.177383592,,,,,central Mexico,,8
+Murakami 2015 2600,Placement,Murakami,2015,273,Intermediary,Lime plaster,Polishing,Unspecified,,m2,0.177383592,,,,,central Mexico,,8
+Murakami 2015 2700,Placement,Murakami,2015,273,Earth,Clay amalgam,Application,Unspecified,"c. 5 cm thick, on walls; applying + finishing",m2,1.25588697,,,,,central Mexico,"6.37 m2 of wall surface per p-d (p. 273: 13.26 m2/p-d applying + 12.23 m2/p-d finishing); Table 1 prints cu m; description said 2 mm, which is the lime plaster",8
+Murakami 2015 2900,Refinement,Murakami,2015,270,Stone,Any,Cutting,Stone tools,,m3,72.727272727,,,,,central Mexico,"facing stones for talud-tablero, 0.11 m3/p-d",8
+Murakami 2015 3200,Extraction,Murakami,2015,269,Stone,Any,Collecting,Unspecified,,m3,7.142857143,,,,,central Mexico,"rocks (combined), 0.7 m3/p-d, 5-h day; Murakami 2015, Table 1 (Murakami's own modification of Abrams's rates)",5
+Murakami 2015 3300,Placement,Murakami,2015,274,Intermediary,Lime plaster,Floor,Unspecified,,m2,0.559440559,,,,,central Mexico,"floor: tepetate base, clay amalgam and lime plaster together, 14.3 m2/p-d",8
+Murakami 2015 3400,Placement,Murakami,2015,274,Earth,Clay amalgam,Floor,Unspecified,,m2,0.327868852,,,,,central Mexico,"floor without lime plaster, 24.4 m2/p-d",8
+Pakkanen 2013 100,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; low est.,m3,20,,,,,Greece,,10
+Pakkanen 2013 200,Extraction,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Iron tools,Shaped; high est.,m3,25,,,,,Greece,,10
+Pakkanen 2013 500,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,< 4.27m,m3,53.9,,,,,Greece (Athens),"< 4.27m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily",10
+Pakkanen 2013 600,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,4.27-6.71m,m3,108,,,,,Greece (Athens),"4.27-6.71m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily",10
+Pakkanen 2013 700,Extraction,Pakkanen,2013,61,Wood,Softwood,Cutting,Iron tools,> 6.71m,m3,162,,,,,Greece (Athens),"> 6.71m; high est.; timber market price in md, includes profit; Lancaster 2017 uses half of it for Sicily",10
+Pakkanen 2013 800,Refinement,Pakkanen,2013,61-2,Wood,Softwood,Sawing,Iron saw,Squaring logs,m2,1.4,,,,,Greece,"Columella (De Re Rustica 11.2.13): squaring oak 20 ft per day = 0.143 md/m2 ""for a pair of skilled workers"", 10-h day; Pakkanen 2013, pp. 61-62 and n. 50",10
+Pakkanen 2013 300,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; low est.,m3,0.7,,,,,Greece (Piraeus),Stone and dirt; low est.,10
+Pakkanen 2013 400,Placement,Pakkanen,2013,66,Earth,Fill,Unspecified,Unspecified,Stone and dirt; high est.,m3,1.1,,,,,Greece (Piraeus),Stone and dirt; high est.,10
+Pakkanen 2013 900,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; low est.,m3,40,,,,,Greece,,10
+Pakkanen 2013 1000,Placement,Pakkanen,2013,64-5,Stone,Limestone,Unspecified,Unspecified,Fortification or temple; high est.,m3,80,,,,,Greece,,10
+Remise 2019 100,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Small project (1.10-1.80 m3/p-d),m3,5.517241,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision",8
+Remise 2019 200,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Medium project (0.60-1.00 m3/p-d),m3,10,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision",8
+Remise 2019 300,Extraction,Remise,2019,82,Intermediary,Mudbrick,Manufacture,Unspecified,Large project (0.40-0.70 m3/p-d),m3,14.545455,,,,,Germany (Heuneburg),"middle of the range; 8-h day, no supervision",8
+Remise 2019 400,Extraction,Remise,2019,86,Intermediary,Mudbrick,Manufacture,Unspecified,Heuneburg rate,m3,18.181818182,,,,,Germany (Heuneburg),"0.44 m3/p-d, Hattusa experiment chosen for the Heuneburg wall; 8-h day",8
+Remise 2019 500,Extraction,Remise,2019,88,Earth,Dirt,Digging,Unspecified,,m3,2.857142857,,,,,Germany (Heuneburg),"earth excavation for mudbricks, 2.8 m3/p-d (Table 4.3); 8-h day",8
+Skafida 1994 100,Extraction,Skafida,1994,184,Intermediary,Mudbrick,Manufacture,Unspecified,Complete process,m3,15,,,,,Greece (Thessaly),"high estimate, 1.5 md/m3, 10-h day; cited after Lancaster 2017, p. 66 (unit was 'unit')",10
+Skafida 1994 200,Extraction,Skafida,1994,184,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,9,,,,,Greece (Thessaly),"low estimate, 0.9 md/m3, 10-h day; cited after Lancaster 2017, p. 66",10
+Smailes 2011 400,Refinement,Smailes,2019,"249, 254",Intermediary,Roof panel,Manufacture,Unspecified,,unit,29.8,,,,,Andean region,"fabricate roof panels 29.8 p-h each (optimistic 23.9, pessimistic 36.5); Smailes 2019 (chapter in Abrams - McCurdy 2019), Tables 11.5 and 11.7",h
+Smailes 2011 500,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,Low estimate,m3,8.7,,,,,Andean region,"adobe installation, optimistic 8.7 p-h/m3 (most likely 9.9, pessimistic 11.0); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248",h
+Smailes 2011 700,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,High estimate,m3,11,,,,,Andean region,"adobe installation, pessimistic 11.0 p-h/m3 (optimistic 8.7, most likely 9.9); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248",h
+Smailes 2011 800,Placement,Smailes,2019,248,Earth,Adobe,Construction,Manual,Average,m3,9.9,,,,,Andean region,"adobe installation, most likely 9.9 p-h/m3 (optimistic 8.7, pessimistic 11.0); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 248",h
+Smailes 2011 600,Placement,Smailes,2019,"249, 254",Intermediary,Roof panel,Construction,Unspecified,Erect roof panels,unit,4,,,,,Andean region,"erect roof panels 4.0 p-h each (optimistic 3.2, pessimistic 4.8); Smailes 2019 (chapter in Abrams - McCurdy 2019), Tables 11.5 and 11.7. (Abrams - McCurdy 2019, Table 1.1 gives a range of 13-19 p-h.)",h
+Smailes 2011 900,Extraction,Smailes,2019,244,Intermediary,Mudbrick,Manufacture,Unspecified,,m3,7,,,,,Andean region,"manufacture adobes, most likely 7.0 p-h/m3 (optimistic 5.2, pessimistic 7.5); Smailes 2019 (chapter in Abrams - McCurdy 2019), p. 244. (Was 7.27 = 1.1 m3/p-d from Abrams - McCurdy 2019, Table 1.1.)",h
+Smailes 2011 1000,Placement,Smailes,2019,"241, 249, 251, 254",Earth,Adobe,Plastering,Unspecified,,m2,0.83,,,,,Andean region,"plaster walls and floor 0.83 p-h/m2 (optimistic 0.57, pessimistic 0.98); area 64.19 m2 walls + 4.50 m2 floor = 68.70 m2 (p. 241); Smailes 2019 (chapter in Abrams - McCurdy 2019). Table 11.5 (p. 249) prints m3, Table 11.6 (p. 251) m2",h
+Startin 1982 100,Extraction,Startin,1982,,Earth,Chalk,Digging,Unspecified,,m3,1.960784314,,,,,southern England,"2.55 m3/p-d, 5-h day; cited after Abrams & McCurdy 2019, Table 1.1",5
+Abrams 1989 100,Extraction,Abrams,1989,70,Stone,Tuff,Quarrying,Unspecified,,t,6.666666667,,,,,western Honduras (Copan),"tuff procurement 750 kg/p-d, 5-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",5
+Abrams 1989 200,Refinement,Abrams,1989,70,Stone,Tuff,Dressing,Unspecified,,m3,92.8,,,,,western Honduras (Copan),"dressed masonry 1 m3 per 11.6 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 300,Placement,Abrams,1989,70,Stone,Tuff,Masonry construction,Manual,,m3,10,,,,,western Honduras (Copan),"dressed masonry walls 0.8 m3/p-d (cobble retaining walls the same), 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 400,Extraction,Abrams,1989,70,Stone,Cobble,Collecting,Unspecified,,t,1.111111111,,,,,western Honduras (Copan),"cobble procurement 7200 kg/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1. (Was labelled tree felling: Table 1.1 of Abrams - McCurdy 2019 prints this rate next to the felling line.)",8
+Abrams 1989 500,Refinement,Abrams,1989,70,Intermediary,Lime,Burning,Unspecified,,m3,351.2,,,,,western Honduras (Copan),"plaster (lime) manufacture, 8.25 m3 per 362 p-d = 1 m3 per 43.9 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 600,Refinement,Abrams,1989,70,Stone,Cobble,Dressing,Unspecified,Rough-cut cobbles,m3,9.28,,,,,western Honduras (Copan),"rough-cut cobbles 1 m3 per 1.16 p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 700,Placement,Abrams,1989,70,Earth,Fill,Laying,Unspecified,,m3,1.666666667,,,,,western Honduras (Copan),"substructural (finely placed) and superstructural fill 4.8 m3/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 800,Placement,Abrams,1989,70,Stone,Cobble,Laying,Unspecified,,m2,0.833333333,,,,,western Honduras (Copan),"cobble sub-flooring 9.6 m2/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1",8
+Abrams 1989 900,Placement,Abrams,1989,70,Intermediary,Lime plaster,Application,Unspecified,,m2,0.8,,,,,western Honduras (Copan),"plastering 10 m2/p-d, 8-h day; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190). Hours: 5-h day for strenuous work, 8-h for moderate (Abrams - Bolland 1999, p. 264-265); which applies to each task is not stated in Abrams 1989, the hours here follow Abrams - McCurdy 2019, Table 1.1. (Abrams - McCurdy 2019, Table 1.1 gives 80 m2/p-d.)",8
+Abrams 1989 1000,Refinement,Abrams,1989,70,Stone,Tuff,Sculpting,Unspecified,Simple sculpture,m2,31.111111111,,,,,western Honduras (Copan),"simple sculpture 70 minutes per 375 cm2; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190)",h
+Abrams 1989 1100,Refinement,Abrams,1989,70,Stone,Tuff,Sculpting,Unspecified,Complex sculpture,m2,112.121212121,,,,,western Honduras (Copan),"complex sculpture 370 minutes per 550 cm2; Abrams 1989, Table 2.1 (rates from Abrams 1984b: 190)",h
+Turner 2018 100,Extraction,Turner,2018,198,Earth,Any,Digging,Non-metal tools,Loose soil,m3,2,,,,,Various,"quick guide, 1 study (Erasmus 1965, digging stick)",h
+Turner 2018 200,Extraction,Turner,2018,198,Earth,Any,Digging,Non-metal tools,Compact soil,m3,4.2,,,,,Various,"quick guide, 14 studies, range 2.7-8.9 p-h/m3",h
+Turner 2018 300,Extraction,Turner,2018,198,Earth,Any,Digging,Metal tools,Loose soil,m3,0.6,,,,,Various,"quick guide, 2 studies, range 0.5-0.7 p-h/m3",h
+Turner 2018 400,Extraction,Turner,2018,198,Earth,Any,Digging,Metal tools,Compact soil,m3,1.8,,,,,Various,"quick guide, 5 studies, range 1.5-2.2 p-h/m3",h
+Turner 2018 500,Extraction,Turner,2018,198,Earth,Any,Digging,Unspecified,Unspecified soil,m3,4.5,,,,,Various,"quick guide, 3 studies, range 3.1-5.3 p-h/m3",h
+Turner 2018 600,Extraction,Turner,2018,198,Earth,Chalk,Digging,Antler pick,,m3,7.042,,,,,Britain,"average worker, Ashbee and Jewell 1998: 491 (experimental)",h
+Turner 2018 700,Extraction,Turner,2018,198,Earth,Chalk,Digging,Antler pick,,m3,2.8485,,,,,Britain,"mean of 3.03 and 2.667, Coles 1973: 74 citing Pitt Rivers (experimental)",h
+Turner 2018 800,Extraction,Turner,2018,198,Earth,Silt loam,Digging,Flint hoe,,m3,5.236,,,,,Ohio Valley,"chert hoe replica, median of 8 tests (2.71-8.85 p-h/m3), Milner et al. 2010: 109",h
+Woods 1994 100,Extraction,Woods,1994,"298-299, 304-305",Stone,Soft limestone,Channeling,Stone tools,Cutting trenches with hafted flint bifaces; first trials,m3,181.276596,,,,,Guatemala (Nakbe),"model quarry of 50 blocks 75 x 50 x 50 cm (9.4 m3), trenches 16 cm wide: 1704 h of cutting (pp. 304-305); trench rate c. 3840 cm3/h (p. 298); cutting only, no dressing; Nakbe limestone 1.24 t/m3 fresh (p. 299)",h
+Titmus 2002 100,Extraction,Titmus,2002,"196, 198",Stone,Soft limestone,Channeling,Stone tools,Cutting trenches with hafted flint bifaces; experienced,m3,94.966762,,,,,Guatemala (Nakbe),"block 90 x 48 x 39 cm (0.168 m3), 3 new trenches of 122,080 cm3 at 127 cm3 per person-minute = 16 mh (p. 198, Table 2 p. 196); cutting only; with shaping min. 18 h per block = 106.8 mh/m3 (p. 199); measured rates 85-288 cm3/min, 1998 average 160",h
+Titmus 2002 200,Transportation,Titmus,2002,199,Stone,Soft limestone,Carrying,Litter,Block carried on the shoulders on a litter,t*m,0.05555556,,Multiply,distance,,Guatemala (Nakbe),"246 kg block, 600 m, 12 workers (8 carrying), 41 min incl. 4 rests (17 min carrying) = 8.2 mh; one way, no return walk",h
+Sauvage 1998 100,Extraction,Sauvage,1998,82,Intermediary,Mudbrick,Manufacture,Unspecified,"Daily quota for digging, mixing and moulding clay (texts)",m3,6.666667,,,,,"Mesopotamia (Ur III, Old Babylonian)","quota 1.5 m3 of clay per day for one worker doing all three tasks (dig 6, mix 3, mould 6 m3/day); 10-h day assumed; cited after Sievertsen 2014, p. 243",10
+Sauvage 1998 200,Transportation,Sauvage,1998,82,Intermediary,Mudbrick,Carrying,Unspecified,Daily quota for carrying bricks (texts),m3*m,0.00988445,,Multiply,distance,,"Mesopotamia (Ur III, Old Babylonian)","540 bricks of 25 x 16.66 x 8.33 cm (1.874 m3) over 540 m per day; 10-h day assumed; unclear whether one way; cited after Sievertsen 2014, p. 243",10

@@ -126,7 +126,7 @@ function createTechTooltip() {
   return tooltip;
 }
 
-function updateTechTooltip(tooltip, author, year, pages, note) {
+function updateTechTooltip(tooltip, author, year, pages, note, day = "") {
   //console.log("Updating tooltip for " + author + ", " + year + ", " + pages + ", " + note + ".");
   let text;
   if (!author)
@@ -139,6 +139,10 @@ function updateTechTooltip(tooltip, author, year, pages, note) {
     text += "<br />Pages: " + pages;
     if (note && note != "undefined")
       text += "<br />" + "Note: " + note;
+    if (day === "h")
+      text += "<br />Working day: the study gives hours";
+    else if (day && day != "undefined")
+      text += "<br />Working day: " + day + " h (the study gives days)";
     text += "<br />(Click to copy citation)";
   }
   const textElement = tooltip.childNodes[1];
@@ -318,7 +322,8 @@ function createStage(stageData) {
       htmlHelpers.getSelectData(studySelect, "author"),
       htmlHelpers.getSelectData(studySelect, "year"),
       htmlHelpers.getSelectData(studySelect, "pages"),
-      htmlHelpers.getSelectData(studySelect, "note")
+      htmlHelpers.getSelectData(studySelect, "note"),
+      htmlHelpers.getSelectData(studySelect, "day")
     );
   });
   
@@ -499,6 +504,7 @@ function chooseStageTool(stageName, studySelect, approach, tool) {
       "year": tech.year,
       "pages": tech.pages,
       "note": tech.tech_note,
+      "day": tech.day_hours || "",
       "unit": tech.unit
     };
     if (tech.formula) {
@@ -726,6 +732,7 @@ function describeStage(stageElement) {
     "author": author,
     "year": year,
     "pages": htmlHelpers.getSelectData(studySelect, "pages") || "",
+    "dayHours": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectData(studySelect, "day") || "" : "",
     "citation": citationElement.textContent,
     "rate": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectValue(studySelect) : "",
     "rateUnit": htmlHelpers.getSelectData(studySelect, "unit") || "",

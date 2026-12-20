@@ -134,6 +134,7 @@ function renderTechnologies() {
     { title: "Description", value: (t) => t.description },
     { title: "Note", value: (t) => t.tech_note },
     { title: "Locality", value: (t) => t.locality },
+    { title: "Day (h)", value: (t) => t.day_hours },
     { title: "Formula", value: (t) => t.formula ? t.formula + " (" + t.input1_name + ")" : "" },
     { title: "id", value: (t) => t.id }
   ], rows));
@@ -174,10 +175,12 @@ function renderMaterials() {
 // ------------------------------ COMPARE
 // All rates for one stage and material in the same unit, with a dot per rate on a log scale.
 
-const farFactor = 3;
+const farFactor = 3; // marked when more than 3× (or less than a third of) the median: for attention only
+// the working day a rate was converted with, in words
+const dayText = (day) => day === "h" ? "given in hours" : day ? day + " h" : "not recorded";
 const isManual = (tech) => tech.id === "manual" || tech._line === "built-in"; // "Set manually" is not a study
 // extra inputs are matched by name, ignoring case ("Distance" = "distance")
-const inputKey = (name) => String(name || "").trim().toLowerCase(); // marked when more than 3× (or less than a third of) the median: for attention only
+const inputKey = (name) => String(name || "").trim().toLowerCase();
 
 function compareSelect(id, label, options, value) {
   const wrapper = el("label", "compare-field", label + " ");
@@ -215,6 +218,14 @@ function renderCompareControls() {
       renderCompareControls(); // the material and approach lists depend on the others
       renderComparison();
     });
+}
+
+// e.g. "10 h ×4, 5 h ×2, given in hours ×1"
+function daySummary(rows) {
+  const counts = new Map();
+  for (const r of rows)
+    counts.set(dayText(r.tech.day_hours), (counts.get(dayText(r.tech.day_hours)) || 0) + 1);
+  return [...counts].map(([text, n]) => text + " ×" + n).join(", ");
 }
 
 function median(values) {
@@ -290,7 +301,8 @@ function renderComparison() {
     const spread = lo > 0 ? hi / lo : NaN;
     container.appendChild(htmlSpan("<p>" + rows.length + " rate(s), " + perText.replace(unit, formatUnit(unit)) + ": lowest " + formatPrecise(rows[0].value)
       + ", median " + formatPrecise(med) + ", highest " + formatPrecise(rows[rows.length - 1].value)
-      + (rows.length > 1 && Number.isFinite(spread) ? " (the highest is " + formatPrecise(spread) + "× the lowest)" : "") + ".</p>"));
+      + (rows.length > 1 && Number.isFinite(spread) ? " (the highest is " + formatPrecise(spread) + "× the lowest)" : "") + "."
+      + " Working day: " + daySummary(rows) + ".</p>"));
 
     const decades = [];
     for (let d = scale.from; d <= scale.to; d++)
@@ -300,6 +312,7 @@ function renderComparison() {
       { title: "Log scale: " + decades.join(" · ") + " (grey line = median)", value: (r) => rateStrip(r.value, scale) },
       { title: "Hint", value: (r) => med > 0 && (r.value > med * farFactor || r.value < med / farFactor) ? "far from median" : "" },
       { title: "Study", value: (r) => (r.tech.author + " " + r.tech.year).trim() + (r.tech.pages ? ", p. " + r.tech.pages : "") },
+      { title: "Day (h)", value: (r) => dayText(r.tech.day_hours) },
       { title: "As in the study", value: (r) => htmlSpan(formatPrecise(Number(r.tech.rate)) + " h/" + formatUnit(r.tech.unit) + (r.factor !== 1 ? " × " + formatPrecise(r.factor) + " " + formatUnit(r.techUnit) + "/" + formatUnit(unit) : "")) },
       { title: "Material", value: (r) => r.tech.material_category + " / " + r.tech.material },
       { title: "Approach / tool", value: (r) => r.tech.approach + " / " + r.tech.tool },
@@ -341,7 +354,8 @@ function renderColumns() {
     ["Input1 name", "with formula", "Label of the extra input field the user fills in.", "Distance (m)"],
     ["Param1", "some formulas", "Extra number used by the formula.", "0.5"],
     ["Locality", "", "Where the study's data comes from.", "Greece"],
-    ["Tech note", "", "Note shown in the study list and tooltip.", "Complete process; low est."]
+    ["Tech note", "", "Note shown in the study list and tooltip.", "Complete process; low est."],
+    ["Day (h)", "", "Length of the working day the rate was converted with, when the study gives man-days (e.g. 0.1 md/m3 with a 10-h day = 1 mh/m3). <i>h</i> = the study gives hours, nothing converted. Empty = not recorded. Rates converted with different day lengths are not directly comparable.", "10"]
   ];
   document.getElementById("columns-table").appendChild(buildTable([
     { title: "Column", value: (c) => c[0] },

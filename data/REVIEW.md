@@ -133,6 +133,33 @@ Rows that had been taken from compilations (mainly Abrams & McCurdy 2019, Table 
 **Primary in the folder but not yet checked:** Hurst 1902 100 (the Hurst 1905 PDF is a scan without readable text) and Gillette 1903 100 (a scan of 1368 pages without text). Both would need the page found by eye.
 - **Lancaster 2017 2400** (load and carry 25 m, 0.163 md/m3) is DeLaine's tufa rate from Table 6, which Lancaster applies to dirt; it is the same number as DeLaine 1997 4500.
 
+## Working-day length (20 December 2026)
+
+New column **Day (h)** in `technologies.csv`: the working day a rate was converted with when the study gives
+man-days; `h` = the study gives hours (nothing converted); empty = not recorded. Rates converted with different
+day lengths differ for that reason alone (a 10-h day gives twice the man-hours of a 5-h day for the same output).
+Where the value comes from:
+
+- **10 h** – DeLaine 1997, p. 106: a 12-hour day including 2 hours of breaks (as Pegoretti); the same page notes
+  that Hurst assumes a 10-hour day. Pakkanen's man-day follows DeLaine (Pakkanen 2013, n. 12). Lancaster 2017
+  converts to a ten-hour day (e.g. p. 64, n. 50), so all rows cited after Lancaster (Fitzjohn, Skafida, Meiggs,
+  Devolder, the Erechtheion rate) are 10 h. Brysbaert 2015 100 and Sauvage 1998 (assumed) per their notes.
+- **Murakami 2015** – 5 h for procurement and transport, 8 h for manufacture and assembly (p. 268); the rows fit
+  (e.g. 0.9 m3/p-d -> 5.56 h/m3, 0.19 m3/p-d -> 42.1 h/m3).
+- **Erasmus 1965** – 5-h man-days for digging (600/700), sascab (1800), lime and firewood transport (2300/2400)
+  and stacking the kiln (2500/2600); **8 h for stone cutting and carving** (1900–2200), which Erasmus calculates
+  with an eight-hour day "instead of the five-hour day used in all the other estimates" (p. 293). The experiments
+  timed in hours (earth and rock carrying 100–500 and 1000–1400, rock excavation 800/900, the masonry estimate
+  in hours 1700, wood cutting 1500/1600) are `h`.
+- **8 h** – Remise 2019 (notes), Abrams 1989 moderate tasks, Carrelli 2004 and McCurdy 2016 (the values are
+  8 h / the rate given in the note). **5 h** – Abrams 1989 100 (tuff), Davis, ECAFE 1957, Startin 1982 and
+  Gillette 1903 (notes; these are still cited after Abrams & McCurdy 2019, Table 1.1).
+- **h** – Xie, Smailes, Turner, Woods, Titmus, De Haan, Hammerstedt (2 m3 in 7 hours), Buccellati (12 h),
+  Brysbaert's timed tasks (300–900) and Abrams 1989 1000/1100 (minutes).
+- **Not recorded: Lehner 1997 100.** 11.236 h/m3 (block 0.37 m3) does not follow from Lehner p. 206 (12 NOVA
+  quarrymen, 186 blocks in 22 days, "1 cu. m" average core block): that gives c. 2.9 h a day with 0.37 m3 blocks
+  or c. 7.9 h with 1 m3 blocks. How the value was derived needs checking.
+
 ## Not verified / open questions
 
 - **DeLaine 1997 4100** (tufa placement, 10 mh/m3): p. 111 has no placement rate.

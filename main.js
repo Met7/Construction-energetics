@@ -349,7 +349,7 @@ function exportTable() {
   const rows = [[
     "Task", "Material category", "Material", "Amount", "Unit",
     "Stage", "Approach", "Tool", "Study id", "Study", "Rate (MH per study unit)", "Study unit",
-    "Unit conversion factor", "Formula", "Extra inputs", "Man-hours", "Author", "Year", "Pages", "Citation",
+    "Unit conversion factor", "Formula", "Extra inputs", "Man-hours", "Author", "Year", "Pages", "Citation", "Working day (h)",
     // what the other studies would give (see ranges.js)
     "Lowest MH with other studies", "Median MH", "Highest MH", "Studies compared (" + bases[getRangeBasis()] + ")"
   ]];
@@ -364,14 +364,14 @@ function exportTable() {
         job.name, job.materialCategory, job.material, number(job.amount), job.unit,
         stage.stage, stage.approach, stage.tool, stage.studyId, stage.study, number(stage.rate), stage.rateUnit,
         number(stage.conversionFactor), stage.formula, stage.extraInputs, number(stage.mh, 2),
-        stage.author, stage.year, stage.pages, stage.citation,
+        stage.author, stage.year, stage.pages, stage.citation, stage.dayHours,
         ...rangeColumns(r), r ? r.count : ""
       ]);
     });
-    rows.push([(job.name || "Task") + " total", ...empty(14), number(job.mh, 2), ...empty(4), ...rangeColumns(range.tasks[j]), ""]);
+    rows.push([(job.name || "Task") + " total", ...empty(14), number(job.mh, 2), ...empty(5), ...rangeColumns(range.tasks[j]), ""]);
     total += job.mh;
   });
-  rows.push(["PROJECT TOTAL", ...empty(14), number(total, 2), ...empty(4), ...rangeColumns(range), ""]);
+  rows.push(["PROJECT TOTAL", ...empty(14), number(total, 2), ...empty(5), ...rangeColumns(range), ""]);
 
   const fileName = (currentProjectName || "Project") + " - calculation.csv";
   downloadText(fileName, toCsv(rows, decimalComma ? ";" : ","));
