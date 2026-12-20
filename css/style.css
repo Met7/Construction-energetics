@@ -687,3 +687,56 @@ table.data-table tr.issue-warning td { background: #fff6dd; }
   color: #b5651d;
   font-weight: bold;
 }
+
+/* ------------------------------ COMPARE RATES (data page) */
+
+.compare-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.compare-note {
+  color: #555;
+  font-size: 13px;
+}
+
+table.data-table tr.compare-row:hover td {
+  background-color: #f3f9fc;
+}
+
+/* one rate on a log scale: light decade ticks, grey median line, a dot */
+.rate-strip {
+  position: relative;
+  width: 220px;
+  height: 14px;
+}
+
+.rate-strip-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: #e2e2e2;
+}
+
+.rate-strip-median {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  background-color: #8a8a8a;
+}
+
+.rate-strip-dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background-color: #0077a3;
+  box-shadow: 0 0 0 2px #fff; /* ring, so it stays visible on the median line */
+}

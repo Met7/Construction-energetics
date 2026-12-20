@@ -5,6 +5,9 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import { getData, formulas, units } from "./helpers/data-loader.js";
 import { decodeText } from "./helpers/csv.js";
 import { csvDataNames, getCsvDataPath, getDataOverride, setDataOverride, clearDataOverride } from "./data-handler.js";
+import { getApplicableTechnologies } from "./stage-generator.js";
+import { getConversionFactor, getSupportedUnits } from "./helpers/materials-helpers.js";
+import { formatPrecise, formatUnit } from "./helpers/helpers.js";
 
 const data = await getData();
 
@@ -168,6 +171,151 @@ function renderMaterials() {
 }
 
 // --------------------------------------
+// ------------------------------ COMPARE
+// All rates for one stage and material in the same unit, with a dot per rate on a log scale.
+
+const farFactor = 3;
+const isManual = (tech) => tech.id === "manual" || tech._line === "built-in"; // "Set manually" is not a study
+// extra inputs are matched by name, ignoring case ("Distance" = "distance")
+const inputKey = (name) => String(name || "").trim().toLowerCase(); // marked when more than 3× (or less than a third of) the median: for attention only
+
+function compareSelect(id, label, options, value) {
+  const wrapper = el("label", "compare-field", label + " ");
+  const select = el("select");
+  select.id = id;
+  for (const option of options) {
+    const o = el("option", "", option);
+    o.value = option;
+    select.appendChild(o);
+  }
+  if (options.includes(value))
+    select.value = value;
+  wrapper.appendChild(select);
+  return wrapper;
+}
+
+function renderCompareControls() {
+  const container = document.getElementById("compare-controls");
+  const old = (id, fallback) => document.getElementById(id)?.value || fallback;
+  const stage = old("compare-stage", "Extraction");
+  const categories = Object.keys(data.materials).filter((c) => c !== "Any" && c !== "None");
+  const category = categories.includes(old("compare-category", "Stone")) ? old("compare-category", "Stone") : categories[0];
+  const materials = Object.keys(data.materials[category].data);
+  const material = materials.includes(old("compare-material", "")) ? old("compare-material", "") : (materials.includes("Limestone") ? "Limestone" : materials[0]);
+  const approaches = ["All", ...new Set(getApplicableTechnologies(stage, category, material).filter((t) => !isManual(t)).map((t) => t.approach))];
+  const approach = old("compare-approach", "All"), unit = old("compare-unit", "m3"); // read before the selects are replaced
+  container.innerHTML = "";
+  container.appendChild(compareSelect("compare-stage", "Stage", data.stageNames, stage));
+  container.appendChild(compareSelect("compare-category", "Material category", categories, category));
+  container.appendChild(compareSelect("compare-material", "Material", materials, material));
+  container.appendChild(compareSelect("compare-approach", "Approach", approaches, approach));
+  container.appendChild(compareSelect("compare-unit", "Per", getSupportedUnits(), unit));
+  for (const select of container.querySelectorAll("select"))
+    select.addEventListener("change", () => {
+      renderCompareControls(); // the material and approach lists depend on the others
+      renderComparison();
+    });
+}
+
+function median(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const n = sorted.length;
+  return n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+}
+
+// a strip with a dot at the rate's place on a log scale shared by the group, and the median line
+function rateStrip(value, scale) {
+  const strip = el("div", "rate-strip");
+  const position = (v) => (Math.log10(v) - scale.from) / (scale.to - scale.from) * 100;
+  for (let decade = Math.ceil(scale.from); decade <= Math.floor(scale.to); decade++) {
+    const tick = el("span", "rate-strip-tick");
+    tick.style.left = position(Math.pow(10, decade)) + "%";
+    strip.appendChild(tick);
+  }
+  const medianLine = el("span", "rate-strip-median");
+  medianLine.style.left = position(scale.median) + "%";
+  strip.appendChild(medianLine);
+  if (value > 0) {
+    const dot = el("span", "rate-strip-dot");
+    dot.style.left = position(value) + "%";
+    strip.appendChild(dot);
+  }
+  return strip;
+}
+
+function renderComparison() {
+  const get = (id) => document.getElementById(id).value;
+  const stage = get("compare-stage"), category = get("compare-category"), material = get("compare-material");
+  const approach = get("compare-approach"), unit = get("compare-unit");
+  const container = document.getElementById("compare-result");
+  container.innerHTML = "";
+
+  const groups = new Map(); // extra input -> rows
+  const notConverted = [];
+  const seen = new Set();
+  for (const tech of getApplicableTechnologies(stage, category, material, approach === "All" ? "" : approach)) {
+    if (seen.has(tech.id) || isManual(tech))
+      continue;
+    seen.add(tech.id);
+    const techUnit = String(tech.unit).split("*")[0];
+    const factor = getConversionFactor(category, material, techUnit, unit, techUnit, tech.conversions || {});
+    if (factor === -1) {
+      notConverted.push(tech);
+      continue;
+    }
+    const key = tech.formula ? tech.formula + "|" + inputKey(tech.input1_name) : "";
+    if (!groups.has(key))
+      groups.set(key, []);
+    groups.get(key).push({ tech, value: Number(tech.rate) * Number(factor), factor: Number(factor), techUnit });
+  }
+
+  if (!groups.size && !notConverted.length) {
+    container.appendChild(el("p", "", "The calculator offers no rates for this stage and material."));
+    return;
+  }
+
+  const keys = [...groups.keys()].sort(); // plain rates first
+  for (const key of keys) {
+    const rows = groups.get(key).sort((a, b) => a.value - b.value);
+    const [formula, inputName] = key.split("|");
+    const perText = "h per " + unit + (formula ? (formula === "Trips and weight" ? " (+ time per trip)" : formula === "H-1" ? " per (height − 1)" : " per " + inputName) : "");
+    const positive = rows.map((r) => r.value).filter((v) => v > 0);
+    const med = median(rows.map((r) => r.value));
+    const lo = Math.min(...positive), hi = Math.max(...positive);
+    // the scale: whole decades around the values, at least one decade wide
+    const scale = { from: Math.floor(Math.log10(lo)), to: Math.max(Math.ceil(Math.log10(hi)), Math.floor(Math.log10(lo)) + 1), median: med };
+
+    const heading = el("h3", "", formula ? "Rates with an extra input: " + inputName + " (" + formula + ")" : "Rates");
+    container.appendChild(heading);
+    const spread = lo > 0 ? hi / lo : NaN;
+    container.appendChild(htmlSpan("<p>" + rows.length + " rate(s), " + perText.replace(unit, formatUnit(unit)) + ": lowest " + formatPrecise(rows[0].value)
+      + ", median " + formatPrecise(med) + ", highest " + formatPrecise(rows[rows.length - 1].value)
+      + (rows.length > 1 && Number.isFinite(spread) ? " (the highest is " + formatPrecise(spread) + "× the lowest)" : "") + ".</p>"));
+
+    const decades = [];
+    for (let d = scale.from; d <= scale.to; d++)
+      decades.push(formatPrecise(Math.pow(10, d)));
+    container.appendChild(buildTable([
+      { title: perText, value: (r) => formatPrecise(r.value) },
+      { title: "Log scale: " + decades.join(" · ") + " (grey line = median)", value: (r) => rateStrip(r.value, scale) },
+      { title: "Hint", value: (r) => med > 0 && (r.value > med * farFactor || r.value < med / farFactor) ? "far from median" : "" },
+      { title: "Study", value: (r) => (r.tech.author + " " + r.tech.year).trim() + (r.tech.pages ? ", p. " + r.tech.pages : "") },
+      { title: "As in the study", value: (r) => htmlSpan(formatPrecise(Number(r.tech.rate)) + " h/" + formatUnit(r.tech.unit) + (r.factor !== 1 ? " × " + formatPrecise(r.factor) + " " + formatUnit(r.techUnit) + "/" + formatUnit(unit) : "")) },
+      { title: "Material", value: (r) => r.tech.material_category + " / " + r.tech.material },
+      { title: "Approach / tool", value: (r) => r.tech.approach + " / " + r.tech.tool },
+      { title: "Description", value: (r) => r.tech.description },
+      { title: "Note", value: (r) => r.tech.tech_note },
+      { title: "id", value: (r) => r.tech.id }
+    ], rows, (r) => "compare-row"));
+  }
+  if (notConverted.length)
+    container.appendChild(el("p", "compare-note", "Not shown, no conversion to " + unit + " for this material: "
+      + notConverted.map((t) => t.id + " (per " + t.unit + ")").join(", ") + "."));
+  container.appendChild(el("p", "compare-note", "\"Far from median\" means more than " + farFactor + "× or less than 1/" + farFactor
+    + " of the median. It is only a hint where to look: such a rate can be correct."));
+}
+
+// --------------------------------------
 // ------------------------------ COLUMNS
 
 function renderColumns() {
@@ -270,6 +418,8 @@ function showDataNotice(text, level) {
 renderSummary();
 renderIssues();
 renderTechnologies();
+renderCompareControls();
+renderComparison();
 renderStudies();
 renderMaterials();
 renderColumns();

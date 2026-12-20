@@ -16,11 +16,14 @@ const bases = {
 };
 const defaultBasis = "approach";
 
+// extra inputs are matched by name, ignoring case ("Distance" = "distance")
+const inputKey = (name) => String(name || "").trim().toLowerCase();
+
 // Man-hours of a stage with this study, or null if it cannot be worked out
 // (no unit conversion, or the study needs an extra input the stage does not have).
 // job: { materialCategory, material, unit, amount }; extraInputs: [{ name, value }] of the stage.
 function stageMhWith(tech, job, extraInputs) {
-  if (tech._line === "built-in") // "Set manually": not a study
+  if (tech._line === "built-in" || tech.id === "manual") // "Set manually": not a study
     return null;
   const techUnit = String(tech.unit || "").split("*")[0];
   const factor = getConversionFactor(job.materialCategory, job.material, techUnit, job.unit, techUnit, tech.conversions || {});
@@ -30,7 +33,7 @@ function stageMhWith(tech, job, extraInputs) {
   if (!tech.formula)
     return base;
   // the extra input with the name this study asks for
-  const input = extraInputs.find((p) => p.name === tech.input1_name);
+  const input = extraInputs.find((p) => inputKey(p.name) === inputKey(tech.input1_name));
   if (!input)
     return null;
   const value = Number(input.value);
@@ -57,7 +60,7 @@ function stageRange(job, stage, basis = defaultBasis) {
   const tool = basis === "tool" && !isEmptyOption(stage.tool) ? stage.tool : "";
   // only studies that take the same extra input (e.g. a distance) are comparable: a rate per trip
   // that ignores the distance cannot be compared with one per metre
-  const inputName = (stage.extraInputList || []).map((p) => p.name).join("|");
+  const inputName = (stage.extraInputList || []).map((p) => inputKey(p.name)).join("|");
   const seen = new Set();
   const alternatives = [];
   for (const tech of getApplicableTechnologies(stage.stage, job.materialCategory, job.material, approach, tool)) {
@@ -65,7 +68,7 @@ function stageRange(job, stage, basis = defaultBasis) {
       continue;
     seen.add(tech.id);
     const chosen = tech.id === stage.studyId;
-    if (!chosen && (tech.formula ? tech.input1_name || "" : "") !== inputName)
+    if (!chosen && (tech.formula ? inputKey(tech.input1_name) : "") !== inputName)
       continue;
     const mh = chosen ? stage.mh : stageMhWith(tech, job, stage.extraInputList || []);
     if (mh === null || !Number.isFinite(mh))

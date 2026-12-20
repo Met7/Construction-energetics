@@ -28,6 +28,7 @@
       <p>
         Jump to: <a href="#issues">Problems in the data</a> ·
         <a href="#technologies">Work rates</a> ·
+        <a href="#compare">Compare rates</a> ·
         <a href="#studies">Studies</a> ·
         <a href="#materials">Materials</a> ·
         <a href="#add-data">How to add a study</a> ·
@@ -47,6 +48,15 @@
       <p>File: <a href="data/technologies.csv" download>data/technologies.csv</a>. Each row is one work rate taken from a study.</p>
       <p><input type="search" id="technology-search" placeholder="Search (author, material, tool, …)" size="40"> <span id="technology-count"></span></p>
       <div class="table-scroll" id="technologies-table"></div>
+
+      <h2 id="compare">Compare work rates</h2>
+      <p>
+        All rates the calculator offers for one stage and material, converted to the same unit, from the lowest to the highest.
+        It helps to spot a rate that is far from the others: often a conversion or day-length mistake, but it can also be real
+        (many rates come from a single experiment). Rates that need an extra input (e.g. a distance) are compared only with each other.
+      </p>
+      <div id="compare-controls" class="compare-controls"></div>
+      <div id="compare-result"></div>
 
       <h2 id="studies">Studies (citations)</h2>
       <p>File: <a href="data/studies.csv" download>data/studies.csv</a>. The full citation shown in the calculator for each <i>Author + Year</i>.</p>
