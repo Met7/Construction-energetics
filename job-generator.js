@@ -139,6 +139,12 @@ function onStageEnergyChanged(stageElement) {
 }
 
 let onEnergyChange;
+
+// after a stage was put back (Undo)
+function recalculateJob(jobElement) {
+  recalculateJobEnergy(jobElement);
+}
+
 function setJobEnergyChangeFunction(energyChangeFunction) {
   onEnergyChange = energyChangeFunction;
 }
@@ -337,8 +343,8 @@ function createJob(jobId, loading = false) {
   buttonDelete.addEventListener("click", (e) => {
     e.stopPropagation();
     const name = input.value.trim();
-    if (!confirm("Delete the task" + (name ? " \"" + name + "\"" : "") + " and all its stages?"))
-      return;
+    // the page offers Undo (main.js), so no confirmation is needed
+    jobDiv.dispatchEvent(new CustomEvent("panel-remove", { bubbles: true, detail: { label: "the task" + (name ? " \"" + name + "\"" : "") } }));
     jobDiv.remove();
     onEnergyChange();
   });
@@ -412,6 +418,7 @@ function setSortFunctions(up, down) {
 }
 
 export { 
+  recalculateJob,
   createJob,
   describeJob,
   saveJob,

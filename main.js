@@ -2,7 +2,7 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { installAgentApi } from "./agent-api.js";
-import { createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
+import { recalculateJob, createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
 import { findTechnologyById } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
 import { getDataOverride, clearDataOverride, getActiveOverrides } from "./data-handler.js";
@@ -397,6 +397,36 @@ function remindBackup() {
   notice.querySelector(".notice-text").appendChild(button);
 }
 
+// --------------------------------------
+// --------------------------------- UNDO
+
+// A task or stage is about to be removed (element: the task, or the table row of the stage).
+// Offers to put it back where it was.
+function offerUndo(element, label) {
+  const parent = element.parentNode, next = element.nextElementSibling, prev = element.previousElementSibling;
+  const notice = showNotice("Deleted " + escapeHtml(label) + ". ", "info");
+  notice.classList.add("undo-notice");
+  const button = htmlHelpers.createElement("button", "", "Undo");
+  button.addEventListener("click", () => {
+    if (next && next.parentNode === parent)
+      parent.insertBefore(element, next);
+    else if (prev && prev.parentNode === parent)
+      prev.after(element);
+    else
+      parent.appendChild(element);
+    if (element.classList.contains("job"))
+      recalculateTotalEnergy();
+    else {
+      const job = element.closest(".job");
+      if (job)
+        recalculateJob(job);
+    }
+    notice.remove();
+  });
+  notice.querySelector(".notice-text").appendChild(button);
+  setTimeout(() => notice.remove(), 30000); // Undo is offered for 30 s
+}
+
 // Checks an imported project file. Returns { errors: [...], missingStudies: [...] }.
 function checkProjectFile(project) {
   const errors = [];
@@ -701,6 +731,7 @@ function addJob(jobContainer) {
 
 function clearAllJobs(jobsContainer) {
   jobsContainer.innerHTML = "";
+  document.querySelectorAll(".undo-notice").forEach((notice) => notice.remove()); // they belong to what was on the page
 }
 
 // --------------------------------------
@@ -786,6 +817,7 @@ function main() {
     describeTasks: () => Array.from(getJobElements(jobsContainer)).map(describeJob)
   });
   jobsContainer.addEventListener("reorder", scheduleDraftSave); // tasks or stages moved
+  jobsContainer.addEventListener("panel-remove", (e) => offerUndo(e.target, e.detail.label));
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);
   createSampleSelect();

@@ -546,6 +546,8 @@ function chooseStageStudy(stageElement, techName, techUnit, speed, extraInputNam
 
 function removeStage(stageElement) {
   const parentElement = stageElement.parentElement.parentElement.parentElement;
+  // the page offers Undo (main.js)
+  stageElement.parentElement.parentElement.dispatchEvent(new CustomEvent("panel-remove", { bubbles: true, detail: { label: "the stage " + getStageName(stageElement) } }));
   stageElement.parentElement.parentElement.remove();
   onEnergyChange(parentElement);
 }
