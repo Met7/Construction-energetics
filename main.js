@@ -63,8 +63,11 @@ function checkProjectIndex(index, caller) {
     throw("main::" + caller + ": bad index " + index);
 }
 
-function saveToStorage() {
+// changed = false: only the open/closed state of panels changed (not worth a backup reminder)
+function saveToStorage(changed = true) {
   localStorage.setItem("projects", JSON.stringify(projects));
+  if (changed && !localStorage.getItem(changedSinceBackupKey))
+    localStorage.setItem(changedSinceBackupKey, new Date().toISOString());
   console.log("Saved projects to local storage.");
 }
 
@@ -245,7 +248,7 @@ function rememberCollapsed() {
     if (storedStages.length == pageJobs[i].stages.length)
       storedStages.forEach((stage, j) => stage.collapsed = pageJobs[i].stages[j].collapsed);
   });
-  saveToStorage();
+  saveToStorage(false);
 }
 
 // "unsaved changes" next to the project name
@@ -353,6 +356,47 @@ function downloadProject(index) {
   dlAnchorElement.click();
 }
 
+// --------------------------------------
+// ------------------------------- BACKUP
+// Projects live only in this browser; a backup file keeps all of them and Import restores it.
+
+const lastBackupKey = "lastBackup"; // when the last backup was downloaded (ISO time)
+const changedSinceBackupKey = "changedSinceBackup"; // first change of the project list after it
+const backupReminderDays = 7;
+
+function backupAllProjects() {
+  const date = new Date();
+  const backup = { "backup": "Construction Energetics Calculator projects", "date": date.toISOString(), "projects": projects };
+  downloadText("Construction energetics projects " + date.toISOString().slice(0, 10) + ".json", JSON.stringify(backup, null, 2), "application/json");
+  localStorage.setItem(lastBackupKey, date.toISOString());
+  localStorage.removeItem(changedSinceBackupKey);
+  document.querySelectorAll(".backup-reminder").forEach((notice) => notice.remove());
+  printProjects();
+}
+
+function lastBackupText() {
+  const last = localStorage.getItem(lastBackupKey);
+  return last ? "Last backup: " + new Date(last).toLocaleDateString() : "No backup made yet";
+}
+
+// a reminder when projects changed more than a week ago and were not backed up since
+function remindBackup() {
+  const changed = localStorage.getItem(changedSinceBackupKey);
+  if (!projects.length || !changed)
+    return;
+  const days = (Date.now() - new Date(changed).getTime()) / 86400000;
+  if (!(days >= backupReminderDays))
+    return;
+  const last = localStorage.getItem(lastBackupKey);
+  const notice = showNotice("Your projects are stored only in this browser"
+    + (last ? " and have changed since the last backup (" + escapeHtml(new Date(last).toLocaleDateString()) + ")" : " and have not been backed up yet")
+    + ". Clearing the browser data would delete them. ", "info");
+  notice.classList.add("backup-reminder");
+  const button = htmlHelpers.createElement("button", "", "Back up all projects");
+  button.addEventListener("click", backupAllProjects);
+  notice.querySelector(".notice-text").appendChild(button);
+}
+
 // Checks an imported project file. Returns { errors: [...], missingStudies: [...] }.
 function checkProjectFile(project) {
   const errors = [];
@@ -376,6 +420,46 @@ function checkProjectFile(project) {
   return { errors, missingStudies: [...new Set(missingStudies)] };
 }
 
+// Adds the projects of a backup file. Projects that are already in the list unchanged are skipped,
+// so restoring a backup into the same browser does not duplicate them.
+function importBackup(backup, fileName) {
+  let added = 0, same = 0;
+  const damaged = [], missingStudies = new Set();
+  for (const project of backup.projects) {
+    const { errors, missingStudies: missing } = checkProjectFile(project);
+    if (errors.length) {
+      damaged.push((project && project.name) || "(no name)");
+      continue;
+    }
+    // same content (whether panels are open does not count)
+    const content = (p) => JSON.stringify(sortedJobs(p.data.jobs).map(withoutCollapsed));
+    if (projects.some((p) => p.name == project.name && content(p) == content(project))) {
+      same++;
+      continue;
+    }
+    const baseName = project.name || "Unnamed project";
+    project.name = baseName;
+    for (let n = 2; projects.some((p) => p.name == project.name); n++)
+      project.name = baseName + " (" + n + ")";
+    projects.push(project);
+    missing.forEach((id) => missingStudies.add(id));
+    added++;
+  }
+  if (added) {
+    saveToStorage();
+    printProjects();
+  }
+  let message = "<b>" + escapeHtml(fileName) + "</b>: added " + added + " project(s)";
+  if (same)
+    message += ", " + same + " already in the list unchanged";
+  message += ".";
+  if (damaged.length)
+    message += "<br />Damaged, not imported: " + damaged.map(escapeHtml).join(", ");
+  if (missingStudies.size)
+    message += "<br />Some studies they use are not in the current data, so those stages will be empty: " + [...missingStudies].map(escapeHtml).join(", ");
+  showNotice(message, damaged.length || missingStudies.size ? "warning" : "info");
+}
+
 function uploadProject(uploadProjectInput) {
   const files = uploadProjectInput.files;
   if (files.length == 0) {
@@ -391,6 +475,11 @@ function uploadProject(uploadProjectInput) {
       uploadedProject = JSON.parse(loadEvent.target.result);
     } catch (e) {
       showNotice("<b>" + escapeHtml(file.name) + "</b> could not be read: it is not a valid project file.", "error");
+      return;
+    }
+    if (uploadedProject && Array.isArray(uploadedProject.projects)) { // a backup of all projects
+      importBackup(uploadedProject, file.name);
+      uploadProjectInput.value = "";
       return;
     }
     const { errors, missingStudies } = checkProjectFile(uploadedProject);
@@ -557,7 +646,7 @@ function printProjects() {
   uploadProjectInput.type = "file";
   columns.push(uploadProjectInput);
   uploadProjectInput.accept = ".json,application/json";
-  uploadProjectInput.title = "A project file exported from this calculator";
+  uploadProjectInput.title = "A project file exported from this calculator, or a backup of all projects";
   button = htmlHelpers.createElement("button", "", "Import");
   button.addEventListener("click", () => {
     uploadProject(uploadProjectInput);
@@ -565,6 +654,14 @@ function printProjects() {
   columns.push(button);
   row = htmlHelpers.createTableRow("", columns, columnCount);
   projectTable.appendChild(row);
+
+  if (projects.length) {
+    button = htmlHelpers.createElement("button", "backup-button", "Back up all projects");
+    button.title = "Download all saved projects as one file; Import restores it. " + lastBackupText();
+    button.addEventListener("click", backupAllProjects);
+    row = htmlHelpers.createTableRow("", [htmlHelpers.createElement("label", "backup-label", lastBackupText()), button], columnCount);
+    projectTable.appendChild(row);
+  }
 }
 
 // --------------------------------------
@@ -659,7 +756,11 @@ function main() {
   else {
     projects = [];
   }
+  // projects saved before backups existed: start counting the week from now
+  if (projects.length && !localStorage.getItem(lastBackupKey) && !localStorage.getItem(changedSinceBackupKey))
+    localStorage.setItem(changedSinceBackupKey, new Date().toISOString());
   printProjects();
+  remindBackup();
   
   setJobEnergyChangeFunction(recalculateTotalEnergy);
   setSortFunctions(sortJobUp, sortJobDown);
