@@ -7,6 +7,9 @@
 The tests can also be run by hand: start a server in the project folder (python -m http.server)
 and open http://localhost:8000/tests.html in a browser.
 
+Environment: CHROME = path to the browser, CHROME_FLAGS = extra browser options (used on GitHub, see
+.github/workflows/tests.yml).
+
 Exit code 0 = all passed, 1 = failures, 2 = the tests could not run.
 """
 import functools
@@ -70,6 +73,8 @@ def main():
         command = [browser, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                    "--user-data-dir=" + profile, "--virtual-time-budget=120000", "--dump-dom",
                    f"http://127.0.0.1:{port}/tests.html"]
+        # extra browser options, e.g. CHROME_FLAGS=--no-sandbox on a CI server
+        command[1:1] = os.environ.get("CHROME_FLAGS", "").split()
         try:
             dom = subprocess.run(command, capture_output=True, timeout=300).stdout.decode("utf-8", "replace")
         except subprocess.TimeoutExpired:

@@ -1,0 +1,24 @@
+# Runs the tests (python tests/run.py, headless Chrome) on every push and pull request.
+# The result shows as a tick or cross next to the commit on GitHub.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        env:
+          CHROME: google-chrome
+          # the runner does not allow Chrome's sandbox
+          CHROME_FLAGS: --no-sandbox
+        run: python tests/run.py
