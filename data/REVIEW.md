@@ -160,6 +160,20 @@ Where the value comes from:
   quarrymen, 186 blocks in 22 days, "1 cu. m" average core block): that gives c. 2.9 h a day with 0.37 m3 blocks
   or c. 7.9 h with 1 m3 blocks. How the value was derived needs checking.
 
+## Hurst and Gillette checked in the books folder (20 December 2026)
+
+- **Hurst 1902 100** (ramming earth, 0.0367 md/m3, from Brysbaert 2015, p. 98). The folder has the **1865 first
+  edition**, not the 15th edition Brysbaert cites (no scan of the 15th was found on archive.org). In it,
+  "Constants of labour" (p. 212) assumes a 10-hour working day, which confirms the 10-h day. Ramming earth is on
+  p. 213: 0.040 days per cubic yard in 6-inch layers and 0.025 in 12-inch layers, i.e. 0.523 or 0.327 h/m3.
+  Brysbaert's 0.0367 md/m3 (0.367 h/m3) matches neither. It equals 0.040 × 0.9144 (a linear yard factor used
+  in place of the cubic one), but the 15th edition may give a different figure, so the row is kept as cited.
+- **Gillette 1903 100** (2.1 m3/p-d, from Abrams & McCurdy 2019, Table 1.1). The folder has the **third
+  edition (1920)**. Gillette gives digging and shoveling rates per man-hour (pp. 96–97, e.g. loosening
+  "average earth" with a pick 1.00 cu. yd. per hour, shoveling into wagons 1.4–2.5 cu. yd. per hour), so the
+  5-hour day and the adjustment for metal shovels are Abrams & McCurdy's. The 2.1 cannot be rebuilt without
+  their adjustment; the row is kept as cited.
+
 ## Not verified / open questions
 
 - **DeLaine 1997 4100** (tufa placement, 10 mh/m3): p. 111 has no placement rate.
