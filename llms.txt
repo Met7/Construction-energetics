@@ -39,22 +39,23 @@ so the numbers are the same as for a person using the page.
         ]
       }]
     })
-        // → { total, unit: "man-hours", range: { min, median, max, comparedWith },
-        //     tasks: [{ name, ..., mh, range, stages: [{ stage, studyId, study, rate, rateUnit,
-        //      conversionFactor, extraInputs, mh, author, year, pages, citation,
-        //      range: { min, median, max, studiesCompared, alternatives: [{ id, mh, chosen }] } }] }], problems: [...] }
-    await calculator.calculate(project, { basis: "all" })  // ranges compared with all studies for each stage
-    calculator.results()                                 // the same for whatever the page shows now
+        // → { total, unit: "man-hours", interval: { sigma, k, coverage },
+        //     tasks: [{ name, ..., mh, interval, stages: [{ stage, studyId, study, rate, rateUnit,
+        //      conversionFactor, extraInputs, mh, author, year, pages, citation, sigma, spreadSource,
+        //      interval: { sigma } }] }], problems: [...] }
+    await calculator.calculate(project, { interval: 2 })  // also low/high of ±2σ (95 %) in every interval
+    calculator.results({ interval: 1 })                   // the same for whatever the page shows now
 
 `calculate` also accepts an exported project file ({ name, data: { jobs } }) or just a list of tasks.
 Approach and tool are taken from the study when left out. The project is shown on the page, replacing what
 was there (projects saved in the browser are not touched), so a person can look at it and check it.
 
-`range` shows how much the result depends on the choice of study: each stage is also calculated with the
-other studies the calculator offers for it (by default those with the same approach; `basis: "tool"` = same
-approach and tool, `"all"` = all for the stage and material). Only studies that take the same extra input are
-compared. The total's min/max is what you get if every stage used its lowest/highest study. Report it with the
-total: it is often wider than people expect.
+`interval` is how much the result may vary because the chosen study's own rate varies (studies are never
+mixed). `sigma` is the standard deviation of ln(MH): with `interval: k` (1, 2 or 3) you also get `low` and
+`high` = MH ÷ e^(kσ) and × e^(kσ) per stage, and combined per task and in total (stages with the same study
+move together, different studies independently). `spreadSource` says where a study's spread comes from; most
+studies give none and get the median of those that do. Without the option, the project's own setting
+(`interval` in the project data, 0 = none) is used. Report the range with the total when it matters.
 
 Always read `problems`. It lists unknown materials, units, stages or study ids, studies that do not fit the
 material, and stages that count 0 MH. A non-empty list usually means the total is not what was asked for.

@@ -2,9 +2,9 @@ import * as htmlHelpers from "./helpers/html-helpers.js";
 import * as helpers from "./helpers/helpers.js";
 import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { installAgentApi } from "./agent-api.js";
-import { bases, defaultBasis, projectRange } from "./ranges.js";
+import { projectIntervals, intervalChoices } from "./uncertainty.js";
 import { recalculateJob, createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
-import { findTechnologyById, showStageRange } from "./stage-generator.js";
+import { findTechnologyById, showStageInterval, formatCoverage } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
 import { getDataOverride, clearDataOverride, getActiveOverrides } from "./data-handler.js";
 import { toCsv, downloadText } from "./helpers/csv.js";
@@ -50,48 +50,57 @@ function recalculateTotalEnergy() {
   
   document.getElementById("total-mh-label").innerText = helpers.formatEnergy(totalEnergy);
   scheduleDraftSave();
-  scheduleRangeUpdate();
+  scheduleIntervalUpdate();
 }
 
 // --------------------------------------
-// ------------------------------- RANGES
-// How the result would change with the other studies (ranges.js).
+// ---------------------------- INTERVALS
+// How uncertain the result is, from the spread of each chosen study's own rate (uncertainty.js).
+// The project chooses what to show: the single value (0) or ±k sigma. Saved with the project.
 
-const rangeBasisKey = "rangeBasis";
-let rangeTimer = null;
+let intervalTimer = null;
 
-function getRangeBasis() {
-  const basis = localStorage.getItem(rangeBasisKey);
-  return basis in bases ? basis : defaultBasis;
+function getIntervalSetting() {
+  const k = Number(document.getElementById("interval-select").value);
+  return intervalChoices.includes(k) ? k : 0;
+}
+
+function setIntervalSetting(k) {
+  document.getElementById("interval-select").value = String(intervalChoices.includes(Number(k)) ? Number(k) : 0);
 }
 
 // many changes come at once (e.g. while a project opens): calculate once they stop
-function scheduleRangeUpdate() {
-  clearTimeout(rangeTimer);
-  rangeTimer = setTimeout(updateRanges, 100);
+function scheduleIntervalUpdate() {
+  clearTimeout(intervalTimer);
+  intervalTimer = setTimeout(updateIntervals, 100);
 }
 
-function currentRanges() {
+function currentIntervals(k = getIntervalSetting()) {
   const jobElements = Array.from(getJobElements(document.querySelector("#jobs-container")));
   const tasks = jobElements.map(describeJob);
-  return { jobElements, tasks, range: projectRange(tasks, getRangeBasis()) };
+  return { jobElements, tasks, intervals: projectIntervals(tasks, k) };
 }
 
-function updateRanges() {
-  clearTimeout(rangeTimer);
-  const { jobElements, tasks, range } = currentRanges();
-  const basisText = bases[getRangeBasis()];
+function updateIntervals() {
+  clearTimeout(intervalTimer);
+  const k = getIntervalSetting();
+  const { jobElements, intervals } = currentIntervals(k);
+  const f = helpers.formatEnergy;
   jobElements.forEach((jobElement, j) => {
     const stageElements = jobElement.getElementsByClassName("stage");
-    range.tasks[j].stages.forEach((stageRange, s) => showStageRange(stageElements[s], stageRange, basisText));
+    intervals.tasks[j].stages.forEach((stageInterval, s) => showStageInterval(stageElements[s], k, stageInterval));
+    const taskInterval = intervals.tasks[j];
+    const label = jobElement.querySelector(".job-header .mh-interval");
+    if (label)
+      label.textContent = !k ? "" : taskInterval.sigma ? f(taskInterval.low) + " – " + f(taskInterval.high) : "no spread";
   });
-  const total = tasks.reduce((sum, t) => sum + t.mh, 0);
-  const label = document.getElementById("total-range-label");
-  const f = helpers.formatEnergy;
-  if (range.max - range.min < 1e-9 * Math.max(1, total))
-    label.innerHTML = "With other studies: no other study can be compared.";
+  const label = document.getElementById("total-interval-label");
+  if (!k)
+    label.textContent = "";
+  else if (!intervals.sigma)
+    label.textContent = "No spread: no stage has a study yet.";
   else
-    label.innerHTML = "With other studies: <b>" + f(range.min) + " – " + f(range.max) + "</b> (median " + f(range.median) + ")";
+    label.innerHTML = "±" + k + "σ (" + formatCoverage(k) + "): <b>" + f(intervals.low) + " – " + f(intervals.high) + "</b>";
 }
 
 // --------------------------------------
@@ -117,6 +126,7 @@ function saveToStorage(changed = true) {
 // Current content of the page as project data ({ jobs: [...] }).
 function collectProjectData() {
   let projectSave = {};
+  projectSave["interval"] = getIntervalSetting(); // what the totals show: 0 = single value, k = ±k sigma
   projectSave["jobs"] = [];
   const jobElements = getJobElements(document.querySelector("#jobs-container"));
   let sortIndex = 0;
@@ -190,6 +200,7 @@ function loadProjectData(projectData) {
   setTimeout(() => jobsContainer.classList.remove("loading"), 50);
   clearAllJobs(jobsContainer);
   jobId = 1;
+  setIntervalSetting(projectData.interval || 0);
   // reverse sort, prepending will put it back in order (on a copy, the stored data stays as it is)
   const jobs = [...projectData.jobs];
   jobs.sort((job1, job2) => job1.sortIndex < job2.sortIndex ? 1 : -1);
@@ -303,7 +314,8 @@ function updateUnsavedLabel() {
   if (currentProjectIndex == -1)
     unsaved = getJobElements(document.querySelector("#jobs-container")).length > 0;
   else
-    unsaved = JSON.stringify(collectProjectData().jobs.map(withoutCollapsed)) != JSON.stringify(sortedJobs(projects[currentProjectIndex].data.jobs).map(withoutCollapsed));
+    unsaved = JSON.stringify(collectProjectData().jobs.map(withoutCollapsed)) != JSON.stringify(sortedJobs(projects[currentProjectIndex].data.jobs).map(withoutCollapsed))
+      || getIntervalSetting() != (Number(projects[currentProjectIndex].data.interval) || 0);
   label.innerText = unsaved ? (currentProjectIndex == -1 ? "not saved yet" : "unsaved changes") : "saved";
   label.classList.toggle("unsaved", unsaved);
 }
@@ -350,28 +362,32 @@ function exportTable() {
     "Task", "Material category", "Material", "Amount", "Unit",
     "Stage", "Approach", "Tool", "Study id", "Study", "Rate (MH per study unit)", "Study unit",
     "Unit conversion factor", "Formula", "Extra inputs", "Man-hours", "Author", "Year", "Pages", "Citation", "Working day (h)",
-    // what the other studies would give (see ranges.js)
-    "Lowest MH with other studies", "Median MH", "Highest MH", "Studies compared (" + bases[getRangeBasis()] + ")"
+    // spread of the study's own rate (see uncertainty.js) and, if the project shows one, the interval
+    "Spread (sigma of ln rate)", "Spread from"
   ]];
-  const { tasks, range } = currentRanges();
-  const rangeColumns = (r) => r ? [number(r.min, 2), number(r.median, 2), number(r.max, 2)] : ["", "", ""];
+  const k = getIntervalSetting();
+  if (k)
+    rows[0].push("Low MH (−" + k + "σ)", "High MH (+" + k + "σ)");
+  const { tasks, intervals } = currentIntervals(k);
+  const rangeColumns = (r) => !k ? [] : r ? [number(r.low, 2), number(r.high, 2)] : ["", ""];
   const empty = (n) => new Array(n).fill("");
   let total = 0;
   tasks.forEach((job, j) => {
     job.stages.forEach((stage, s) => {
-      const r = range.tasks[j].stages[s];
+      const r = intervals.tasks[j].stages[s];
       rows.push([
         job.name, job.materialCategory, job.material, number(job.amount), job.unit,
         stage.stage, stage.approach, stage.tool, stage.studyId, stage.study, number(stage.rate), stage.rateUnit,
         number(stage.conversionFactor), stage.formula, stage.extraInputs, number(stage.mh, 2),
         stage.author, stage.year, stage.pages, stage.citation, stage.dayHours,
-        ...rangeColumns(r), r ? r.count : ""
+        stage.studyId ? number(stage.sigma, 4) : "", stage.spreadSource,
+        ...rangeColumns(r)
       ]);
     });
-    rows.push([(job.name || "Task") + " total", ...empty(14), number(job.mh, 2), ...empty(5), ...rangeColumns(range.tasks[j]), ""]);
+    rows.push([(job.name || "Task") + " total", ...empty(14), number(job.mh, 2), ...empty(5), number(intervals.tasks[j].sigma, 4), "combined", ...rangeColumns(intervals.tasks[j])]);
     total += job.mh;
   });
-  rows.push(["PROJECT TOTAL", ...empty(14), number(total, 2), ...empty(5), ...rangeColumns(range), ""]);
+  rows.push(["PROJECT TOTAL", ...empty(14), number(total, 2), ...empty(5), number(intervals.sigma, 4), "combined", ...rangeColumns(intervals)]);
 
   const fileName = (currentProjectName || "Project") + " - calculation.csv";
   downloadText(fileName, toCsv(rows, decimalComma ? ";" : ","));
@@ -864,15 +880,14 @@ function main() {
       displayProjectName(name);
       saveDraft();
     },
-    describeTasks: () => Array.from(getJobElements(jobsContainer)).map(describeJob)
+    describeTasks: () => Array.from(getJobElements(jobsContainer)).map(describeJob),
+    intervalSetting: () => getIntervalSetting()
   });
   jobsContainer.addEventListener("reorder", scheduleDraftSave); // tasks or stages moved
   jobsContainer.addEventListener("panel-remove", (e) => offerUndo(e.target, e.detail.label));
-  const basisSelect = document.getElementById("range-basis");
-  basisSelect.value = getRangeBasis();
-  basisSelect.addEventListener("change", () => {
-    localStorage.setItem(rangeBasisKey, basisSelect.value);
-    updateRanges();
+  document.getElementById("interval-select").addEventListener("change", () => {
+    updateIntervals();
+    scheduleDraftSave();
   });
   
   document.getElementById('export-table-button').addEventListener('click', exportTable);

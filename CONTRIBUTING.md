@@ -25,3 +25,6 @@ If the sheet has an `In SW` column, only rows with `1` are used.
 - `Unit` is `t`, `m3`, `m2` or `unit`, optionally followed by `*m` for rates per meter (e.g. `t*m`).
 - Conversions: `0.37 t/m3` means "when the task is in t, multiply the rate (per m3) by 0.37".
 - Day (h): the working day you converted man-days with (e.g. `8`), `h` if the study gives hours, or empty if unknown.
+- Min, Max, N, CV (%): the spread of the rate, if the study gives it. Min and Max in the same unit as mh/unit
+  (convert a range of m3 per day like the rate itself); N = how many measurements they come from, if known;
+  CV (%) = standard deviation / mean, if the study states it. Leave them empty otherwise.

@@ -32,13 +32,14 @@
         <h2 id="project-name-label">N/A</h2>
         <span id="unsaved-label"></span>
         <h2 class="no-break-label">Total: </h2><h2 id="total-mh-label" class="no-break-label"></h2><br />
-        <div id="range-holder" title="What the total would be if every stage used its lowest or highest study instead of the chosen one">
-          <span id="total-range-label"></span>
-          <label class="range-basis-label">Compare with
-            <select id="range-basis">
-              <option value="approach">studies with the same approach</option>
-              <option value="tool">studies with the same approach and tool</option>
-              <option value="all">all studies for the stage</option>
+        <div id="interval-holder" title="How much the result may vary because the chosen studies' own rates vary (each study's spread; studies are not mixed)">
+          <span id="total-interval-label"></span>
+          <label class="interval-label">Show
+            <select id="interval-select">
+              <option value="0">the single value</option>
+              <option value="1">a range of ±1σ (68 %)</option>
+              <option value="2">a range of ±2σ (95 %)</option>
+              <option value="3">a range of ±3σ (99.7 %)</option>
             </select>
           </label>
         </div>

@@ -114,49 +114,44 @@ tr.project-list-row {
 #total-mh-label {
 }
 
-/* the range of the total with other studies, and which studies are compared */
-#range-holder {
+/* the interval of the total (uncertainty.js) and what the project shows */
+#interval-holder {
   margin: 4px 0 8px 0;
   font-size: 14px;
 }
 
-.range-basis-label {
+.interval-label {
   display: block;
   margin-top: 4px;
   color: #555;
 }
 
-.range-basis-label select {
+.interval-label select {
   max-width: 100%;
 }
 
-/* the same for one stage */
-.stage-range-details summary {
-  cursor: pointer;
-  color: #0077a3;
-}
-
-table.stage-range-list {
-  border-collapse: collapse;
+/* the interval next to a task's or stage's man-hours */
+p.mh-interval {
+  margin: 0 6px 0 0;
+  align-self: center;
   font-size: 13px;
-  margin-top: 4px;
-}
-
-table.stage-range-list td {
-  padding: 1px 6px;
-  border-bottom: 1px solid #e2e2e2;
-  vertical-align: top;
-}
-
-table.stage-range-list td.range-mh,
-table.stage-range-list td.range-rate {
+  font-weight: normal;
+  color: #555;
   white-space: nowrap;
-  text-align: right;
 }
 
-table.stage-range-list tr.chosen td {
-  font-weight: bold;
-  background-color: #e6f4f9;
+p.mh-interval:empty {
+  display: none;
+}
+
+.job-header p.mh-interval {
+  color: inherit;
+  opacity: 0.85;
+  min-width: 170px; /* the task names stay aligned */
+}
+
+.stage-header p.mh-interval {
+  min-width: 150px;
 }
 
 /* ------------------------------ ICONS ----------- */

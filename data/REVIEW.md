@@ -160,6 +160,25 @@ Where the value comes from:
   quarrymen, 186 blocks in 22 days, "1 cu. m" average core block): that gives c. 2.9 h a day with 0.37 m3 blocks
   or c. 7.9 h with 1 m3 blocks. How the value was derived needs checking.
 
+## Spread of the rates (21 December 2026)
+
+New columns **Min**, **Max**, **N**, **CV (%)** in `technologies.csv` (see `uncertainty.js` for how they become
+a spread). Filled only where the study itself gives a range, from what the notes already record:
+
+- ranges of measurements (N known): Xie 2015 100/200 (16 trials each, Tables 2–3), Turner 2018 200 (14 studies),
+  300 (2), 400 (5), 500 (3), 700 (the two experimental values), 800 (8 tests, Milner et al. 2010);
+- low and high values (taken as ±2σ): Remise 2019 100–300 (the m3/p-d ranges, 8-h day), Smailes 2011 400, 600,
+  800, 900, 1000 (optimistic and pessimistic), Erasmus 1965 1800 (750–1000 kg per man-day), Titmus 2002 100
+  (measured cutting rates 85–288 cm3/min, scaled from the 127 used).
+
+Not filled on purpose: Lancaster 2017 2600 (the rate is the stated minimum, not a middle value), Smailes 2011
+500 and 700 (they are the optimistic and pessimistic values themselves), and Lancaster/Pakkanen rows where
+"4.27–6.71 m" is a size, not a range of rates.
+
+The other rows get the median of these spreads. With these 18 rows that is σ = 0.14 (×/÷ 1.15 for 1σ), which
+is pulled down by the narrow low/high estimates of Remise and Smailes; the measured ranges (Xie, Turner, Titmus)
+are 0.35–0.5. Every row whose source gives a spread makes the default better founded.
+
 ## Hurst and Gillette checked in the books folder (20 December 2026)
 
 - **Hurst 1902 100** (ramming earth, 0.0367 md/m3, from Brysbaert 2015, p. 98). The folder has the **1865 first

@@ -6,7 +6,7 @@ import { loadFile } from "./data-handler.js";
 import { isEmptyOption } from "./helpers/html-helpers.js";
 import { getMaterialsData, getSupportedUnits } from "./helpers/materials-helpers.js";
 import { getApplicableTechnologies, findTechnologyById } from "./stage-generator.js";
-import { bases, defaultBasis, projectRange } from "./ranges.js";
+import { projectIntervals, intervalChoices, coverage, spreadSourceText } from "./uncertainty.js";
 
 const stageTemplates = await loadFile("stages");
 
@@ -26,7 +26,10 @@ function describeTechnology(tech) {
     author: tech.author,
     year: tech.year,
     pages: tech.pages || "",
-    note: tech.tech_note || ""
+    note: tech.tech_note || "",
+    // spread of the rate within the study (uncertainty.js): sigma of ln(rate), and where it comes from
+    sigma: tech.sigma || 0,
+    spreadSource: spreadSourceText(tech.spread_source, tech)
   };
   if (tech.formula) {
     result.formula = tech.formula;
@@ -99,15 +102,21 @@ function normalizeProject(project) {
       "sortIndex": jobIndex
     };
   });
-  return { name, data: { jobs: outJobs }, problems };
+  // what the project shows: ±k sigma, 0 = the single value
+  const interval = Number((project && project.data && project.data.interval) ?? (project && project.interval) ?? 0) || 0;
+  return { name, data: { interval, jobs: outJobs }, problems };
 }
 
 // page: { loadProject(data, name), describeTasks() } from main.js
 function installAgentApi(page) {
   // results of what is on the page now; requested = the normalized project, to report studies that did not apply
-  function results(requested = null, basis = defaultBasis) {
-    if (!(basis in bases))
-      throw new Error("calculator: basis must be one of " + Object.keys(bases).join(", "));
+  // k: the interval to report, ±k sigma (0 = none; default: what the project shows)
+  function results(requested = null, k = null) {
+    if (k === null)
+      k = page.intervalSetting();
+    if (!intervalChoices.includes(Number(k)))
+      throw new Error("calculator: interval must be one of " + intervalChoices.join(", ") + " (sigma; 0 = the single value)");
+    k = Number(k);
     const problems = requested ? [...requested.problems] : [];
     const tasks = page.describeTasks();
     tasks.forEach((task, i) => {
@@ -127,19 +136,22 @@ function installAgentApi(page) {
       });
     });
     const total = tasks.reduce((sum, t) => sum + t.mh, 0);
-    // what the other studies would give: per stage and in total (lowest/highest = every stage with its lowest/highest study)
-    const ranges = projectRange(tasks, basis);
-    const brief = (r) => r ? { min: r.min, median: r.median, max: r.max } : null;
+    // spread of each chosen study's own rate (studies are never mixed) and, for k > 0, the interval
+    const intervals = projectIntervals(tasks, k);
+    const brief = (r) => !r ? null : k ? { sigma: r.sigma, low: r.low, high: r.high } : { sigma: r.sigma };
     tasks.forEach((task, i) => {
       delete task.extraInputList; // internal
-      task.range = brief(ranges.tasks[i]);
+      task.interval = brief(intervals.tasks[i]);
       task.stages.forEach((stage, j) => {
-        const r = ranges.tasks[i].stages[j];
         delete stage.extraInputList;
-        stage.range = r ? { ...brief(r), studiesCompared: r.count, alternatives: r.alternatives.map((a) => ({ id: a.id, mh: a.mh, chosen: a.chosen })) } : null;
+        stage.interval = brief(intervals.tasks[i].stages[j]);
       });
     });
-    return { total, unit: "man-hours", range: { ...brief(ranges), comparedWith: bases[basis] }, tasks, problems };
+    return {
+      total, unit: "man-hours",
+      interval: { ...brief(intervals), k, coverage: k ? coverage(k) : null },
+      tasks, problems
+    };
   }
 
   window.calculator = {
@@ -154,15 +166,15 @@ function installAgentApi(page) {
     // studies (work rates) the calculator offers for a stage of a task with this material
     studies: (stage, materialCategory, material) => getApplicableTechnologies(stage, materialCategory, material).map(describeTechnology),
     // puts the project on the page (replacing what is shown; saved projects are not touched) and returns the results
-    // options.basis: which studies the ranges compare with: "approach" (default), "tool" or "all"
+    // options.interval: report ±k sigma (0, 1, 2 or 3); default: project.interval, else 0
     calculate: async (project, options = {}) => {
       const requested = normalizeProject(project);
       page.loadProject(requested.data, requested.name);
       await new Promise((resolve) => setTimeout(resolve, 0));
-      return results(requested, options.basis || defaultBasis);
+      return results(requested, options.interval ?? null);
     },
     // results of what is on the page now
-    results: (options = {}) => results(null, options.basis || defaultBasis)
+    results: (options = {}) => results(null, options.interval ?? null)
   };
 }
 

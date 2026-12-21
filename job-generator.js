@@ -322,6 +322,7 @@ function createJob(jobId, loading = false) {
   
   const mhLabel = htmlHelpers.createElement("p", "job-mh-label", "0 MH");
   headerRightSide.appendChild(mhLabel);
+  headerRightSide.appendChild(htmlHelpers.createElement("p", "mh-interval", "")); // filled in by main.js
   
   let buttonUp = htmlHelpers.createElement("button", ["icon-button", "icon-button-small-arrow-up-white"], "");
   buttonUp.title = "Move up";

@@ -51,6 +51,26 @@ group("window.calculator (for scripts and AI agents)", () => {
     assert.close(result.total, 194.5);
   });
 
+  test("intervals: only the chosen study's spread, saved with the project", async () => {
+    const tasks = [{ materialCategory: "Stone", material: "Limestone", unit: "m3", amount: 10,
+      stages: [{ stage: "Extraction", study: "Brysbaert 2015 100" }] }];
+    const plain = await calc.calculate(tasks);
+    assert.equal(plain.interval.k, 0, "the single value by default");
+    assert.equal(plain.interval.low, undefined);
+    const sigma = plain.tasks[0].stages[0].sigma;
+    assert.ok(sigma > 0, "the study has a spread");
+    const result = await calc.calculate({ data: { interval: 2, jobs: tasks } });
+    const stage = result.tasks[0].stages[0];
+    assert.close(stage.interval.low, 100 / Math.exp(2 * sigma), "±2σ around 100 MH");
+    assert.close(stage.interval.high, 100 * Math.exp(2 * sigma));
+    assert.close(result.interval.high, stage.interval.high, "one stage: the total's interval is the stage's");
+    assert.equal(frame.contentDocument.getElementById("interval-select").value, "2", "the project's setting is shown");
+    await sleep(250); // the page redraws the ranges once changes stop
+    assert.ok(frame.contentDocument.getElementById("total-interval-label").textContent.includes("95"), "and the total's range");
+    const one = await calc.calculate(tasks, { interval: 1 });
+    assert.close(one.interval.high, 100 * Math.exp(sigma), "the option overrides the project");
+  });
+
   test("an extra input counts without a conversion factor", async () => {
     const result = await calc.calculate([{ materialCategory: "Stone", material: "Limestone", unit: "t", amount: 10,
       stages: [{ stage: "Transportation", study: "Brysbaert 2015 200", extraInputs: [100] }] }]);

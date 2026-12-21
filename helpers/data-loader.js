@@ -10,6 +10,7 @@
 
 import { loadFile, loadCsvText } from "../data-handler.js";
 import { parseCsvRecords, getField, hasColumn, parseNumber } from "./csv.js";
+import { statedSpread, defaultSigma } from "../uncertainty.js";
 
 const units = ["t", "m3", "m2", "unit"];
 const anyText = "Any";
@@ -26,7 +27,7 @@ const formulas = {
 const manualTechnology = {
   "id": "manual", "material_category": anyText, "material": anyText, "approach": anyText, "tool": anyText,
   "description": "Set manually", "unit": "m3", "rate": "1", "locality": "", "tech_note": "",
-  "author": "-", "year": "", "pages": "",
+  "author": "-", "year": "", "pages": "", "sigma": 0, "spread_source": "manual",
   "formula": "Multiply", "input1_name": "Performance (mh/m3)",
   "conversions": { "unit": 1, "t": 1, "m2": 1 }
 };
@@ -228,9 +229,36 @@ function buildTechnologies(header, records, context) {
     if (!units.includes(baseUnit))
       error(record, `Unit "${unit}" is not one of: ${units.join(", ")} (optionally followed by *m, e.g. t*m).`);
 
-    const rate = parseNumber(rateText);
+    // spread of the rate within the study (see uncertainty.js): Min/Max in h per unit, N measurements, CV in %
+    const spreadNumber = (name, test, hint) => {
+      const text = field(name);
+      if (!text)
+        return null;
+      const value = parseNumber(text);
+      if (value === null || Number.isNaN(value) || !test(value)) {
+        warning(record, `${name} "${text}" ${hint}; the spread is not used.`);
+        return NaN;
+      }
+      return value;
+    };
+    let min = spreadNumber("Min", (x) => x > 0, "should be the lowest rate in h per unit");
+    let max = spreadNumber("Max", (x) => x > 0, "should be the highest rate in h per unit");
+    const n = spreadNumber("N", (x) => Number.isInteger(x) && x >= 2, "should be the number of measurements (2 or more)");
+    const cvPercent = spreadNumber("CV (%)", (x) => x > 0, "should be the coefficient of variation in % (standard deviation / mean)");
+    if ((min === null) !== (max === null))
+      warning(record, "Give both Min and Max (or neither); the spread is not used.");
+    else if (min !== null && max !== null && min > max)
+      warning(record, `Min ${min} is above Max ${max}; the spread is not used.`);
+
+    // a study that gives only a range: its middle (geometric mean, see uncertainty.js) is the rate
+    const rangeOnly = !rateText && min > 0 && max >= min;
+    const rate = rangeOnly ? Math.sqrt(min * max) : parseNumber(rateText);
     if (rate === null || Number.isNaN(rate) || rate < 0)
-      error(record, `mh/unit "${rateText}" is not a number (man-hours per unit, e.g. 0.61).`);
+      error(record, `mh/unit "${rateText}" is not a number (man-hours per unit, e.g. 0.61). It may be empty if Min and Max are given.`);
+    else if (min > 0 && max >= min && (rate < min * 0.999 || rate > max * 1.001))
+      warning(record, `mh/unit ${rate} is outside Min–Max (${min}–${max}).`);
+    const valid = (x) => Number.isFinite(x) && x > 0 ? x : null;
+    const stated = min > max ? null : statedSpread({ min: valid(min), max: valid(max), n: valid(n), cv: valid(cvPercent) !== null ? cvPercent / 100 : null });
 
     const conversions = parseConversions(field("Conversions"), baseUnit, record, error, warning);
 
@@ -276,13 +304,19 @@ function buildTechnologies(header, records, context) {
         "tool": tool,
         "description": field("Description"),
         "unit": unit,
-        "rate": numberText(rateText, rate),
+        "rate": rangeOnly ? String(rate) : numberText(rateText, rate),
         "locality": field("Locality"),
         "tech_note": field("Tech note"),
         "author": author,
         "year": year,
         "pages": field("Pages"),
-        "day_hours": dayText
+        "day_hours": dayText,
+        // spread as the study gives it (texts as in the file), filled in with sigma below
+        "min": valid(min) !== null ? field("Min") : "",
+        "max": valid(max) !== null ? field("Max") : "",
+        "n": valid(n) !== null ? field("N") : "",
+        "cv": valid(cvPercent) !== null ? field("CV (%)") : "",
+        "_stated": stated
       };
       if (formula) {
         tech["formula"] = formula;
@@ -311,13 +345,33 @@ function buildTechnologies(header, records, context) {
     list.push(tech);
   }
 
+  // studies without their own spread get the median of those with one (each row counted once, not per author)
+  const statedByRow = new Map();
+  for (const tech of list)
+    if (tech._stated)
+      statedByRow.set(tech._line, tech._stated);
+  const assumedSigma = defaultSigma([...statedByRow.values()]);
+  for (const tech of list) {
+    if (tech.id == manualTechnology.id) {
+      tech.sigma = 0;
+      tech.spread_source = "manual";
+    } else if (tech._stated) {
+      tech.sigma = tech._stated.sigma;
+      tech.spread_source = tech._stated.source;
+    } else {
+      tech.sigma = assumedSigma;
+      tech.spread_source = "default";
+    }
+    delete tech._stated;
+  }
+
   const lineList = (lines) => lines.length == 1 ? "line " + lines[0] : lines.length + " rows (lines " + lines.join(", ") + ")";
   for (const [study, { record, lines }] of Object.entries(missingCitations))
     warning(record, `No citation for "${study}" in studies.csv. Used on ${lineList(lines)}.`, study);
   for (const [name, { record, lines }] of Object.entries(unknownMaterials))
     warning(record, `Material "${name}" is not in materials.csv, so the rows using it are never offered: ${lineList(lines)}.`, name);
 
-  return { technologies, list, issues, skipped };
+  return { technologies, list, issues, skipped, defaultSigma: assumedSigma, statedCount: statedByRow.size };
 }
 
 // --------------------------------------
@@ -361,6 +415,8 @@ async function loadAllData() {
     technologies: tech.technologies,
     technologyList: tech.list,
     skippedRows: tech.skipped,
+    // sigma assumed for studies that give no spread, and how many rows give one (uncertainty.js)
+    spread: { defaultSigma: tech.defaultSigma, statedCount: tech.statedCount },
     stageNames,
     issues,
     sources

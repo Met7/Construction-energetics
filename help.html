@@ -43,19 +43,20 @@
         <li>If no study fits, use the study <i>Set manually</i> and type your own rate in man-hours per m³.</li>
       </ul>
 
-      <h2>How much depends on the choice of study</h2>
+      <h2 id="uncertainty">How certain the result is</h2>
       <p>
-        The rates in the literature often come from a single experiment or estimate, and different studies of the same work can differ several times over.
-        So the calculator also works out every stage with the <b>other studies</b> it offers for it, with the same amount, unit and extra inputs.
+        A work rate is never exact: workers, material and conditions differ, so measured rates scatter around the stated one.
+        The calculator shows how much the result may vary because of that, using <b>only the study you chose</b>.
+        Studies are never mixed: you may have chosen one for a good reason (the same kind of rock, the same tools).
       </p>
       <ul>
-        <li>Each stage shows how many studies were compared, the lowest, median and highest result, and where the chosen study falls. <i>Show them</i> lists them all.</li>
-        <li>Under the total, <b>With other studies</b> gives the range for the whole project: the lowest is what you get if every stage used its lowest study, the highest if every stage used its highest.</li>
-        <li><b>Compare with</b> chooses which studies count: those with the same approach (the default, the same method of work), the same approach and tool, or all studies for the stage and material.</li>
-        <li>Only studies that take the same extra input are compared: a rate per kilometre trip that ignores the distance is not compared with a rate per metre.</li>
-        <li><b>Export table</b> includes these ranges.</li>
+        <li>Each stage shows the <b>spread</b> of its study's rate, and where it comes from: the study's own range of measurements, its low and high estimates, a stated variation, or, if the study gives none, the typical spread of the studies that do (see <a href="data.html#technologies">Data &amp; sources</a>).</li>
+        <li>Under the total, <b>Show</b> chooses what the project shows: the single value, or a range of ±1σ (about 68 % likely), ±2σ (95 %) or ±3σ (99.7 %). The choice is saved with the project. The range then appears next to every stage, task and the total, and in <b>Export table</b>.</li>
+        <li>The range is multiplicative: rates cannot go below zero, and a rate twice as slow is as likely as one twice as fast. So ±1σ of a 10 MH stage may be 7.4–13.5 MH rather than 7–13.</li>
+        <li>Stages that use the same study move together (if its rate is too low, it is too low everywhere). Different studies vary independently, so their errors partly cancel and the total's range is relatively narrower than its stages'.</li>
+        <li>The range covers only the variation within the study. Whether the study fits your building at all is your judgement: the <a href="data.html#compare">comparison of rates</a> on the data page shows how much the studies differ.</li>
+        <li><i>Set manually</i> has no spread.</li>
       </ul>
-      <p>The range is not a statistical confidence interval: it shows how far the published rates for the same work disagree. A narrow range with only two studies is not more certain than a wide one.</p>
 
       <h2>Saving your work</h2>
       <ul>

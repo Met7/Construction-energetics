@@ -61,8 +61,8 @@ The tests check:
   and must match, and each project total must match `tests/sample-totals.json`;
 - `window.calculator` (see `llms.txt`): the example from `llms.txt`, error reporting, and every sample project
   giving the same total through it;
-- the ranges with other studies: the per-study calculation, and for every sample that the chosen result lies
-  between the lowest and highest and that the parts add up.
+- the intervals (`uncertainty.js`): the spread from a stated CV, a range of N measurements or low/high
+  estimates, combining stages, and that every study in the data has a valid spread.
 
 When a data correction is meant to change the sample totals, check the new totals, then store them with
 `python tests/run.py --update-totals`.
@@ -74,7 +74,7 @@ When a data correction is meant to change the sample totals, check the new total
 | `index.html`, `main.js` | page, project list, saving/loading, autosave, table export |
 | `agent-api.js`, `llms.txt` | `window.calculator` for scripts and AI agents, and its instructions |
 | `helpers/reorder.js` | moving tasks and stages (arrows, drag and drop, animation) |
-| `ranges.js` | the range of results with the other studies (per stage and in total) |
+| `uncertainty.js` | the spread of each chosen study's rate and the ±kσ intervals of stages, tasks and the total |
 | `job-generator.js` | a task: material, unit, amount, its stages |
 | `stage-generator.js` | a stage: approach → tool → study, unit conversion, the MH calculation |
 | `helpers/data-loader.js` | reads and checks the CSV data |

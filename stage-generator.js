@@ -4,6 +4,7 @@ import * as materialsHelpers from "./helpers/materials-helpers.js";
 import * as studiesHelpers from "./helpers/studies-helpers.js";
 import * as technologiesHelpers from "./helpers/technologies-helpers.js"; 
 import { moveItem } from "./helpers/reorder.js";
+import { spreadSourceText, interval, coverage } from "./uncertainty.js";
                    
 const defaultTechTooltip = "No study selected";                   
 const worksForAllText = "Any";
@@ -271,6 +272,8 @@ function createStage(stageData) {
   stageHeader.appendChild(stageNameLabel);
   const headerRightSide = htmlHelpers.createElement("div", "stage-header-right-side");
   headerRightSide.appendChild(mhLabel);
+  // the interval when the project shows one (showStageInterval)
+  headerRightSide.appendChild(htmlHelpers.createElement("p", "mh-interval", ""));
   headerRightSide.appendChild(buttonUp);
   headerRightSide.appendChild(buttonDown);
   headerRightSide.appendChild(delButton);
@@ -363,10 +366,10 @@ function createStage(stageData) {
   row = htmlHelpers.createTableRow("Calculation:", [htmlHelpers.createElement("p", "calc-explanation", htmlHelpers.emptySelectText)], columnCount, [1, 4]);
   row.classList.add("calc-row");
   stageTable.appendChild(row);
-  // what the other studies for this stage would give (filled in by showStageRange)
-  const rangeHolder = htmlHelpers.createElement("div", "stage-range", htmlHelpers.emptySelectText);
-  row = htmlHelpers.createTableRow("Other studies:", [rangeHolder], columnCount, [1, 4]);
-  row.classList.add("range-row");
+  // how much the study's own rate varies (filled in by showStageInterval)
+  const spreadHolder = htmlHelpers.createElement("div", "stage-spread", htmlHelpers.emptySelectText);
+  row = htmlHelpers.createTableRow("Spread:", [spreadHolder], columnCount, [1, 4]);
+  row.classList.add("spread-row");
   stageTable.appendChild(row);
     
   stageBody.appendChild(stageTable);
@@ -505,6 +508,8 @@ function chooseStageTool(stageName, studySelect, approach, tool) {
       "pages": tech.pages,
       "note": tech.tech_note,
       "day": tech.day_hours || "",
+      "sigma": tech.sigma || 0,
+      "spread": spreadSourceText(tech.spread_source, tech),
       "unit": tech.unit
     };
     if (tech.formula) {
@@ -740,55 +745,46 @@ function describeStage(stageElement) {
     "formula": htmlHelpers.getSelectData(studySelect, "formula") || "",
     "extraInputs": extraInputs,
     "extraInputList": getExtraParameters(stageElement),
-    "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0)
+    "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0),
+    // spread of the study's rate (uncertainty.js): sigma of its logarithm, and where it comes from
+    "sigma": htmlHelpers.getSelectData(studySelect, "id") ? Number(htmlHelpers.getSelectData(studySelect, "sigma")) || 0 : 0,
+    "spreadSource": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectData(studySelect, "spread") || "" : ""
   };
 }
 
-// Shows how the stage would come out with the other studies (range from ranges.js, null = no study).
-// basisText says which studies were compared.
-function showStageRange(stageElement, range, basisText) {
-  const holder = getStageElement(stageElement).querySelector(".stage-range");
+// Shows the spread of the chosen study's rate, and the stage's interval when the project shows one.
+// k: how many sigma the project shows (0 = the single value); range: from projectIntervals, null = no study.
+function showStageInterval(stageElement, k, range) {
+  const element = getStageElement(stageElement);
+  const holder = element.querySelector(".stage-spread");
+  const headerLabel = element.querySelector(".mh-interval");
   if (!holder)
     return;
-  holder.innerHTML = "";
+  const f = helpers.formatEnergy;
+  if (headerLabel)
+    headerLabel.textContent = !k ? "" : range && range.sigma ? f(range.low) + " – " + f(range.high) : "no spread";
   if (!range) {
     holder.textContent = htmlHelpers.emptySelectText;
     return;
   }
-  const f = helpers.formatEnergy;
-  if (range.count < 2) {
-    holder.textContent = "No other " + basisText.replace(/^studies/, "study") + " can be calculated here.";
+  const studySelect = element.querySelector(".study-select");
+  const source = htmlHelpers.getSelectData(studySelect, "spread") || "";
+  if (!range.sigma) {
+    holder.textContent = source || "no spread";
     return;
   }
-  const chosen = range.alternatives.find((a) => a.chosen);
-  const rank = range.alternatives.indexOf(chosen) + 1;
-  const summary = htmlHelpers.createElement("span", "stage-range-summary");
-  const position = rank === 1 ? "the lowest" : rank === range.count ? "the highest"
-    : "number " + rank + " of " + range.count + " from the lowest";
-  summary.innerHTML = range.count + " " + basisText + " (this one included): <b>" + f(range.min) + " – " + f(range.max) + "</b>, median " + f(range.median)
-    + ". The chosen study gives " + position + ".";
-  holder.appendChild(summary);
-  // the list, opened on request
-  const details = document.createElement("details");
-  details.className = "stage-range-details";
-  const open = holder.dataset.open === "1";
-  details.open = open;
-  details.addEventListener("toggle", () => { holder.dataset.open = details.open ? "1" : "0"; });
-  details.appendChild(htmlHelpers.createElement("summary", "", "show them"));
-  const list = htmlHelpers.createElement("table", "stage-range-list");
-  for (const alternative of range.alternatives) {
-    const tr = document.createElement("tr");
-    if (alternative.chosen)
-      tr.className = "chosen";
-    tr.appendChild(htmlHelpers.createElement("td", "range-mh", f(alternative.mh)));
-    const rateTd = htmlHelpers.createElement("td", "range-rate");
-    rateTd.innerHTML = helpers.formatPrecise(alternative.rate) + " h/" + helpers.formatUnit(alternative.rateUnit);
-    tr.appendChild(rateTd);
-    tr.appendChild(htmlHelpers.createElement("td", "range-study", alternative.label + (alternative.chosen ? " (chosen)" : "")));
-    list.appendChild(tr);
-  }
-  details.appendChild(list);
-  holder.appendChild(details);
+  const one = interval(1, range.sigma, 1);
+  const percent = (x) => Math.round(Math.abs(x - 1) * 100) + " %";
+  let html = "1σ: −" + percent(one.low) + " / +" + percent(one.high) + " (rate ÷ or × " + helpers.formatPrecise(one.high) + "); " + source + ".";
+  if (k)
+    html += "<br /><b>±" + k + "σ (" + formatCoverage(k) + "): " + f(range.low) + " – " + f(range.high) + "</b>";
+  holder.innerHTML = html;
+}
+
+// e.g. 2 -> "95 %"
+function formatCoverage(k) {
+  const p = coverage(k) * 100;
+  return (p > 99 ? p.toFixed(1) : Math.round(p)) + " %";
 }
 
 // --------------------------------------
@@ -935,7 +931,8 @@ function getJobAmount(element) {
 }
 
 export {
-  showStageRange,
+  showStageInterval,
+  formatCoverage,
   getApplicableTechnologies,
   sameStageKind,
   updateStageArrows,
