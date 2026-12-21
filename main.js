@@ -86,14 +86,13 @@ function updateIntervals() {
   clearTimeout(intervalTimer);
   const k = getIntervalSetting();
   const { jobElements, intervals } = currentIntervals(k);
-  const f = helpers.formatEnergy;
   jobElements.forEach((jobElement, j) => {
     const stageElements = jobElement.getElementsByClassName("stage");
     intervals.tasks[j].stages.forEach((stageInterval, s) => showStageInterval(stageElements[s], k, stageInterval));
     const taskInterval = intervals.tasks[j];
     const label = jobElement.querySelector(".job-header .mh-interval");
     if (label)
-      label.textContent = !k ? "" : taskInterval.sigma ? f(taskInterval.low) + " – " + f(taskInterval.high) : "no spread";
+      label.textContent = !k ? "" : taskInterval.sigma ? "(" + helpers.formatEnergyRange(taskInterval.low, taskInterval.high, false) + ")" : "(no spread)";
   });
   const label = document.getElementById("total-interval-label");
   if (!k)
@@ -101,7 +100,7 @@ function updateIntervals() {
   else if (!intervals.sigma)
     label.textContent = "No spread: no stage has a study yet.";
   else
-    label.innerHTML = "±" + k + "σ (" + formatCoverage(k) + "): <b>" + f(intervals.low) + " – " + f(intervals.high) + "</b>";
+    label.innerHTML = "±" + k + "σ (" + formatCoverage(k) + "): <b>" + helpers.formatEnergyRange(intervals.low, intervals.high) + "</b>";
 }
 
 // --------------------------------------

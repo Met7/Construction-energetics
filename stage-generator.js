@@ -778,9 +778,8 @@ function showStageInterval(stageElement, k, range) {
   const headerLabel = element.querySelector(".mh-interval");
   if (!holder)
     return;
-  const f = helpers.formatEnergy;
   if (headerLabel)
-    headerLabel.textContent = !k ? "" : range && range.sigma ? f(range.low) + " – " + f(range.high) : "no spread";
+    headerLabel.textContent = !k ? "" : range && range.sigma ? "(" + helpers.formatEnergyRange(range.low, range.high, false) + ")" : "(no spread)";
   if (!range) {
     holder.textContent = htmlHelpers.emptySelectText;
     return;
@@ -795,7 +794,7 @@ function showStageInterval(stageElement, k, range) {
   const percent = (x) => Math.round(Math.abs(x - 1) * 100) + " %";
   let html = "1σ: −" + percent(one.low) + " / +" + percent(one.high) + " (rate ÷ or × " + helpers.formatPrecise(one.high) + "); " + source + ".";
   if (k)
-    html += "<br /><b>±" + k + "σ (" + formatCoverage(k) + "): " + f(range.low) + " – " + f(range.high) + "</b>";
+    html += "<br /><b>±" + k + "σ (" + formatCoverage(k) + "): " + helpers.formatEnergyRange(range.low, range.high) + "</b>";
   holder.innerHTML = html;
 }
 

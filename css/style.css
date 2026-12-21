@@ -116,6 +116,11 @@ tr.all-projects-row td {
   border-top: 2px solid #8aa4b0;
 }
 
+/* space between the list and the new project / import rows */
+tr.all-projects-row + tr td {
+  padding-top: 12px;
+}
+
 .all-projects-row label.project-name {
   color: #333;
   font-weight: bold;
@@ -177,11 +182,11 @@ p.mh-interval:empty {
 .job-header p.mh-interval {
   color: inherit;
   opacity: 0.85;
-  min-width: 170px; /* the task names stay aligned */
+  min-width: 110px; /* the task names stay aligned */
 }
 
 .stage-header p.mh-interval {
-  min-width: 150px;
+  min-width: 100px;
 }
 
 /* ------------------------------ ICONS ----------- */
@@ -413,7 +418,7 @@ input.job-name-input {
 }
 
 .add-stage-button {
-  margin: 10px 3px 10px 3px;
+  margin: 10px 3px 0 3px;
   padding: 4px 6px 4px 6px;
 }
 

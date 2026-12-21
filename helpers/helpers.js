@@ -25,6 +25,12 @@ function formatEnergy(energy) {
   return formatNumber(energy) + " MH";
 }
 
+// a range of man-hours with the unit once: "1,200 – 1,800 MH" (unit = false: "1,200 – 1,800")
+function formatEnergyRange(low, high, unit = true) {
+  const number = (e) => formatNumber(e > 1000 ? Math.round(e) : e);
+  return number(low) + " – " + number(high) + (unit ? " MH" : "");
+}
+
 function unformatEnergy(energyStr) {
   energyStr = energyStr.split(" ")[0];
   energyStr = energyStr.replace(/\,/g, "");
@@ -49,6 +55,7 @@ export {
   formatNumber,
   formatPrecise,
   formatEnergy,
+  formatEnergyRange,
   unformatEnergy,
   formatUnit,
   strEq
