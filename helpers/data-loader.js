@@ -27,7 +27,7 @@ const formulas = {
 const manualTechnology = {
   "id": "manual", "material_category": anyText, "material": anyText, "approach": anyText, "tool": anyText,
   "description": "Set manually", "unit": "m3", "rate": "1", "locality": "", "tech_note": "",
-  "author": "-", "year": "", "pages": "", "sigma": 0, "spread_source": "manual",
+  "author": "-", "year": "", "pages": "", "sigma": 0, "spread_factor": 1, "spread_source": "manual",
   "formula": "Multiply", "input1_name": "Performance (mh/m3)",
   "conversions": { "unit": 1, "t": 1, "m2": 1 }
 };
@@ -210,12 +210,12 @@ function buildTechnologies(header, records, context) {
     const formula = field("Formula");
     const inputName = field("Input1 name", "Input name");
     const paramText = field("Param1", "Param");
-    // working-day length the rate was converted with: hours, "h" = the study gives hours, empty = not recorded
+    // working-day length the rate was converted with, in hours; empty = the study gives hours (nothing converted)
     const dayText = field("Day (h)", "Day");
-    if (dayText && dayText !== "h") {
+    if (dayText) {
       const day = parseNumber(dayText);
       if (day === null || Number.isNaN(day) || day <= 0 || day > 24)
-        warning(record, `Day (h) "${dayText}" should be the hours of the working day (e.g. 8), "h" if the study gives hours, or empty.`);
+        warning(record, `Day (h) "${dayText}" should be the hours of the working day (e.g. 8), or empty if the study gives hours.`);
     }
 
     if (!id) error(record, "id is empty. Every row needs a unique id (saved projects refer to it).", "(no id)");
@@ -229,7 +229,7 @@ function buildTechnologies(header, records, context) {
     if (!units.includes(baseUnit))
       error(record, `Unit "${unit}" is not one of: ${units.join(", ")} (optionally followed by *m, e.g. t*m).`);
 
-    // spread of the rate within the study (see uncertainty.js): Min/Max in h per unit, N measurements, CV in %
+    // spread of the rate within the study (see uncertainty.js): Min/Max, Mean and SD in h per unit, N measurements
     const spreadNumber = (name, test, hint) => {
       const text = field(name);
       if (!text)
@@ -244,7 +244,10 @@ function buildTechnologies(header, records, context) {
     let min = spreadNumber("Min", (x) => x > 0, "should be the lowest rate in h per unit");
     let max = spreadNumber("Max", (x) => x > 0, "should be the highest rate in h per unit");
     const n = spreadNumber("N", (x) => Number.isInteger(x) && x >= 2, "should be the number of measurements (2 or more)");
-    const cvPercent = spreadNumber("CV (%)", (x) => x > 0, "should be the coefficient of variation in % (standard deviation / mean)");
+    const mean = spreadNumber("Mean", (x) => x > 0, "should be the mean rate in h per unit");
+    const sd = spreadNumber("SD", (x) => x > 0, "should be the standard deviation of the rate in h per unit");
+    if ((mean === null) !== (sd === null))
+      warning(record, "Give both Mean and SD (or neither); they are not used.");
     if ((min === null) !== (max === null))
       warning(record, "Give both Min and Max (or neither); the spread is not used.");
     else if (min !== null && max !== null && min > max)
@@ -258,7 +261,9 @@ function buildTechnologies(header, records, context) {
     else if (min > 0 && max >= min && (rate < min * 0.999 || rate > max * 1.001))
       warning(record, `mh/unit ${rate} is outside Min–Max (${min}–${max}).`);
     const valid = (x) => Number.isFinite(x) && x > 0 ? x : null;
-    const stated = min > max ? null : statedSpread({ min: valid(min), max: valid(max), n: valid(n), cv: valid(cvPercent) !== null ? cvPercent / 100 : null });
+    const meanSd = valid(mean) !== null && valid(sd) !== null;
+    const stated = statedSpread({ rate: valid(rate), mean: meanSd ? mean : null, sd: meanSd ? sd : null,
+      min: min > max ? null : valid(min), max: min > max ? null : valid(max), n: valid(n) });
 
     const conversions = parseConversions(field("Conversions"), baseUnit, record, error, warning);
 
@@ -315,7 +320,9 @@ function buildTechnologies(header, records, context) {
         "min": valid(min) !== null ? field("Min") : "",
         "max": valid(max) !== null ? field("Max") : "",
         "n": valid(n) !== null ? field("N") : "",
-        "cv": valid(cvPercent) !== null ? field("CV (%)") : "",
+        "mean": meanSd ? field("Mean") : "",
+        "sd": meanSd ? field("SD") : "",
+        "spread_note": field("Spread note"),
         "_stated": stated
       };
       if (formula) {
@@ -354,12 +361,15 @@ function buildTechnologies(header, records, context) {
   for (const tech of list) {
     if (tech.id == manualTechnology.id) {
       tech.sigma = 0;
+      tech.spread_factor = 1;
       tech.spread_source = "manual";
     } else if (tech._stated) {
       tech.sigma = tech._stated.sigma;
+      tech.spread_factor = tech._stated.factor;
       tech.spread_source = tech._stated.source;
     } else {
       tech.sigma = assumedSigma;
+      tech.spread_factor = 1;
       tech.spread_source = "default";
     }
     delete tech._stated;

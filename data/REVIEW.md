@@ -193,10 +193,89 @@ are 0.35–0.5. Every row whose source gives a spread makes the default better f
   5-hour day and the adjustment for metal shovels are Abrams & McCurdy's. The 2.1 cannot be rebuilt without
   their adjustment; the row is kept as cited.
 
+## Mean, SD and a third pass over the sources (21 December 2026)
+
+The `CV (%)` column is replaced by **Mean**, **SD** and **Spread note**, filled for every row. They are in
+man-hours per unit like `mh/unit`. The SD is the spread of individual measurements, workers, crews or
+conditions, not the error of the mean. Each study was reread to see how it got its rate. Where the study lists
+its measurements, Mean and SD are theirs:
+
+- Xie: 16 trials per tool.
+- Turner Table 9.1: 14, 2, 5 and 3 studies.
+- Milner: 8 tests.
+- Erasmus: walls 10.5–40 h/m3.
+- Murakami: repeated operations.
+- Titmus: 85–288 cm3 per person-minute.
+- Hammerstedt: 184 felled trees, Appendix A.
+
+Smailes' optimistic, most likely and pessimistic rates are used as the triangular distribution of his own PERT
+model.
+
+Where the study gives a low and a high estimate (Lancaster, Skafida, Remise, Clark's range in Pakkanen), the
+pair is read as ±2σ and widened by CV 0.25, because two estimates by one author do not cover how much workers and
+sites vary. Otherwise the CV comes from how the rate was obtained, calibrated on the studies with repeated data:
+
+| How the rate was obtained | CV |
+|---|---|
+| one timed trial or crew | 0.3 (workers in one soil vary c. 0.25 in Xie, carriers 0.2 in Erasmus, repeated operations 0.11–0.46 in Murakami) |
+| handbook constant | 0.25 |
+| informants or an interview | 0.4 |
+| a derived figure or ad hoc factor | 0.45–0.5 |
+
+The mean is not always the stated rate. Some studies deliberately state the fastest of their sources:
+
+- DeLaine takes the greatest output where handbooks differ and assumes best effort (pp. 105–106), so mean ×1.15.
+- Brysbaert's figures are "minimal efforts only"; Bessac's 1.0 md/m3 is the lowest of 1.0–2.2.
+- Pakkanen uses Columella's sawing rate (the lowest) and the bottom of Clark's timber range.
+- Lancaster's rubble-wall rate of 1.0 md/m3 is her minimum: Erasmus gives 2.0, Fitzjohn 1.25, her Table 3.2 up
+  to 4.
+
+The calculator now centres its ranges on the median of the lognormal with that mean and SD, so such a rate can sit
+near one end of the range. The single value stays the stated rate. Stages from the same study (author and year)
+move together, even on different rows.
+
+**Day (h)** holds only numbers now. Rows that said `h` are empty, and empty means the study gives hours.
+
+Corrections found on the way:
+
+- **DeLaine 1997 1200** (limestone quarrying for lime): 10 → **20** mh/m3. Table 7 (p. 113) has 66 unskilled and
+  66 skilled man-days for 66 m3; the row had only one half.
+- **DeLaine 1997 3900 / 4000** (centering): 1 / 2 → **2 / 4** mh/m2. App. 5 (p. 268) gives the skilled time and
+  "as for skilled" unskilled; the rows had only the skilled half.
+- **Turner 2018 800**: 5.236 → **5.069**, the median of Milner's 8 tests (the middle two averaged). All Turner rows:
+  pages 198 → 198–199 (Table 9.2 and the quick guide are on p. 199).
+- **Hammerstedt 2005 200**: 25 → **22 min** per 20-cm tree (0.367 h). 25 min is the mean over all 184 trees of
+  1–73 cm (p. 53). His fit for trees under 30 cm gives 22 min at 20 cm (p. 59). It is felling only, no trimming.
+  The Western Uxmal sample goes down by 820 MH.
+- **Erasmus 1965 1000–1300**: carrier A (250 m) carried on the head, B–D used a tumpline (p. 287). The tools of
+  1000 and 1300 were swapped, and all four notes said "1 km distance". The Erasmus – Uxmal sample now selects
+  row 1300 as Tumpline.
+- **Erasmus 1965 1400**: the note now says it averages carriers A–C, one of whom carried on the head. Pooled
+  tumpline carriers B–D give 0.0169, but the row is kept.
+- **Murakami 2015 600 / 700**: material Tuff → **Cobble**. The test cut 25 × 15 × 15 cm rocks.
+- **Murakami 2015 descriptions**: rows 1500–2200 repeated "Rocks or bricks or tuff blocks" and "Cut or rough
+  stones". They now name the element: retaining walls, room walls, talud, talud-tablero, staircase,
+  construction-cell walls, and fill of major pyramids (20 % cells) and other platforms (36 %).
+- **Lancaster 2017 1800 / 1900, Pakkanen 2013 900 / 1000**: not a low and a high estimate but two finishes. 4.0 md/m3
+  is for top and bottom dressed, 8.0 for all visible sides (Lancaster p. 65, Pakkanen pp. 64–65).
+- **Pakkanen 2013 300 / 400**: not low and high but shovelling (1/3 of digging) and shovelling plus ramming.
+- **Lancaster 2017 2600 and the Fitzjohn rows**: page 64 → **65** (Fitzjohn's figures are n. 48 and n. 52 there).
+- **Lehner 1997 100**: the description "1 block – 0.37 m3" has no source. 12 NOVA quarrymen cut 186 stones in 22
+  days, and Lehner counts each as 1 m3 (p. 206). Day (h) is 8, as in De Haan 2009.
+
+Noted, not changed:
+
+- Murakami 2015 2900: Table 1 gives 0.11 m3/p-d, the text 0.33. The SD covers both.
+- Hammerstedt 2005 100: the experiment was a pair (one digging, one filling the bucket). He counts the digger, and
+  one filler could serve two or three diggers. The SD covers it.
+- Brysbaert 2015 600 is modelled on Hodges' levering, which alone would give 0.070. Brysbaert adds people for
+  irregular blocks.
+- Titmus 2002 later cut 2–4× faster than Woods 1994's first trials, in the same quarry.
+
 ## Not verified / open questions
 
 - **DeLaine 1997 4100** (tufa placement, 10 mh/m3): p. 111 has no placement rate.
-- **Fitzjohn 2013:** both rows are cited after Lancaster 2017, p. 64. Fitzjohn 2013 (*World Archaeology* 45, 624–641) itself is not in the reference folder.
+- **Fitzjohn 2013:** both rows are cited after Lancaster 2017, p. 65. Fitzjohn 2013 (*World Archaeology* 45, 624–641) itself is not in the reference folder.
 - **DeLaine's "lay brick and core for walls":** App. 5 gives 4.18 + 0.13(h−1) d per m3, but the footnote (c. 1250 bricks a day) reads like m3 per day. Not added until this is clear.
 - **Lime density 3.34 t/m3:** this is solid quicklime, not loose lime.
 - **Remaining sources with usable figures:**

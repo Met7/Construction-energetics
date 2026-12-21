@@ -27,8 +27,12 @@ function describeTechnology(tech) {
     year: tech.year,
     pages: tech.pages || "",
     note: tech.tech_note || "",
-    // spread of the rate within the study (uncertainty.js): sigma of ln(rate), and where it comes from
+    // spread of the rate within the study (uncertainty.js): mean and SD in man-hours per unit (if the study's
+    // row gives them), sigma of ln(rate), median / rate, and where it comes from
+    mean: tech.mean ? Number(tech.mean) : null,
+    sd: tech.sd ? Number(tech.sd) : null,
     sigma: tech.sigma || 0,
+    medianFactor: tech.spread_factor || 1,
     spreadSource: spreadSourceText(tech.spread_source, tech)
   };
   if (tech.formula) {
@@ -138,7 +142,7 @@ function installAgentApi(page) {
     const total = tasks.reduce((sum, t) => sum + t.mh, 0);
     // spread of each chosen study's own rate (studies are never mixed) and, for k > 0, the interval
     const intervals = projectIntervals(tasks, k);
-    const brief = (r) => !r ? null : k ? { sigma: r.sigma, low: r.low, high: r.high } : { sigma: r.sigma };
+    const brief = (r) => !r ? null : k ? { sigma: r.sigma, median: r.median, low: r.low, high: r.high } : { sigma: r.sigma, median: r.median };
     tasks.forEach((task, i) => {
       delete task.extraInputList; // internal
       task.interval = brief(intervals.tasks[i]);

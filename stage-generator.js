@@ -140,10 +140,10 @@ function updateTechTooltip(tooltip, author, year, pages, note, day = "") {
     text += "<br />Pages: " + pages;
     if (note && note != "undefined")
       text += "<br />" + "Note: " + note;
-    if (day === "h")
-      text += "<br />Working day: the study gives hours";
-    else if (day && day != "undefined")
+    if (day && day != "undefined")
       text += "<br />Working day: " + day + " h (the study gives days)";
+    else if (author !== "-")
+      text += "<br />Working day: the study gives hours";
     text += "<br />(Click to copy citation)";
   }
   const textElement = tooltip.childNodes[1];
@@ -509,6 +509,7 @@ function chooseStageTool(stageName, studySelect, approach, tool) {
       "note": tech.tech_note,
       "day": tech.day_hours || "",
       "sigma": tech.sigma || 0,
+      "factor": tech.spread_factor || 1,
       "spread": spreadSourceText(tech.spread_source, tech),
       "unit": tech.unit
     };
@@ -748,6 +749,8 @@ function describeStage(stageElement) {
     "mh": Number(getStageElement(stageElement).getAttribute("data-mh") || 0),
     // spread of the study's rate (uncertainty.js): sigma of its logarithm, and where it comes from
     "sigma": htmlHelpers.getSelectData(studySelect, "id") ? Number(htmlHelpers.getSelectData(studySelect, "sigma")) || 0 : 0,
+    // median of the study's rate / the stated rate (a study may state the fastest of its sources)
+    "spreadFactor": htmlHelpers.getSelectData(studySelect, "id") ? Number(htmlHelpers.getSelectData(studySelect, "factor")) || 1 : 1,
     "spreadSource": htmlHelpers.getSelectData(studySelect, "id") ? htmlHelpers.getSelectData(studySelect, "spread") || "" : ""
   };
 }

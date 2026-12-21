@@ -18,10 +18,16 @@ group("Spread of a study's rate", () => {
     assert.close(coverage(3), 0.9973, "", 0.001);
   });
 
-  test("a stated CV", () => {
-    const s = statedSpread({ cv: 0.3 });
-    assert.close(s.sigma, Math.sqrt(Math.log(1.09)));
-    assert.equal(s.source, "cv");
+  test("a mean and SD: the lognormal with that mean and SD", () => {
+    const s = statedSpread({ rate: 10, mean: 13, sd: 3.9 });
+    assert.close(s.sigma, Math.sqrt(Math.log(1.09)), "CV 0.3");
+    assert.close(s.factor, 13 / Math.sqrt(1.09) / 10, "median / rate");
+    assert.equal(s.source, "mean-sd");
+    // back: mean and SD of the lognormal are the given ones
+    const median = 10 * s.factor;
+    assert.close(median * Math.exp(s.sigma ** 2 / 2), 13);
+    assert.close(median * Math.exp(s.sigma ** 2 / 2) * Math.sqrt(Math.exp(s.sigma ** 2) - 1), 3.9);
+    assert.equal(statedSpread({ rate: 10, mean: 13, sd: 3.9, min: 1, max: 100 }).source, "mean-sd", "used before Min and Max");
   });
 
   test("a range of N measurements", () => {
@@ -90,6 +96,24 @@ group("Intervals", () => {
     assert.close(r.high, 10);
   });
 
+  test("stages of one study move together, also on different rows", () => {
+    const tasks = [{ stages: [
+      { studyId: "X 1", author: "X", year: "2000", mh: 10, sigma: 0.3 },
+      { studyId: "X 2", author: "X", year: "2000", mh: 10, sigma: 0.3 }] }];
+    assert.close(projectIntervals(tasks, 1).sigma, 0.3, "same author and year");
+    tasks[0].stages[1].year = "2001";
+    assert.ok(projectIntervals(tasks, 1).sigma < 0.3, "another study: independent");
+  });
+
+  test("the interval is centred on the study's median, not always its stated rate", () => {
+    const tasks = [{ stages: [{ studyId: "a", mh: 10, sigma: 0.25, spreadFactor: 1.2 }] }];
+    const r = projectIntervals(tasks, 2);
+    assert.close(r.tasks[0].stages[0].median, 12);
+    assert.close(r.tasks[0].stages[0].low, 12 / Math.exp(0.5));
+    assert.close(r.median, 12, "the total too");
+    assert.close(r.mh, 10, "the single value stays the stated one");
+  });
+
   test("project: tasks, stages and the total", () => {
     const tasks = [
       { stages: [{ studyId: "a", mh: 10, sigma: 0.3 }, { studyId: "", mh: 0, sigma: 0 }] },
@@ -118,6 +142,23 @@ group("Spread in the data", () => {
     assert.ok(data.spread.defaultSigma > 0, "default " + data.spread.defaultSigma);
     for (const tech of data.technologyList.filter((t) => t.spread_source === "default"))
       assert.close(tech.sigma, data.spread.defaultSigma);
+  });
+
+  test("Mean and SD: both or neither, and plausible", () => {
+    for (const tech of data.technologyList.filter((t) => t.id !== "manual")) {
+      assert.ok(tech.mean && tech.sd, tech.id + ": every study row has Mean and SD");
+      assert.ok(tech.spread_note, tech.id + ": and a note on how they were found");
+      const cv = Number(tech.sd) / Number(tech.mean);
+      assert.ok(cv > 0.04 && cv < 1.2, tech.id + ": CV " + cv);
+      // the stated rate lies within ±3σ of the study's median
+      const z = Math.abs(Math.log(1 / tech.spread_factor)) / tech.sigma;
+      assert.ok(z < 3, tech.id + ": the rate is " + z.toFixed(1) + "σ from the median");
+    }
+  });
+
+  test("Day (h) is a number of hours or empty", () => {
+    for (const tech of data.technologyList.filter((t) => t.day_hours))
+      assert.ok(Number(tech.day_hours) > 0 && Number(tech.day_hours) <= 24, tech.id + ": " + tech.day_hours);
   });
 
   test("a stated range contains the rate", () => {

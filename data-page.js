@@ -115,7 +115,7 @@ function renderIssues() {
 // how the spread of the studies that give none is estimated
 function renderSpreadSummary() {
   const { defaultSigma, statedCount } = data.spread;
-  document.getElementById("spread-summary").innerHTML = "<b>Spread:</b> " + statedCount + " rows give the spread of their rate (Min/Max or CV). "
+  document.getElementById("spread-summary").innerHTML = "<b>Spread:</b> " + statedCount + " rows give the spread of their rate (Mean and SD, or Min/Max). "
     + "The others get the median of those, σ = " + formatPrecise(defaultSigma) + " (rate ÷ or × " + formatPrecise(Math.exp(defaultSigma))
     + " for 1σ). The calculator's ranges come only from the chosen study's spread; see <a href=\"help.html#uncertainty\">Help</a>.";
 }
@@ -147,8 +147,10 @@ function renderTechnologies() {
     { title: "Min", value: (t) => t.min },
     { title: "Max", value: (t) => t.max },
     { title: "N", value: (t) => t.n },
-    { title: "CV (%)", value: (t) => t.cv },
-    { title: "Spread (1σ)", value: (t) => t.sigma ? "×/÷ " + formatPrecise(Math.exp(t.sigma)) + ": " + spreadSourceText(t.spread_source, t) : spreadSourceText(t.spread_source, t) },
+    { title: "Mean", value: (t) => t.mean },
+    { title: "SD", value: (t) => t.sd },
+    { title: "Spread note", value: (t) => t.spread_note },
+    { title: "Spread (1σ)", value: (t) => t.sigma ? "×/÷ " + formatPrecise(Math.exp(t.sigma)) + ": " + spreadSourceText(t.spread_source, { ...t, spread_note: "" }) : spreadSourceText(t.spread_source, t) },
     { title: "Formula", value: (t) => t.formula ? t.formula + " (" + t.input1_name + ")" : "" },
     { title: "id", value: (t) => t.id }
   ], rows));
@@ -191,7 +193,7 @@ function renderMaterials() {
 
 const farFactor = 3; // marked when more than 3× (or less than a third of) the median: for attention only
 // the working day a rate was converted with, in words
-const dayText = (day) => day === "h" ? "given in hours" : day ? day + " h" : "not recorded";
+const dayText = (day) => day ? day + " h" : "given in hours";
 const isManual = (tech) => tech.id === "manual" || tech._line === "built-in"; // "Set manually" is not a study
 // extra inputs are matched by name, ignoring case ("Distance" = "distance")
 const inputKey = (name) => String(name || "").trim().toLowerCase();
@@ -369,11 +371,13 @@ function renderColumns() {
     ["Param1", "some formulas", "Extra number used by the formula.", "0.5"],
     ["Locality", "", "Where the study's data comes from.", "Greece"],
     ["Tech note", "", "Note shown in the study list and tooltip.", "Complete process; low est."],
-    ["Day (h)", "", "Length of the working day the rate was converted with, when the study gives man-days (e.g. 0.1 md/m3 with a 10-h day = 1 mh/m3). <i>h</i> = the study gives hours, nothing converted. Empty = not recorded. Rates converted with different day lengths are not directly comparable.", "10"],
+    ["Day (h)", "", "Length of the working day the rate was converted with, when the study gives man-days (e.g. 0.1 md/m3 with a 10-h day = 1 mh/m3). A number only. Empty = the study gives hours, nothing converted. Rates converted with different day lengths are not directly comparable.", "10"],
     ["Min", "", "The lowest rate the study gives (h per unit, like mh/unit), if it gives a range: measurements, or a low and a high estimate. mh/unit may then be empty; the middle of the range (geometric mean) is used.", "0.18"],
     ["Max", "", "The highest rate the study gives, with Min.", "0.99"],
-    ["N", "", "How many measurements Min and Max come from, if known. Without it, Min and Max are taken as ±2σ (95 %); with it, the expected range of N measurements is used.", "16"],
-    ["CV (%)", "", "The spread the study states: coefficient of variation, standard deviation / mean, in %. Used before Min and Max. A study with no spread gets the median spread of those with one (see the <i>Spread (1σ)</i> column).", "25"]
+    ["N", "", "Sample size: how many measurements (or studies, for a review) Min and Max come from, if known. Without it, Min and Max are taken as ±2σ (95 %); with it, the expected range of N measurements is used. Only used when Mean and SD are empty.", "16"],
+    ["Mean", "", "Mean of the rate (h per unit, like mh/unit): from the study's measurements where it lists them, otherwise estimated from how the study got its rate (see <i>Spread note</i>). Can differ from mh/unit: a study that takes the fastest of its sources states a rate below its mean.", "0.441"],
+    ["SD", "", "Standard deviation of the rate (h per unit), between individual measurements, workers, crews or conditions, not the error of the mean. SD / Mean is the coefficient of variation (CV). With Mean it gives the lognormal behind the calculator's ranges. A study with no spread gets the median spread of those with one (see the <i>Spread (1σ)</i> column).", "0.226"],
+    ["Spread note", "", "How Mean and SD were found: the study's own data, its low and high estimates, or an estimate from its method (e.g. one timed trial: CV about 0.3).", "mean and SD of the 16 trials"]
   ];
   document.getElementById("columns-table").appendChild(buildTable([
     { title: "Column", value: (c) => c[0] },

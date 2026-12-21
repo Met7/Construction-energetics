@@ -61,7 +61,7 @@ The tests check:
   and must match, and each project total must match `tests/sample-totals.json`;
 - `window.calculator` (see `llms.txt`): the example from `llms.txt`, error reporting, and every sample project
   giving the same total through it;
-- the intervals (`uncertainty.js`): the spread from a stated CV, a range of N measurements or low/high
+- the intervals (`uncertainty.js`): the spread from a mean and SD, a range of N measurements or low/high
   estimates, combining stages, and that every study in the data has a valid spread.
 
 When a data correction is meant to change the sample totals, check the new totals, then store them with

@@ -24,7 +24,14 @@ If the sheet has an `In SW` column, only rows with `1` are used.
 - `Material cat` + `Material` must exist in `materials.csv` (or be `Any`), otherwise the row is never offered.
 - `Unit` is `t`, `m3`, `m2` or `unit`, optionally followed by `*m` for rates per meter (e.g. `t*m`).
 - Conversions: `0.37 t/m3` means "when the task is in t, multiply the rate (per m3) by 0.37".
-- Day (h): the working day you converted man-days with (e.g. `8`), `h` if the study gives hours, or empty if unknown.
-- Min, Max, N, CV (%): the spread of the rate, if the study gives it. Min and Max in the same unit as mh/unit
-  (convert a range of m3 per day like the rate itself); N = how many measurements they come from, if known;
-  CV (%) = standard deviation / mean, if the study states it. Leave them empty otherwise.
+- Day (h): the working day you converted man-days with, a number (e.g. `8`). Leave it empty if the study gives
+  hours, so nothing was converted.
+- Min, Max, N: the lowest and highest rate the study reports, in the same unit as mh/unit (convert a range of
+  m3 per day like the rate itself), and N = how many measurements (the sample size) they come from, if known.
+- Mean, SD, Spread note: the mean and standard deviation of the rate, in the same unit as mh/unit, and how they
+  were found. The SD is the spread of individual measurements, workers, crews or conditions (not the standard
+  error of the mean). Take them from the study's data if it lists its measurements; otherwise estimate them from
+  how the study got its rate: one timed trial (CV = SD / mean about 0.3, as between workers in the studies that
+  repeat trials), a handbook constant (about 0.25), informants or an assumption (0.4-0.5), the study's own low and
+  high value. The mean need not equal the stated rate: a study that takes the fastest of its sources states a
+  rate below its mean. Mean and SD decide the calculator's intervals; Min/Max/N are used only without them.

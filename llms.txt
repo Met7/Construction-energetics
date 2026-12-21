@@ -41,8 +41,8 @@ so the numbers are the same as for a person using the page.
     })
         // → { total, unit: "man-hours", interval: { sigma, k, coverage },
         //     tasks: [{ name, ..., mh, interval, stages: [{ stage, studyId, study, rate, rateUnit,
-        //      conversionFactor, extraInputs, mh, author, year, pages, citation, sigma, spreadSource,
-        //      interval: { sigma } }] }], problems: [...] }
+        //      conversionFactor, extraInputs, mh, author, year, pages, citation, sigma, spreadFactor,
+        //      spreadSource, interval: { sigma, median } }] }], problems: [...] }
     await calculator.calculate(project, { interval: 2 })  // also low/high of ±2σ (95 %) in every interval
     calculator.results({ interval: 1 })                   // the same for whatever the page shows now
 
@@ -51,10 +51,13 @@ Approach and tool are taken from the study when left out. The project is shown o
 was there (projects saved in the browser are not touched), so a person can look at it and check it.
 
 `interval` is how much the result may vary because the chosen study's own rate varies (studies are never
-mixed). `sigma` is the standard deviation of ln(MH): with `interval: k` (1, 2 or 3) you also get `low` and
-`high` = MH ÷ e^(kσ) and × e^(kσ) per stage, and combined per task and in total (stages with the same study
-move together, different studies independently). `spreadSource` says where a study's spread comes from; most
-studies give none and get the median of those that do. Without the option, the project's own setting
+mixed). It comes from the mean and standard deviation of the study's rate (data columns Mean, SD and Spread
+note), read as a lognormal: `sigma` is the standard deviation of ln(MH) and `median` its centre, which is not
+always the stated MH (a study that takes the fastest of its sources states a rate below its typical one). With
+`interval: k` (1, 2 or 3) you also get `low` and `high` = median ÷ e^(kσ) and × e^(kσ) per stage, and combined
+per task and in total (stages from the same study, author and year, move together; different studies vary
+independently). `spreadSource` says where a study's spread comes from. calculator.studies() gives each row's
+`mean`, `sd` and `sigma`. Without the option, the project's own setting
 (`interval` in the project data, 0 = none) is used. Report the range with the total when it matters.
 
 Always read `problems`. It lists unknown materials, units, stages or study ids, studies that do not fit the

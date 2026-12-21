@@ -59,16 +59,19 @@ group("window.calculator (for scripts and AI agents)", () => {
     assert.equal(plain.interval.low, undefined);
     const sigma = plain.tasks[0].stages[0].sigma;
     assert.ok(sigma > 0, "the study has a spread");
+    const median = 100 * plain.tasks[0].stages[0].spreadFactor; // the study states its fastest source: median above 100
+    assert.ok(median > 100, "median " + median);
+    assert.close(plain.tasks[0].stages[0].interval.median, median);
     const result = await calc.calculate({ data: { interval: 2, jobs: tasks } });
     const stage = result.tasks[0].stages[0];
-    assert.close(stage.interval.low, 100 / Math.exp(2 * sigma), "±2σ around 100 MH");
-    assert.close(stage.interval.high, 100 * Math.exp(2 * sigma));
+    assert.close(stage.interval.low, median / Math.exp(2 * sigma), "±2σ around the median");
+    assert.close(stage.interval.high, median * Math.exp(2 * sigma));
     assert.close(result.interval.high, stage.interval.high, "one stage: the total's interval is the stage's");
     assert.equal(frame.contentDocument.getElementById("interval-select").value, "2", "the project's setting is shown");
     await sleep(250); // the page redraws the ranges once changes stop
     assert.ok(frame.contentDocument.getElementById("total-interval-label").textContent.includes("95"), "and the total's range");
     const one = await calc.calculate(tasks, { interval: 1 });
-    assert.close(one.interval.high, 100 * Math.exp(sigma), "the option overrides the project");
+    assert.close(one.interval.high, median * Math.exp(sigma), "the option overrides the project");
   });
 
   test("an extra input counts without a conversion factor", async () => {
@@ -82,7 +85,7 @@ group("window.calculator (for scripts and AI agents)", () => {
     const first = await calc.calculate([{ name: "T", materialCategory: "Stone", material: "Limestone", unit: "t", amount: 1234.5,
       stages: [{ stage: "Extraction", study: "DeLaine 1997 1200" }] }]);
     assert.deepEqual(first.problems, []);
-    assert.close(first.total, 1234.5 / 2.3 * 10, "1234.5 t / 2.3 t/m3 × 10 h/m3", 1e-12);
+    assert.close(first.total, 1234.5 / 2.3 * 20, "1234.5 t / 2.3 t/m3 × 20 h/m3", 1e-12);
     const saved = JSON.parse(frame.contentWindow.localStorage.getItem("draft")); // what the page saved
     const again = await calc.calculate(saved.data ? saved : { jobs: saved.jobs });
     assert.equal(again.total, first.total, "total after reopening");

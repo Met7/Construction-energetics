@@ -379,7 +379,7 @@ function exportTable() {
         job.name, job.materialCategory, job.material, number(job.amount), job.unit,
         stage.stage, stage.approach, stage.tool, stage.studyId, stage.study, number(stage.rate), stage.rateUnit,
         number(stage.conversionFactor), stage.formula, stage.extraInputs, number(stage.mh, 2),
-        stage.author, stage.year, stage.pages, stage.citation, stage.dayHours,
+        stage.author, stage.year, stage.pages, stage.citation, stage.dayHours || (stage.studyId ? "hours given" : ""),
         stage.studyId ? number(stage.sigma, 4) : "", stage.spreadSource,
         ...rangeColumns(r)
       ]);
