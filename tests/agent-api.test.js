@@ -102,6 +102,20 @@ group("window.calculator (for scripts and AI agents)", () => {
       assert.ok(text.includes(expected), "problems mention " + expected + "; got:\n" + text);
   });
 
+  test("projects saved before a study was renumbered or relabelled still find it", async () => {
+    const result = await calc.calculate({ name: "Old save", data: { jobs: [
+      { "name": "Dirt", "material-category": "Earth", "material": "Dirt", "unit": "m3", "amount": "10", "sortIndex": 0,
+        "stages": [{ "stage": "Transportation", "approach": "Carrying", "tool": "Basket", "study": "Lancaster 2017 1700", "custom-inputs": [], "conversion factor": "1" }] },
+      { "name": "Rocks", "material-category": "Stone", "material": "Limestone", "unit": "t", "amount": "10", "sortIndex": 1,
+        "stages": [{ "stage": "Transportation", "approach": "Carrying", "tool": "Tumpline", "study": "Erasmus 1965 1400", "custom-inputs": ["100"], "conversion factor": "1" }] }
+    ] } });
+    assert.deepEqual(result.problems, []);
+    assert.equal(result.tasks[0].stages[0].studyId, "Lancaster 2017 2400", "the old carrying id 1700 is now 2400");
+    assert.close(result.tasks[0].stages[0].mh, 16.3, "10 m3 × 1.63 h/m3");
+    assert.equal(result.tasks[1].stages[0].studyId, "Erasmus 1965 1400", "found although its tool label changed");
+    assert.ok(result.tasks[1].stages[0].mh > 0);
+  });
+
   for (const sample of samples)
     test("sample via calculate(): " + sample.file, async () => {
       const project = await (await fetch("Sample projects/" + encodeURIComponent(sample.file))).json();

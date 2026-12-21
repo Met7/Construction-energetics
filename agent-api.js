@@ -5,7 +5,7 @@
 import { loadFile } from "./data-handler.js";
 import { isEmptyOption } from "./helpers/html-helpers.js";
 import { getMaterialsData, getSupportedUnits } from "./helpers/materials-helpers.js";
-import { getApplicableTechnologies, findTechnologyById } from "./stage-generator.js";
+import { getApplicableTechnologies, findTechnologyById, resolveSavedStudy } from "./stage-generator.js";
 import { projectIntervals, intervalChoices, coverage, spreadSourceText } from "./uncertainty.js";
 
 const stageTemplates = await loadFile("stages");
@@ -129,7 +129,7 @@ function installAgentApi(page) {
       task.stages.forEach((stage, j) => {
         if (wanted && wanted[j] && wanted[j].study && !findTechnologyById(wanted[j].study))
           return; // already reported as an unknown id
-        if (wanted && wanted[j] && wanted[j].study && wanted[j].study !== stage.studyId)
+        if (wanted && wanted[j] && wanted[j].study && resolveSavedStudy(wanted[j]).study !== stage.studyId) // an old saved id may have been renumbered
           problems.push(where + ", " + stage.stage + ": study \"" + wanted[j].study + "\" is not offered for this material, approach and tool, so the stage counts 0 MH; see calculator.studies()");
         else if (!stage.studyId)
           problems.push(where + ", " + stage.stage + ": no study chosen, counts 0 MH");

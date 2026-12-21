@@ -4,7 +4,7 @@ import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { installAgentApi } from "./agent-api.js";
 import { projectIntervals, intervalChoices } from "./uncertainty.js";
 import { recalculateJob, createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
-import { findTechnologyById, showStageInterval, formatCoverage } from "./stage-generator.js";
+import { findTechnologyById, resolveSavedStudy, showStageInterval, formatCoverage } from "./stage-generator.js";
 import { getData } from "./helpers/data-loader.js";
 import { getDataOverride, clearDataOverride, getActiveOverrides } from "./data-handler.js";
 import { toCsv, downloadText } from "./helpers/csv.js";
@@ -175,7 +175,7 @@ function reportDataChanges(projectData, projectName) {
       if (!shown || !saved.study || saved.study == -1)
         return;
       const where = "<b>" + escapeHtml(savedJob.name || "Task " + (j + 1)) + "</b> / " + escapeHtml(saved.stage);
-      if (shown.studyId !== saved.study)
+      if (shown.studyId !== resolveSavedStudy(saved).study) // the id it has now, if it was renumbered
         missing.push(where + ": " + escapeHtml(saved.study));
       else if (saved.rate !== undefined && saved.rate !== "" && shown.rate !== ""
                && Math.abs(Number(saved.rate) - Number(shown.rate)) > 1e-12 * Math.max(1, Math.abs(Number(shown.rate))))
@@ -199,6 +199,8 @@ function loadProjectData(projectData) {
   jobsContainer.classList.add("loading");
   setTimeout(() => jobsContainer.classList.remove("loading"), 50);
   clearAllJobs(jobsContainer);
+  // notices about the project shown before (data changes, imports) no longer apply
+  document.querySelectorAll("#notice-area .notice:not(.backup-reminder)").forEach((notice) => notice.remove());
   jobId = 1;
   setIntervalSetting(projectData.interval || 0);
   // reverse sort, prepending will put it back in order (on a copy, the stored data stays as it is)

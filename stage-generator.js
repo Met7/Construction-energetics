@@ -231,6 +231,25 @@ function findTechnologyById(id) {
   return null;
 }
 
+// Studies whose id changed, by stage: "stage|old id" -> new id. Saved projects still name the old id.
+const renamedStudies = {
+  "Transportation|Lancaster 2017 1700": "Lancaster 2017 2400" // two rows shared the id; the carrying one was renumbered (Dec 2026)
+};
+
+// The study a saved stage means, with the approach and tool it has now: follows a renamed id, and a study
+// whose approach or tool label was corrected since the project was saved (e.g. Erasmus 1965 1000-1400).
+function resolveSavedStudy(saveData) {
+  const stage = saveData["stage"], saved = saveData["study"];
+  const result = { "approach": saveData["approach"], "tool": saveData["tool"], "study": saved };
+  if (!saved || saved == -1 || !technologyData || !technologyData[stage])
+    return result;
+  const id = renamedStudies[stage + "|" + saved] || saved;
+  const tech = [...technologyData[stage], ...(technologyData[worksForAllText] || [])].find((t) => t.id == id);
+  if (!tech)
+    return result;
+  return { "approach": tech.approach, "tool": tech.tool, "study": id };
+}
+
 // --------------------------------------
 // ------------------------- CREATE STAGE
 
@@ -856,19 +875,20 @@ function loadStage(stageElement, saveData/*, stageData*/) {
   //clearStage(stageElement);
   
   // Only do the next if the previous is not empty
-  if (!htmlHelpers.isEmptyOption(saveData["approach"])) {
+  const resolved = resolveSavedStudy(saveData);
+  if (!htmlHelpers.isEmptyOption(resolved["approach"])) {
     let select = stageElement.querySelector(".approach-select");
-    htmlHelpers.setSelectedByText(select, saveData["approach"]);
+    htmlHelpers.setSelectedByText(select, resolved["approach"]);
     select.dispatchEvent(new Event('change'));
     
-    if (!htmlHelpers.isEmptyOption(saveData["tool"])) {
+    if (!htmlHelpers.isEmptyOption(resolved["tool"])) {
       select = stageElement.querySelector(".tool-select");
-      htmlHelpers.setSelectedByText(select, saveData["tool"]);
+      htmlHelpers.setSelectedByText(select, resolved["tool"]);
       select.dispatchEvent(new Event('change'));
       
-      if (!htmlHelpers.isEmptyOption(saveData["study"])) {
+      if (!htmlHelpers.isEmptyOption(resolved["study"])) {
         select = stageElement.querySelector(".study-select");
-        htmlHelpers.setSelectedByData(select, "id", saveData["study"]);
+        htmlHelpers.setSelectedByData(select, "id", resolved["study"]);
         select.dispatchEvent(new Event('change'));
         
         setExtraParameters(stageElement, saveData["custom-inputs"]);
@@ -934,6 +954,7 @@ function getJobAmount(element) {
 }
 
 export {
+  resolveSavedStudy,
   showStageInterval,
   formatCoverage,
   getApplicableTechnologies,
