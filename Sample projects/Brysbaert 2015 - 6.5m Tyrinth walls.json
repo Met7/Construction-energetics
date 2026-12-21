@@ -1,6 +1,8 @@
 {
   "name": "Brysbaert 2015 - 6.5m Tyrinth walls",
   "data": {
+    "format": 1,
+    "dataVersion": 2,
     "jobs": [
       {
         "name": "Ramp - supervision",

@@ -1,6 +1,8 @@
 {
   "name": "Kamarina -> Erasmus",
   "data": {
+    "format": 1,
+    "dataVersion": 2,
     "jobs": [
       {
         "name": "Digg foundations",

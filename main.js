@@ -4,7 +4,8 @@ import { animateReorder, enableDragReorder } from "./helpers/reorder.js";
 import { installAgentApi } from "./agent-api.js";
 import { projectIntervals, intervalChoices } from "./uncertainty.js";
 import { recalculateJob, createJob, describeJob, saveJob, loadJob, setJobEnergyChangeFunction, setSortFunctions } from "./job-generator.js";
-import { findTechnologyById, resolveSavedStudy, showStageInterval, formatCoverage } from "./stage-generator.js";
+import { findTechnologyById, showStageInterval, formatCoverage } from "./stage-generator.js";
+import { projectFormat, dataVersion, migrateProjectData, migrateProject, studyChangeNote } from "./project-versions.js";
 import { getData } from "./helpers/data-loader.js";
 import { getDataOverride, clearDataOverride, getActiveOverrides } from "./data-handler.js";
 import { toCsv, downloadText } from "./helpers/csv.js";
@@ -126,6 +127,9 @@ function saveToStorage(changed = true) {
 // Current content of the page as project data ({ jobs: [...] }).
 function collectProjectData() {
   let projectSave = {};
+  // which file layout and data version it was saved with (project-versions.js)
+  projectSave["format"] = projectFormat;
+  projectSave["dataVersion"] = dataVersion;
   projectSave["interval"] = getIntervalSetting(); // what the totals show: 0 = single value, k = ±k sigma
   projectSave["jobs"] = [];
   const jobElements = getJobElements(document.querySelector("#jobs-container"));
@@ -162,7 +166,9 @@ function saveProject(index = -1, name = "") {
 
 // After a project was put on the page: stages whose study is no longer in the data (or no longer fits
 // the material), and studies whose rate was corrected since the project was saved. Shown as a notice.
-function reportDataChanges(projectData, projectName) {
+function reportDataChanges(savedData, projectName) {
+  // compared with the project brought to the current data version (renumbered ids followed)
+  const { data: projectData, newer } = migrateProjectData(savedData);
   const savedJobs = sortedJobs(projectData.jobs);
   const pageJobs = Array.from(getJobElements(document.querySelector("#jobs-container"))).map(describeJob);
   const missing = [], changed = [];
@@ -175,16 +181,17 @@ function reportDataChanges(projectData, projectName) {
       if (!shown || !saved.study || saved.study == -1)
         return;
       const where = "<b>" + escapeHtml(savedJob.name || "Task " + (j + 1)) + "</b> / " + escapeHtml(saved.stage);
-      if (shown.studyId !== resolveSavedStudy(saved).study) // the id it has now, if it was renumbered
-        missing.push(where + ": " + escapeHtml(saved.study));
+      if (shown.studyId !== saved.study)
+        missing.push(where + ": " + escapeHtml(saved.study) + (studyChangeNote(saved.stage, saved.study) ? " (" + escapeHtml(studyChangeNote(saved.stage, saved.study)) + ")" : ""));
       else if (saved.rate !== undefined && saved.rate !== "" && shown.rate !== ""
                && Math.abs(Number(saved.rate) - Number(shown.rate)) > 1e-12 * Math.max(1, Math.abs(Number(shown.rate))))
         changed.push(where + ": " + escapeHtml(saved.study) + ", " + escapeHtml(String(Number(saved.rate))) + " → " + escapeHtml(String(Number(shown.rate))) + " h/" + escapeHtml(shown.rateUnit));
     });
   });
-  if (!missing.length && !changed.length)
+  if (!missing.length && !changed.length && !newer)
     return;
-  let html = "<b>" + escapeHtml(projectName || "The project") + "</b>: the data has changed since it was saved.";
+  let html = "<b>" + escapeHtml(projectName || "The project") + "</b>: "
+    + (newer ? "it was saved with a newer version of the data than this page has (reload the page to get the latest)." : "the data has changed since it was saved.");
   if (missing.length)
     html += "<br />These studies are no longer in the data or no longer fit the material, so the stages are empty (choose another study):<br />" + missing.join("<br />");
   if (changed.length)
@@ -202,6 +209,7 @@ function loadProjectData(projectData) {
   // notices about the project shown before (data changes, imports) no longer apply
   document.querySelectorAll("#notice-area .notice:not(.backup-reminder)").forEach((notice) => notice.remove());
   jobId = 1;
+  projectData = migrateProjectData(projectData).data; // renumbered studies, corrected labels
   setIntervalSetting(projectData.interval || 0);
   // reverse sort, prepending will put it back in order (on a copy, the stored data stays as it is)
   const jobs = [...projectData.jobs];
@@ -522,10 +530,13 @@ function checkProjectFile(project) {
     for (const stage of job.stages) {
       if (typeof stage !== "object" || stage === null || !stage.stage)
         errors.push("Task " + (i + 1) + " has a damaged stage.");
-      else if (stage.study && stage.study != -1 && !findTechnologyById(stage.study))
-        missingStudies.push(stage.study);
     }
   });
+  if (!errors.length) // studies by the ids they have now (renumbered ones followed)
+    for (const job of migrateProjectData(project.data).data.jobs)
+      for (const stage of job.stages)
+        if (stage.study && stage.study != -1 && !findTechnologyById(stage.study))
+          missingStudies.push(stage.study);
   return { errors, missingStudies: [...new Set(missingStudies)] };
 }
 
@@ -540,6 +551,7 @@ function importBackup(backup, fileName) {
       damaged.push((project && project.name) || "(no name)");
       continue;
     }
+    migrateProject(project); // to the current data version, as the projects in the list are
     // same content (whether panels are open does not count)
     const content = (p) => JSON.stringify(sortedJobs(p.data.jobs).map(withoutCollapsed));
     if (projects.some((p) => p.name == project.name && content(p) == content(project))) {
@@ -596,6 +608,7 @@ function uploadProject(uploadProjectInput) {
       showNotice("<b>" + escapeHtml(file.name) + "</b> was not imported:<br />" + errors.map(escapeHtml).join("<br />"), "error");
       return;
     }
+    migrateProject(uploadedProject); // to the current data version
     if (!uploadedProject.name)
       uploadedProject.name = file.name.replace(/\.json$/i, "");
     // keep names unique, so it is clear which one is which
@@ -885,6 +898,9 @@ function main() {
   else {
     projects = [];
   }
+  // projects saved with an older version of the data: follow renumbered studies (project-versions.js)
+  if (projects.map(migrateProject).some(Boolean))
+    saveToStorage(false);
   // projects saved before backups existed: start counting the week from now
   if (projects.length && !localStorage.getItem(lastBackupKey) && !localStorage.getItem(changedSinceBackupKey))
     localStorage.setItem(changedSinceBackupKey, new Date().toISOString());

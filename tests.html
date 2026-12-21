@@ -66,11 +66,13 @@
       await import("./tests/samples.test.js");
       await import("./tests/agent-api.test.js");
       await import("./tests/uncertainty.test.js");
+      await import("./tests/versions.test.js");
 
       const { passed, failed } = await run(show);
       summary.textContent = failed ? `${failed} failed, ${passed} passed` : `All ${passed} tests passed`;
       summary.className = failed ? "fail" : "pass";
       lines.push("", "SAMPLE_TOTALS " + JSON.stringify(window.measuredSampleTotals || {}));
+      lines.push("PUBLISHED_STUDIES " + JSON.stringify(window.publishedStudies || {}));
       lines.push("RESULT: " + (failed ? "FAIL" : "PASS") + ` (${passed} passed, ${failed} failed)`);
     } catch (e) {
       summary.textContent = "The tests could not run: " + e;

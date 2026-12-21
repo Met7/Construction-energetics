@@ -231,19 +231,15 @@ function findTechnologyById(id) {
   return null;
 }
 
-// Studies whose id changed, by stage: "stage|old id" -> new id. Saved projects still name the old id.
-const renamedStudies = {
-  "Transportation|Lancaster 2017 1700": "Lancaster 2017 2400" // two rows shared the id; the carrying one was renumbered (Dec 2026)
-};
-
-// The study a saved stage means, with the approach and tool it has now: follows a renamed id, and a study
-// whose approach or tool label was corrected since the project was saved (e.g. Erasmus 1965 1000-1400).
+// The study a saved stage names, with the approach and tool it has now: a study whose approach or tool label
+// was corrected since the project was saved (e.g. Erasmus 1965 1000-1400) is still found.
+// Renumbered ids are followed by project-versions.js (data/migrations.json) before a project is loaded.
 function resolveSavedStudy(saveData) {
   const stage = saveData["stage"], saved = saveData["study"];
   const result = { "approach": saveData["approach"], "tool": saveData["tool"], "study": saved };
   if (!saved || saved == -1 || !technologyData || !technologyData[stage])
     return result;
-  const id = renamedStudies[stage + "|" + saved] || saved;
+  const id = saved;
   const tech = [...technologyData[stage], ...(technologyData[worksForAllText] || [])].find((t) => t.id == id);
   if (!tech)
     return result;

@@ -5,7 +5,8 @@
 import { loadFile } from "./data-handler.js";
 import { isEmptyOption } from "./helpers/html-helpers.js";
 import { getMaterialsData, getSupportedUnits } from "./helpers/materials-helpers.js";
-import { getApplicableTechnologies, findTechnologyById, resolveSavedStudy } from "./stage-generator.js";
+import { getApplicableTechnologies, findTechnologyById } from "./stage-generator.js";
+import { projectFormat, dataVersion, migrateProjectData } from "./project-versions.js";
 import { projectIntervals, intervalChoices, coverage, spreadSourceText } from "./uncertainty.js";
 
 const stageTemplates = await loadFile("stages");
@@ -58,6 +59,10 @@ function normalizeProject(project) {
     jobs = project.jobs;
   } else
     throw new Error("calculator.calculate: expected { name, data: { jobs: [...] } }, { jobs: [...] } or a list of tasks");
+  // a project saved with an older version of the data: follow renumbered studies (without one: current ids)
+  const savedVersion = (project && project.data && project.data.dataVersion) ?? (project && project.dataVersion);
+  if (savedVersion !== undefined && jobs.every((job) => job && Array.isArray(job.stages)))
+    jobs = migrateProjectData({ jobs, dataVersion: savedVersion }).data.jobs;
 
   const order = stageNames();
   const materials = getMaterialsData();
@@ -108,7 +113,7 @@ function normalizeProject(project) {
   });
   // what the project shows: ±k sigma, 0 = the single value
   const interval = Number((project && project.data && project.data.interval) ?? (project && project.interval) ?? 0) || 0;
-  return { name, data: { interval, jobs: outJobs }, problems };
+  return { name, data: { format: projectFormat, dataVersion, interval, jobs: outJobs }, problems };
 }
 
 // page: { loadProject(data, name), describeTasks() } from main.js
@@ -129,7 +134,7 @@ function installAgentApi(page) {
       task.stages.forEach((stage, j) => {
         if (wanted && wanted[j] && wanted[j].study && !findTechnologyById(wanted[j].study))
           return; // already reported as an unknown id
-        if (wanted && wanted[j] && wanted[j].study && resolveSavedStudy(wanted[j]).study !== stage.studyId) // an old saved id may have been renumbered
+        if (wanted && wanted[j] && wanted[j].study && wanted[j].study !== stage.studyId)
           problems.push(where + ", " + stage.stage + ": study \"" + wanted[j].study + "\" is not offered for this material, approach and tool, so the stage counts 0 MH; see calculator.studies()");
         else if (!stage.studyId)
           problems.push(where + ", " + stage.stage + ": no study chosen, counts 0 MH");

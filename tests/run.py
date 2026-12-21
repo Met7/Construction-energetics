@@ -3,6 +3,8 @@
     python tests/run.py                  run the tests
     python tests/run.py --update-totals  also store the sample project totals in tests/sample-totals.json
                                          (after a data correction that is meant to change them)
+    python tests/run.py --update-studies also record new studies in tests/published-studies.json, and the
+                                         changes that data/migrations.json covers (see CONTRIBUTING.md)
 
 The tests can also be run by hand: start a server in the project folder (python -m http.server)
 and open http://localhost:8000/tests.html in a browser.
@@ -26,6 +28,7 @@ import threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOTALS_FILE = os.path.join(ROOT, "tests", "sample-totals.json")
+STUDIES_FILE = os.path.join(ROOT, "tests", "published-studies.json")
 
 BROWSERS = [
     os.environ.get("CHROME", ""),
@@ -62,6 +65,7 @@ def main():
     # test names may contain characters a Windows console cannot show otherwise
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     update_totals = "--update-totals" in sys.argv[1:]
+    update_studies = "--update-studies" in sys.argv[1:]
     browser = find_browser()
     if not browser:
         print("Chrome or Edge not found. Set the CHROME environment variable to its path.")
@@ -93,7 +97,16 @@ def main():
         return 2
 
     totals_line = re.search(r"^SAMPLE_TOTALS (.*)$", report, re.M)
-    print(re.sub(r"^SAMPLE_TOTALS .*\n?", "", report, flags=re.M).strip())
+    studies_line = re.search(r"^PUBLISHED_STUDIES (.*)$", report, re.M)
+    print(re.sub(r"^(SAMPLE_TOTALS|PUBLISHED_STUDIES) .*\n?", "", report, flags=re.M).strip())
+
+    if update_studies and studies_line:
+        studies = json.loads(studies_line.group(1))
+        if studies:
+            with open(STUDIES_FILE, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(dict(sorted(studies.items())), f, indent=2, ensure_ascii=False)
+                f.write("\n")
+            print(f"\nRecorded {len(studies)} studies in tests/published-studies.json.")
 
     if update_totals and totals_line:
         totals = json.loads(totals_line.group(1))

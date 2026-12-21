@@ -103,7 +103,7 @@ group("window.calculator (for scripts and AI agents)", () => {
   });
 
   test("projects saved before a study was renumbered or relabelled still find it", async () => {
-    const result = await calc.calculate({ name: "Old save", data: { jobs: [
+    const result = await calc.calculate({ name: "Old save", data: { dataVersion: 0, jobs: [
       { "name": "Dirt", "material-category": "Earth", "material": "Dirt", "unit": "m3", "amount": "10", "sortIndex": 0,
         "stages": [{ "stage": "Transportation", "approach": "Carrying", "tool": "Basket", "study": "Lancaster 2017 1700", "custom-inputs": [], "conversion factor": "1" }] },
       { "name": "Rocks", "material-category": "Stone", "material": "Limestone", "unit": "t", "amount": "10", "sortIndex": 1,

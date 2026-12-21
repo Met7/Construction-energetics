@@ -28,6 +28,7 @@ The data is three CSV tables in `data/`, editable in Excel, LibreOffice or Googl
 | `data/technologies.csv` | work rates, one row per rate (same columns as the "SW data" sheet) |
 | `data/studies.csv` | full citation for each Author + Year |
 | `data/materials.csv` | materials and their density (t per m³) |
+| `data/migrations.json` | data versions: what became of renumbered or removed studies, for older saved projects |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), or the *Data & sources* page, which explains every column,
 lists problems with line numbers, and lets you test an edited file in your browser before publishing it.
@@ -74,6 +75,7 @@ When a data correction is meant to change the sample totals, check the new total
 | `index.html`, `main.js` | page, project list, saving/loading, autosave, table export |
 | `agent-api.js`, `llms.txt` | `window.calculator` for scripts and AI agents, and its instructions |
 | `helpers/reorder.js` | moving tasks and stages (arrows, drag and drop, animation) |
+| `project-versions.js` | brings projects saved with older data to the current version (`data/migrations.json`) |
 | `uncertainty.js` | the spread of each chosen study's rate and the ±kσ intervals of stages, tasks and the total |
 | `job-generator.js` | a task: material, unit, amount, its stages |
 | `stage-generator.js` | a stage: approach → tool → study, unit conversion, the MH calculation |

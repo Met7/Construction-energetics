@@ -47,6 +47,8 @@ so the numbers are the same as for a person using the page.
     calculator.results({ interval: 1 })                   // the same for whatever the page shows now
 
 `calculate` also accepts an exported project file ({ name, data: { jobs } }) or just a list of tasks.
+Study ids are those of the current data. An exported file records the data version it was saved with
+("dataVersion"); with one, studies that were renumbered since are followed (data/migrations.json).
 Approach and tool are taken from the study when left out. The project is shown on the page, replacing what
 was there (projects saved in the browser are not touched), so a person can look at it and check it.
 

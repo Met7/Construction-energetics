@@ -1,0 +1,25 @@
+{
+  "about": "Versions of the data, for projects saved with an older one. Add a version when a study's id is renumbered, or it moves to another stage, material category or material, or it is removed: a saved project names the study by its id and stage. 'to' is the id it has now (the same id if only its material changed; null if there is no replacement); 'note' is shown to the user when such a stage comes up empty. Rate corrections need no entry: a saved project remembers the rate and reports the change. See CONTRIBUTING.md.",
+  "versions": [
+    {
+      "version": 1,
+      "date": "2026-12-17",
+      "note": "Data review against the sources: duplicate ids renumbered",
+      "studies": [
+        { "stage": "Transportation", "id": "Lancaster 2017 1700", "to": "Lancaster 2017 2400",
+          "note": "two rows shared the id 1700; the carrying row is now 2400" }
+      ]
+    },
+    {
+      "version": 2,
+      "date": "2026-12-21",
+      "note": "Mean and SD for every rate; corrections from a third pass over the sources",
+      "studies": [
+        { "stage": "Refinement", "id": "Murakami 2015 600", "to": "Murakami 2015 600",
+          "note": "the material is now Cobble (the test shaped cobble-sized rocks), not Tuff: set the task's material to Cobble" },
+        { "stage": "Refinement", "id": "Murakami 2015 700", "to": "Murakami 2015 700",
+          "note": "the material is now Cobble (the test shaped cobble-sized rocks), not Tuff: set the task's material to Cobble" }
+      ]
+    }
+  ]
+}

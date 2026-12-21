@@ -1,6 +1,8 @@
 {
   "name": "Pavuk - Troy",
   "data": {
+    "format": 1,
+    "dataVersion": 2,
     "jobs": [
       {
         "name": "Mudbrick crown, 2m tall, 3m wide",

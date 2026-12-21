@@ -86,6 +86,15 @@ function renderSummary() {
   if (data.skippedRows)
     sources.appendChild(el("div", "", data.skippedRows + " row(s) skipped (In SW ≠ 1)"));
   summary.appendChild(sources);
+  // the data version saved projects record (data/migrations.json, see CONTRIBUTING.md)
+  fetch("data/migrations.json").then((r) => r.json()).then((m) => {
+    const last = (m.versions || []).reduce((a, v) => (!a || v.version > a.version ? v : a), null);
+    if (last) {
+      const line = el("div", "", "Data version " + last.version + " (" + last.date + ")");
+      line.title = last.note || "";
+      sources.appendChild(line);
+    }
+  }).catch(() => {});
 }
 
 // --------------------------------------

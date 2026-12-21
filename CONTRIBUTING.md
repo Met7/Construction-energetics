@@ -19,8 +19,16 @@ If the sheet has an `In SW` column, only rows with `1` are used.
 
 ## Rules worth knowing
 
-- `id` must be unique; saved projects refer to it, so don't change the id of a row that is in use.
-- Saved projects also find a study by its `Stage`, `Material cat`, `Material`, `Approach` and `Tool`, so changing these on a row that is in use makes it disappear from those projects. `python tests/run.py` checks this for the sample projects.
+- `id` must be unique; saved projects refer to it by id and stage.
+- Saved projects record the data version they were saved with. If you renumber a study, move it to another
+  `Stage`, `Material cat` or `Material`, or remove it, add a version to `data/migrations.json` saying what became
+  of it (`to`: the new id; the same id if only the material changed; `null` if there is no replacement; `note`:
+  why, shown to the user when such a stage comes up empty). Projects opened later are brought to the new version.
+  `python tests/run.py` fails until this is done: `tests/published-studies.json` remembers every published study.
+  After adding rows, or writing the migration, run `python tests/run.py --update-studies` to record them, and
+  put the new `dataVersion` into the sample projects if their studies changed.
+- Changing `Approach` or `Tool` needs no migration (saved projects follow the study's id), and neither does a
+  corrected rate: a saved project remembers the rate it was saved with and tells the user it changed.
 - `Material cat` + `Material` must exist in `materials.csv` (or be `Any`), otherwise the row is never offered.
 - `Unit` is `t`, `m3`, `m2` or `unit`, optionally followed by `*m` for rates per meter (e.g. `t*m`).
 - Conversions: `0.37 t/m3` means "when the task is in t, multiply the rate (per m3) by 0.37".
