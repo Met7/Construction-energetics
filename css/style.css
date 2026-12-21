@@ -107,6 +107,28 @@ tr.project-list-row {
   /*font-weight: bold;*/
 }
 
+/* the row for the whole list (backup, delete all): set apart from the projects above */
+tr.all-projects-row {
+  background-color: #c4d3da;
+}
+
+tr.all-projects-row td {
+  border-top: 2px solid #8aa4b0;
+}
+
+.all-projects-row label.project-name {
+  color: #333;
+  font-weight: bold;
+  font-style: italic;
+  cursor: default;
+}
+
+.all-projects-backup {
+  color: #555;
+  font-size: 0.85em;
+  padding-left: 8px;
+}
+
 #project-name-label {
   margin-bottom: 8px;
 }

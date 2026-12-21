@@ -411,6 +411,17 @@ function deleteProject(index) {
   printProjects();
 }
 
+function deleteAllProjects() {
+  if (!confirm("Delete all " + projects.length + " projects from this browser?\nBack them up first (the download icon on the All projects row) if you want to keep a copy."))
+    return;
+  projects.length = 0;
+  currentProjectIndex = -1;
+  updateUnsavedLabel();
+  console.log("Deleted all projects from local storage.");
+  saveToStorage();
+  printProjects();
+}
+
 function downloadProject(index) {
   console.log("attempting download id " + index);
   checkProjectIndex(index, "downloadProject");
@@ -724,6 +735,32 @@ function printProjects() {
     projectTable.appendChild(row);
     projectIndex++;
   }
+
+  // a row for the whole list: export = backup of all projects, delete = delete all
+  if (projects.length) {
+    const label = htmlHelpers.createElement("label", "project-name", "All projects");
+    label.title = lastBackupText();
+    const lastBackup = htmlHelpers.createElement("span", "all-projects-backup", lastBackupText());
+    const nameHolder = htmlHelpers.createElement("div", "", "");
+    nameHolder.append(label, lastBackup);
+    const buttonHolder = htmlHelpers.createElement("div", "project-list-row-buton-holder", "");
+    let button = htmlHelpers.createElement("button", ["icon-button", "icon-button-save"], "");
+    button.title = "Each project is saved on its own row";
+    button.disabled = true;
+    button.style.visibility = "hidden"; // keeps the icons in line with the rows above
+    buttonHolder.appendChild(button);
+    button = htmlHelpers.createElement("button", ["icon-button", "icon-button-download"], "");
+    button.title = "Back up: download all projects as one file; Import restores it. " + lastBackupText();
+    button.addEventListener("click", backupAllProjects);
+    buttonHolder.appendChild(button);
+    button = htmlHelpers.createElement("button", ["icon-button", "icon-button-delete"], "");
+    button.title = "Delete all projects";
+    button.addEventListener("click", deleteAllProjects);
+    buttonHolder.appendChild(button);
+    const row = htmlHelpers.createTableRow("", [nameHolder, buttonHolder], columnCount);
+    row.classList.add("project-list-row", "all-projects-row");
+    projectTable.appendChild(row);
+  }
   
   let columns = [];
   const newProjectInput = htmlHelpers.createElement("input", "new-project-input");
@@ -751,13 +788,6 @@ function printProjects() {
   row = htmlHelpers.createTableRow("", columns, columnCount);
   projectTable.appendChild(row);
 
-  if (projects.length) {
-    button = htmlHelpers.createElement("button", "backup-button", "Back up all projects");
-    button.title = "Download all saved projects as one file; Import restores it. " + lastBackupText();
-    button.addEventListener("click", backupAllProjects);
-    row = htmlHelpers.createTableRow("", [htmlHelpers.createElement("label", "backup-label", lastBackupText()), button], columnCount);
-    projectTable.appendChild(row);
-  }
 }
 
 // --------------------------------------
