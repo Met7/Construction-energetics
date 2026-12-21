@@ -250,8 +250,9 @@ Corrections found on the way:
 - **Erasmus 1965 1000–1300**: carrier A (250 m) carried on the head, B–D used a tumpline (p. 287). The tools of
   1000 and 1300 were swapped, and all four notes said "1 km distance". The Erasmus – Uxmal sample now selects
   row 1300 as Tumpline.
-- **Erasmus 1965 1400**: the note now says it averages carriers A–C, one of whom carried on the head. Pooled
-  tumpline carriers B–D give 0.0169, but the row is kept.
+- **Erasmus 1965 carrying averages**: the four carriers stay as specific cases (1000–1300), followed by three
+  averages: 1400 = A–C as before (0.0171; tool now "Head or tumpline", since A carried on the head), new 2700 =
+  tumpline carriers B–D (0.0169), new 2800 = all four carriers (0.0178).
 - **Murakami 2015 600 / 700**: material Tuff → **Cobble**. The test cut 25 × 15 × 15 cm rocks.
 - **Murakami 2015 descriptions**: rows 1500–2200 repeated "Rocks or bricks or tuff blocks" and "Cut or rough
   stones". They now name the element: retaining walls, room walls, talud, talud-tablero, staircase,
@@ -262,12 +263,16 @@ Corrections found on the way:
 - **Lancaster 2017 2600 and the Fitzjohn rows**: page 64 → **65** (Fitzjohn's figures are n. 48 and n. 52 there).
 - **Lehner 1997 100**: the description "1 block – 0.37 m3" has no source. 12 NOVA quarrymen cut 186 stones in 22
   days, and Lehner counts each as 1 m3 (p. 206). Day (h) is 8, as in De Haan 2009.
+- **Murakami 2015 2900** (facing stones for talud-tablero): 72.7 → **24 mh per m3 of wall**. Table 1 prints
+  0.11 m3/p-d, which nothing in the text gives. The text (p. 270) derives 3 p-d for the rocks of 1 m3 of wall (80 %
+  rock, half finely shaped at 0.13 m3/p-d), i.e. 0.33 m3/p-d, from his own shaping test, so that figure is used.
+- **Hammerstedt 2005 100 / 300**: the experiment was a pair, one digging with the hoe and one scraping the earth
+  into a bucket (pp. 45–46). It is now two rows with the same hours: 100 the digger (Extraction), new 300 the
+  bucket-filler (Transportation, Loading). A project should use both. His remark that one filler could keep up with
+  two or three diggers is in the filler's SD.
 
 Noted, not changed:
 
-- Murakami 2015 2900: Table 1 gives 0.11 m3/p-d, the text 0.33. The SD covers both.
-- Hammerstedt 2005 100: the experiment was a pair (one digging, one filling the bucket). He counts the digger, and
-  one filler could serve two or three diggers. The SD covers it.
 - Brysbaert 2015 600 is modelled on Hodges' levering, which alone would give 0.070. Brysbaert adds people for
   irregular blocks.
 - Titmus 2002 later cut 2–4× faster than Woods 1994's first trials, in the same quarry.
