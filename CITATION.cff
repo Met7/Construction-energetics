@@ -7,6 +7,7 @@ authors:
   - family-names: "Franěk"
     given-names: "Dominik"
 version: "1.0.0"
+doi: "10.5281/zenodo.25629757"
 date-released: "2026-12-25"
 license: MIT
 url: "https://met7.github.io/Construction-energetics/"

@@ -7,7 +7,7 @@ https://creativecommons.org/licenses/by/4.0/
 
 You may copy, share, change and publish the data, also commercially, as long as you cite the source:
 
-> Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0. Available online:
+> Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0. DOI: 10.5281/zenodo.25629757. Available online:
 > <https://met7.github.io/Construction-energetics/>
 
 The work rates themselves come from the published studies listed in `studies.csv`.

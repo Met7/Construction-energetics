@@ -1,5 +1,7 @@
 # Construction Energetics Calculator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629757.svg)](https://doi.org/10.5281/zenodo.25629757)
+
 A calculator for construction energetics in archaeology: it estimates the man-hours (MH) needed to build
 a structure from work rates published in experimental, historical and ethnographic studies.
 Every rate keeps its source, so every result can be traced back and cited.
@@ -93,7 +95,7 @@ When a data correction is meant to change the sample totals, check the new total
 If you use the calculator or its data, please cite it (GitHub's *Cite this repository* button gives the same, from
 [CITATION.cff](CITATION.cff)):
 
-> Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0, data version N.
+> Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0, data version N. DOI: 10.5281/zenodo.25629757.
 > Available online: <https://met7.github.io/Construction-energetics/> (visited DD/MM/YYYY).
 
 The data version is shown on the *Data & sources* page. When you use a work rate, cite the original study as well.

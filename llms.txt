@@ -83,6 +83,6 @@ person to load it with Import in the Projects panel.
 - Rates often come from a single experiment or estimate. Present the result as an estimate, not a precise figure.
 - Report everything in `problems`, and any assumption you made (amounts, distances, which stages to include).
 - If the result goes into written work, also cite the calculator itself (help.html#cite, or CITATION.cff):
-  Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0, data version N. Available online:
+  Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0, data version N. DOI: 10.5281/zenodo.25629757. Available online:
   <https://met7.github.io/Construction-energetics/> (visited DD/MM/YYYY). N is
   `calculator.dataVersion`.
