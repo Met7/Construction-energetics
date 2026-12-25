@@ -166,6 +166,8 @@ function installAgentApi(page) {
   window.calculator = {
     version: 1,
     help: "See llms.txt next to this page for how to use window.calculator.",
+    // version of the work-rate data (data/migrations.json); give it when citing the calculator
+    dataVersion,
     // stage kinds, in the fixed order they are calculated and shown
     stages: () => stageNames(),
     // { category: [material, ...] }

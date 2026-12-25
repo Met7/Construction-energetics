@@ -12,7 +12,8 @@ Every rate keeps its source, so every result can be traced back and cited.
   and how to add a new study.
 - **Help** (`help.html`) – how to use the calculator and how the numbers are calculated.
 
-The method and a detailed manual are in the original bachelor's thesis.
+The calculator was created in 2023 as part of a bachelor's thesis at the Institute of Classical Archaeology,
+Faculty of Arts, Charles University, Prague (https://ukar.ff.cuni.cz/).
 All related materials (literature list, extracted data, worksheets) are on this drive:
 https://drive.google.com/drive/folders/1T1QjySXgdcdoUQXGvEwr1nKbOQFhX-7Q
 
@@ -86,3 +87,20 @@ When a data correction is meant to change the sample totals, check the new total
 | `data/stages.json` | the stage types and their order |
 | `tests.html`, `tests/` | the tests (see above) |
 | `other/legacy/` | the previous JSON data format and the script that generated it |
+
+## How to cite
+
+If you use the calculator or its data, please cite it (GitHub's *Cite this repository* button gives the same, from
+[CITATION.cff](CITATION.cff)):
+
+> Franěk D. 2026: *Construction Energetics Calculator.* Version 1.0, data version N.
+> Available online: <https://met7.github.io/Construction-energetics/> (visited DD/MM/YYYY).
+
+The data version is shown on the *Data & sources* page. When you use a work rate, cite the original study as well.
+The Help page has the citation with today's date and a copy button.
+
+## Licence
+
+Free to use, change and publish, also commercially, as long as you cite the source.
+The code is under the [MIT licence](LICENSE); the data (`data/`, `Sample projects/`) under
+[CC BY 4.0](data/LICENSE.md).

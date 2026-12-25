@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use the calculator or its data, please cite it as below. When you use a work rate, cite the original study too."
+title: "Construction Energetics Calculator"
+abstract: "A calculator for construction energetics in archaeology: it estimates the man-hours needed to build a structure from work rates published in experimental, historical and ethnographic studies. Every rate keeps its primary source."
+type: software
+authors:
+  - family-names: "Franěk"
+    given-names: "Dominik"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - MIT
+  - CC-BY-4.0
+url: "https://met7.github.io/Construction-energetics/"
+repository-code: "https://github.com/Met7/Construction-energetics"
+keywords:
+  - archaeology
+  - construction energetics
+  - architectural energetics
+  - labour costs
+  - man-hours
+  - experimental archaeology

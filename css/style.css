@@ -770,3 +770,14 @@ table.data-table tr.compare-row:hover td {
   background-color: #0077a3;
   box-shadow: 0 0 0 2px #fff; /* ring, so it stays visible on the median line */
 }
+
+/* Help page: how to cite */
+.text-page .citation {
+  background: #f1f5f7;
+  border-left: 3px solid #4a7a96;
+  padding: 8px 12px;
+}
+.text-page .hint {
+  color: #555;
+  margin-left: 8px;
+}

@@ -81,11 +81,63 @@
         The instructions are in <a href="llms.txt">llms.txt</a>. The calculation it runs appears on the page, so you can check it.
       </p>
 
+      <h2 id="cite">How to cite</h2>
+      <p>If you use the calculator or its data in your work, please cite it:</p>
+      <p class="citation" id="app-citation">
+        Franěk D. 2026: <i>Construction Energetics Calculator.</i> Version 1.0<span id="cite-data-version"></span>.
+        Available online: &lt;https://met7.github.io/Construction-energetics/&gt; (visited <span id="cite-date">DD/MM/YYYY</span>).
+      </p>
+      <p>
+        <button type="button" id="copy-citation">Copy citation</button>
+        <span id="copy-citation-done" class="hint"></span>
+      </p>
+      <p>
+        The citation follows the citation system of the Institute of Classical Archaeology, Charles University,
+        like the study citations in the data. The data version tells readers which version of the work rates you used.
+        When you use a work rate, cite the original study as well: hover over the <b>i</b> next to the study to see its citation.
+      </p>
+
+      <h2>Licence</h2>
+      <p>
+        You may use, change and publish the calculator and its data freely, also commercially, as long as you cite the source.
+        The code is under the <a href="https://github.com/Met7/Construction-energetics/blob/main/LICENSE">MIT licence</a>,
+        the data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      </p>
+
       <h2>Background</h2>
       <p>
-        The calculator was created as part of a bachelor's thesis. The thesis includes the method and a detailed manual.
+        The calculator was created in 2023 as part of a bachelor's thesis at the
+        <a href="https://ukar.ff.cuni.cz/">Institute of Classical Archaeology</a>, Faculty of Arts, Charles University, Prague.
         Source code and data: <a href="https://github.com/Met7/Construction-energetics">github.com/Met7/Construction-energetics</a>.
       </p>
     </div>
+    <script type="module">
+      const pad = n => String(n).padStart(2, "0");
+      const now = new Date();
+      document.getElementById("cite-date").textContent = pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear();
+      fetch("data/migrations.json").then(r => r.json()).then(m => {
+        const last = m.versions[m.versions.length - 1];
+        if (last) document.getElementById("cite-data-version").textContent = ", data version " + last.version;
+      }).catch(() => {});
+      document.getElementById("copy-citation").addEventListener("click", async () => {
+        const el = document.getElementById("app-citation");
+        const text = el.textContent.replace(/\s+/g, " ").trim();
+        const html = el.innerHTML.replace(/\s+/g, " ").trim();
+        const done = document.getElementById("copy-citation-done");
+        try {
+          if (window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({
+              "text/plain": new Blob([text], { type: "text/plain" }),
+              "text/html": new Blob([html], { type: "text/html" })
+            })]);
+          } else {
+            await navigator.clipboard.writeText(text);
+          }
+          done.textContent = "Copied.";
+        } catch (e) {
+          done.textContent = "Could not copy; select the text above instead.";
+        }
+      });
+    </script>
   </body>
 </html>
